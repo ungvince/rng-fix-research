@@ -8,6 +8,11 @@ Every script with `sar_rng_fix 1`, on Windows with an Intel i5-9400F and under P
 checksum of the exact position, velocity and angle of the player and of every recorded entity on every tick: two playbacks with the
 same result were identical.
 
+## approximate-instructions.csv
+
+The 198 `rsqrtss`, `rsqrtps`, `rcpss` and `rcpps` instructions in the game files that `sar_rng_fix` replaces. How to read the
+addresses: [docs/sources.md](../docs/sources.md#how-to-read-the-addresses).
+
 ## fix-off.csv
 
 64 scripts with `sar_rng_fix 0`, under Proton on AMD.

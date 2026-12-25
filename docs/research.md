@@ -7,6 +7,8 @@ The investigations took place over several months, on more than one build of the
 Linux game. Counts in the case studies are from those builds. The results in the [README](../README.md) and in `data/` are
 from the current version (Portal 2 build 27196539).
 
+"Where" lines name the place in the game. [sources.md](sources.md) has all of them, explains the addresses, and shows some of the code.
+
 1. [Two kinds of causes](#1-two-kinds-of-causes)
 2. [The shared stream of random numbers](#2-the-shared-stream-of-random-numbers)
 3. [The physics engine's own seed](#3-the-physics-engines-own-seed)
@@ -43,6 +45,8 @@ the engine has been running. After that, every user takes the next number in lin
 | The sound mixer | the slow random movement inside echo effects |
 | The console | every `exec` of a config file |
 
+Where: seeded at `engine.dll+0x198e07`; [public functions of the stream](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/public/vstdlib/random.h#L92-L98).
+
 So there is no separate "visual only" randomness. If the client takes one number more, every later number of the server is a
 different one. That is why a spark sound can move a cube, and why the picture and the sound have to be the same for a TAS to
 be the same.
@@ -60,11 +64,13 @@ seed = seed * 75
 result = (seed & 0xffff) / 65536
 ```
 
+Where: `vphysics.dll+0x788a0` ([the instructions](sources.md#the-physics-generator)), used at `+0x74310` and `+0x74380`.
+
 There is one seed for the whole game process. The server's physics and the client's physics both use it, and it survives
 level restarts. Among other things, it decides when sleeping objects are checked for movement next (every 15 to 19 steps). A
 different seed changes *when* a cube falls asleep or wakes up, which shows up as "the cube sometimes rolls a bit further".
 
-After a launch the seed is 1. The fix sets it back to 1 when the script's level loads. In `one-part-off.csv` this part
+After a launch the seed is 1: that number is stored in `vphysics.dll` itself, at `+0xf3918`. The fix sets it back to 1 when the script's level loads. In `one-part-off.csv` this part
 (`physseed`) changes 56 of 65 scripts, more than any other part in normal playback.
 
 ## 4. Case studies
@@ -79,6 +85,8 @@ the right place.
   spark plays depended on the moment the flicker happened.
 - A spark takes 10 numbers from the shared stream, to choose its sound file, volume and pitch.
 - From then on every number of the server was shifted by 10. A turret got another number at tick 680 and the cube flew another way.
+
+Where: `engine.dll+0x4b541`.
 
 Fix: this one piece of code gets a clock that counts frames. The 10% chance is still rolled, with the same result every time.
 
@@ -117,6 +125,8 @@ This was the rarest case: 7 of 1636 playbacks on Windows.
 - Usually that is harmless. In those 7 playbacks, a later copy happened to get the same address. The game found the old pair,
   and the turret did not collide with the player.
 
+Where: `server.dll+0x1e0749`; [the same code in the public SDK](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/shared/physics_shared.cpp#L497-L501).
+
 Fix: when an object is deleted, its pairs are deleted too. After that, 720 of 720 playbacks were identical. At the old rate
 about 3 bad ones were expected, so this alone is not proof (there is a chance of about 4.5% of seeing none), but the mechanism is known.
 
@@ -131,6 +141,8 @@ The first playback after a launch and the second took different random numbers o
 - The camera position is only updated when a picture is drawn, and SAR's fast loads do not draw any.
 - So the first sounds of a level were checked from **where the camera was when the previous level ended**.
 
+Where: `engine.dll+0xdd5c3` stores the camera.
+
 On `sp_a2_bts4` the shape of the picture mattered too: the very first picture after a launch is 4:3, and a lab monitor just
 outside of it was inside the wider picture of a second playback. That monitor uses random numbers when it is drawn.
 
@@ -143,6 +155,8 @@ Sound times are stored as 32-bit numbers with a decimal point. The larger such a
 seconds the step size doubles, and a comparison of "has enough time passed?" gave the other answer. The fix gives the sound
 system the running time of a first playback.
 
+Where: `engine.dll+0xd4e0` asks for the running time.
+
 This effect was measured in the random numbers. In the test of single parts it did not change any object's movement, so
 `soundtime` is in the list of parts without an example.
 
@@ -150,6 +164,8 @@ This effect was measured in the random numbers. In the test of single parts it d
 
 The game keeps the part of a tick that has not been simulated yet, to draw objects smoothly between two ticks. Menus
 run at whatever frame rate the PC has, so a random fraction is left when a level starts, and it stays for the whole level.
+
+Where: `engine.dll+0x197e98`.
 
 In `Future-Starter_1882_raw`, that shifted the frame on which an object counted as "in the portal". Each such object takes one
 random number for its ghost picture.
@@ -176,6 +192,8 @@ A rare failure is worth chasing: this one had an exact, repeatable cause.
 In single player, the client may read the server's data directly instead of getting it over the simulated network. This
 shortcut exists when a level is loaded from a running level, but not when it is loaded from the menu.
 
+Where: `engine.dll+0x94c00` switches the shortcut on and off.
+
 Starting a demo recording makes the server send everything again. With the shortcut, some of the data had never been
 prepared, so the update was bigger and could finish on tick 27 or on tick 31. On the Windows game, `week97_main` therefore had two
 results: 13 and 3 of 16 playbacks on Windows, 10 and 6 under Proton. With the shortcut switched off during the load, 32 of
@@ -196,7 +214,8 @@ Two details matter more than they seem:
 - **Resetting the seed is not enough.** A fresh launch takes tens of thousands of random numbers before the first level starts. The fix seeds
   the generator like a recorded launch and then takes as many numbers as that launch did: 95289 for a map and 94777 for a save.
 - **Command numbers count on.** Every player command has a number that keeps counting across restarts, and the
-  "random" spread of some effects is calculated from it. The fix calculates them with the numbers of a first playback.
+  "random" spread of some effects is
+  calculated from it ([public source](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/client/in_main.cpp#L1272)). The fix calculates them with the numbers of a first playback.
 
 ### If the fixed result is not the one you want
 
@@ -238,7 +257,7 @@ error, so Intel and AMD may return different numbers. They do:
 In `Future-Starter_1882`, the camera is turned when the player goes through a portal. One `rsqrtss` in that calculation
 gave a slightly different result, the view was off by the smallest possible amount, and 18 ticks later the player was on another path.
 
-The fix replaces these instructions in the game (198 places) with a table that returns Intel's result. The table was
+The fix replaces these instructions in the game ([198 places](../data/approximate-instructions.csv)) with a table that returns Intel's result. The table was
 checked against a real Intel processor for **all 4,294,967,296 possible inputs**. It costs speed on AMD: in one test, a
 playback without a frame limit took 5.19 seconds instead of 4.27. At normal speed that is 0.26 ms per tick.
 

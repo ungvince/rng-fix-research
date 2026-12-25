@@ -7,6 +7,7 @@ This repository explains why playback is random without it, how each cause was f
 with scripts where exactly that part matters.
 
 - **[docs/research.md](docs/research.md)**: the causes in depth, with nine case studies
+- **[docs/sources.md](docs/sources.md)**: where each cause is in the game's code, with addresses and links
 - **[examples.md](examples.md)**: every part, what goes wrong without it, and a measured example
 - **[scripts/](scripts)**: all 136 test scripts, with their authors and what they need
 - **[data/](data)**: all measurements as CSV files
