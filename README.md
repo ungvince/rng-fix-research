@@ -1,0 +1,65 @@
+# What `sar_rng_fix` fixes, with examples
+
+`sar_rng_fix 1` is a proposed change to [SourceAutoRecord](https://github.com/p2sr/SourceAutoRecord) that makes
+Portal 2 TAS scripts play the same way every time: on every playback, after every game launch, and on Intel and AMD CPUs.
+
+This repository shows what each part of it does, with a script where exactly that part matters.
+
+- **[examples.md](examples.md)**: every change, what goes wrong without it, and a measured example
+- **[data/](data)**: all measurements as CSV files
+- **[scripts/turret_blocker.p2tas](scripts/turret_blocker.p2tas)**: the main example. It starts on a normal game map and
+  needs no extra files.
+- **[tools/switches.patch](tools/switches.patch)**: adds a console command that turns single parts off, to repeat the tests
+
+## The problem
+
+64 scripts were played with `sar_rng_fix 0`, twice in each of two game launches:
+
+- **58 of 64** did not play the same way every time.
+- In **18 of 64**, the player ended more than 100 units away from where the first playback ended.
+
+| Script | Consistency noted by its authors | Player's end position, largest distance to the first playback |
+|---|---|---|
+| ricochet | 5% | 1886 units |
+| catapult-intro | 50% | 1525 units |
+| turret-intro (672) | 25% | 1375 units |
+| ceiling-catapult | 30% | 834 units |
+| escape | 90% | 448 units |
+| ceiling-button | 5% | 92 units |
+
+12 of the 64 scripts only recorded one playback per launch, so they were compared over two playbacks instead of four.
+
+For scale: the player is 32 units wide and 72 units tall.
+
+## The result
+
+With `sar_rng_fix 1`, every playback of a script was identical, down to the last bit of every position, velocity and
+angle of the player and of every recorded entity, on every tick:
+
+| Test | Proton, AMD CPU | Windows, Intel CPU |
+|---|---|---|
+| 11 scripts, 16 playbacks each (real time, uncapped, skipping) | 176 of 176 | 176 of 176 |
+| 54 community scripts, 2 playbacks each | 54 of 54 | 54 of 54 |
+| 63 maps, 2 playbacks each | 63 of 63 | 63 of 63 |
+
+The results on the two PCs are also identical to each other, for all 128 scripts and maps.
+
+**"The same every time" does not mean "successful every time".** The fix always gives the result of one playback after a
+fresh game launch. If a script fails in that playback, it now always fails, and its inputs need a change (or the
+`prerun_restarts` header line, which gives another outcome).
+
+## How the examples were made
+
+`sar_rng_fix` has 27 parts that can be turned off separately with the patch in `tools`. 65 scripts were played twice in one
+game launch, 28 times over: once with everything on (the control, all 65 correct), then with one part off at a time.
+Any difference from the correct result is caused by the missing part.
+
+All of these runs used Proton on an AMD CPU, with up to 8 games running at once. Both matter for the numbers with the fix
+off: they depend on timing, so expect other numbers on your PC.
+
+## Scripts and credits
+
+`turret_blocker` was written by [UngVince](https://github.com/ungvince), who also maintains this repository.
+
+54 of the scripts are from the community's NoSLA full-game TAS. They belong to their authors, so they are named
+here but not included. [data/fix-off.csv](data/fix-off.csv) lists the authors of each one.

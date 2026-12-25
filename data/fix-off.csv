@@ -1,0 +1,65 @@
+script,authors,consistency_in_header,playbacks,different_playbacks,player_max_units,player_end_units,first_tick_over_1_unit
+Future-Starter_1882,,,4,4,96.78,44.76,108
+Future-Starter_1882_raw,,,4,4,6452,6452,108
+bomb-flings_2086,"sear, szeimartin, lucasskywalker",80%,4,2,4,0,12
+bridge-the-gap_1634,"Burger40, szeimartin, Blender09",70%,4,4,411,395.4,10
+catapult-intro_1886,Burger40,50%,4,4,2290,1525,36
+cave-johnson_1294,"sear, Blenderiste09, szeimartin",100%,4,4,0,0,
+ceiling-button_1576,Burger40,5%,4,2,291.2,92.27,202
+ceiling-catapult_2328,"AMJ, Can't Even, szeimartin",30%,4,4,1103,834.3,18
+column-blocker_2014,"szeimartin, Can't Even",30%,2,1,0,0,
+container-ride_19987,AMJ,30%,2,2,0,0,
+conversion-intro_1648,"Can't Even, Krzyhau, sear (reference)",40%,2,1,0,0,
+crazy-box_2068,AMJ,90%,2,1,0,0,
+cube-momentum_1494,lucasskywalker,100%,4,4,112.5,112.5,42
+dual_lasers_1298,"szeimartin, Burger40",100%,4,3,10.55,6.667,10
+escape_2256,Burger40,90%,4,4,814.1,447.6,547
+finale-1_3088,AMJ,100%,4,2,67.27,0,111
+finale-2_2068,"Burger40, Krzyhau",100%,4,4,0,0,
+finale-3_1002,rainbow,100%,4,4,0,0,
+finale-4_9183,"Can't Even, Krzyhau",~2%,2,2,6.055,0.06505,823
+fizzler-intro_982,sear,100%,4,4,10,0,72
+funnel-catch_1946,Burger40,40%,4,2,0,0,
+future-starter_1892,"Can't Even, Burger40",20%,4,4,839.1,189.6,108
+incinerator_3154,Can't Even,100%,4,4,1.263e+04,1.261e+04,999
+inconsistency_simplest_7,,,4,2,0,0,
+jailbreak_2220,Burger40,95%,4,2,0,0,
+laser-catapult_1802,Burger40,100%,4,4,27.64,0,1650
+laser-chaining_1510,"Can't Even, szeimartin",75%,4,4,10,0,108
+laser-intro_1088,"AMJ, Blenderiste09",100%,4,4,10,0,48
+laser-over-goo_1602,"Blenderiste09, szeimartin, Burger40",100%,4,4,10,0,1452
+laser-platform_1498,szeimartin,3%,2,2,0,0,
+laser-relays_szei_1696,,,4,2,7.7e-06,0,
+laser-vs-turret_1740,sear,25%,4,4,10,0,42
+laser_seg1,,,4,4,10,0.006934,60
+laser_seg1_raw,,,4,4,0.0106,0.006934,
+laser_seg1_tools,,,4,4,10,0,52
+laser_seg2_raw,,,4,3,0,0,
+long-fall_4658,AMJ,100%,4,4,3.634,0,890
+pit-flings_1836,sear,100%,4,4,109.2,109.2,42
+polarity_1108,"sear, Blenderiste09, Burger40",100%,4,2,48.5,0,202
+portal-carousel_1964,"Can't Even, szeimartin",15%,2,1,0,0,
+portal-gun_1732,Blenderiste09,70%,4,4,2567,2567,10
+potatos_1526,"Can't Even, Krzyhau, szeimartin (Reference)",10%,2,2,4,0,85
+propulsion-catch_3058,"Burger40, szeimartin",44%,2,1,0,0,
+propulsion-flings_1930,"szeimartin, Burger40",2%,4,2,4,0,144
+propulsion-intro_1564,"Can't Even, baister09",100%,4,2,1.579e+04,1.579e+04,138
+pull-the-rug_1420,szeimartin,100%,4,4,10,0,54
+repulsion-intro_2450,szeimartin,90%,4,4,11.55,0,4
+ricochet_1508,lucasskywalker,5%,4,4,1900,1886,18
+secret-panel_1192,"AMJ, szeimartin",100%,4,4,10,0,12
+smooth-jazz_1306,"Burger40, Krzyhau, Can't Even",10%,2,1,0,0,
+stop-the-box_1840,"sear, Burger40",64%,4,2,0.0003513,0,
+test_5562,Burger40,??%,2,2,122.7,122.7,2327
+triple-laser_1230,Krzyhau,20%,2,2,10,0,37
+trust-fling_2724,"AMJ, szeimartin, Burger40",40%,4,4,1164,696.2,10
+tube-ride_3104,mlugg,100%,4,2,0,0,
+turret-factory_2962,Blenderiste09,40%,4,4,0,0,
+turret-intro_428,lucasskywalker,1%,4,3,10,0,10
+turret-intro_672,"lucasskywalker, szeimartin",25%,4,4,1425,1375,95
+turret-intro_test,,,4,4,282.1,141.9,58
+turret_blocker,,,4,4,10.07,0.04706,54
+underground_3490,rainbow,100%,4,4,1.072e+04,743.2,770
+wakeup_9038,Burger40,100%*,4,4,4954,0,2847
+wall-button_2386,"Burger40, Blenderiste09",20%,4,4,750.6,652.9,620
+week97_main,,,4,2,10,0,8

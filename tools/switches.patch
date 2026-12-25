@@ -1,0 +1,290 @@
+diff --git a/src/Features/Tas/Determinism/Clocks.cpp b/src/Features/Tas/Determinism/Clocks.cpp
+index be2addf8..3b36e9d0 100644
+--- a/src/Features/Tas/Determinism/Clocks.cpp
++++ b/src/Features/Tas/Determinism/Clocks.cpp
+@@ -24,7 +24,7 @@ static float lockstepDt() { return host_framerate.GetFloat() > 0 ? 1.0f / host_f
+ // realtime: Host_AccumulateTime adds this instead of the measured frame time
+ float TasDeterminism::FrameTime(float dt) {
+ 	float l = lockstepDt();
+-	return Enabled() && l > 0 ? l : dt;
++	return Enabled() && l > 0 && !Skip("frametime") ? l : dt;
+ }
+ 
+ // net_time decides when snapshots and usercmds are sent. NET_RunFrame sets it with NET_SetTime(Plat_FloatTime()).
+@@ -35,7 +35,7 @@ static void (*NET_SetTime)(double);
+ static void NET_SetTime_Detour(double t);
+ static Hook g_NET_SetTime_Hook(&NET_SetTime_Detour);
+ static void NET_SetTime_Detour(double t) {
+-	if (Enabled() && lockstepDt() > 0) {
++	if (Enabled() && lockstepDt() > 0 && !Skip("nettime")) {
+ 		if (g_netTime < 0) g_netTime = t + g_netLead;
+ 		t = g_netTime;
+ 	} else {
+@@ -57,7 +57,7 @@ ON_INIT {
+ // The sound mixer normally mixes as much audio as the device has played. In the engine's movie mode it mixes
+ // host_frametime of audio per frame, and Renderer can turn that mode on without an output file. Re-applied every
+ // frame because the end of a sar_render clears the movie name.
+-void TasDeterminism::SoundLockstepFrame() { Renderer::SetLockstepSound(Enabled()); }
++void TasDeterminism::SoundLockstepFrame() { Renderer::SetLockstepSound(Enabled() && !Skip("mixer")); }
+ 
+ // Some engine code reads the wall clock with a `call [import]` (FF 15) of a tier0 function. patchCall replaces such an
+ // instruction with a `call rel32; nop` to a function of this file. Deleting the patch restores the instruction.
+@@ -145,7 +145,7 @@ static void dspClockRestart() {
+ 	g_dspSeconds = 0;
+ }
+ static void dspClockFrame(float dt) {
+-	if (Enabled() && dt > 0) {
++	if (Enabled() && dt > 0 && !Skip("dspclock")) {
+ 		if (g_dspSeconds >= 0) g_dspSeconds += dt;
+ 		else dspClockRestart();
+ 	} else if (g_dspSeconds >= 0) {
+@@ -191,9 +191,9 @@ ON_INIT {
+ 
+ void TasDeterminism::ClocksSessionStart() {
+ 	if (!InStartSequence() || CarryLoadPending()) return;
+-	soundClockStart();
+-	if (lockstepDt() > 0) dspClockRestart();
+-	g_soundRandomSeconds = 0;
++	if (!Skip("soundclock")) soundClockStart();
++	if (lockstepDt() > 0 && !Skip("dspclock")) dspClockRestart();
++	g_soundRandomSeconds = Skip("soundrandom") ? -1 : 0;
+ }
+ 
+ void TasDeterminism::LockstepFrame() {
+diff --git a/src/Features/Tas/Determinism/IntelRecip.cpp b/src/Features/Tas/Determinism/IntelRecip.cpp
+index 054570b0..3c485e93 100644
+--- a/src/Features/Tas/Determinism/IntelRecip.cpp
++++ b/src/Features/Tas/Determinism/IntelRecip.cpp
+@@ -108,7 +108,7 @@ static void disable() {
+ 	g_on = false;  // the handler and g_live stay: a thread may be about to run a site it read as HLT
+ }
+ void TasDeterminism::IntelRecipFrame() {
+-	if (Enabled() != g_on) g_on ? disable() : enable();
++	if ((Enabled() && !Skip("intel")) != g_on) g_on ? disable() : enable();
+ }
+ ON_EVENT(SAR_UNLOAD) {
+ 	if (g_on) disable();
+diff --git a/src/Features/Tas/Determinism/Sound.cpp b/src/Features/Tas/Determinism/Sound.cpp
+index c995dea2..a76be9ae 100644
+--- a/src/Features/Tas/Determinism/Sound.cpp
++++ b/src/Features/Tas/Determinism/Sound.cpp
+@@ -69,8 +69,8 @@ ON_INIT {
+ // Empties the wave data cache and puts the sound mixers back to what they are after the engine starts. For example, a
+ // mix layer left on by the previous session (ducking) changes which sounds are audible.
+ void TasDeterminism::FlushSoundSystems() {
+-	engine->ExecuteCommand("snd_async_flush; snd_soundmixer_flush", true);
+-	resetDsp();
++	if (!Skip("mixercache")) engine->ExecuteCommand("snd_async_flush; snd_soundmixer_flush", true);
++	if (!Skip("dsp")) resetDsp();
+ }
+ 
+ // Sound operator entry matches are timed blocks ("do not start this sound again for some time"). A load does not
+@@ -117,8 +117,8 @@ static void resetSoundListener() {
+ }
+ 
+ void TasDeterminism::ResetSoundState() {
+-	freeSoundEntryMatches();
+-	resetSoundListener();
++	if (!Skip("soundblocks")) freeSoundEntryMatches();
++	if (!Skip("listener")) resetSoundListener();
+ }
+ 
+ // Two more things carry over from earlier sessions:
+@@ -139,7 +139,7 @@ namespace {
+ }  // namespace
+ extern Hook g_EnsureAvailableSlotsForGender_Hook;
+ DECL_DETOUR_T(void, EnsureAvailableSlotsForGender, SoundFile *pSounds, int count, int gender) {
+-	if (Enabled() && g_soundSlotsFresh && g_resetSoundFiles.insert(pSounds).second) {
++	if (!Skip("waves") && Enabled() && g_soundSlotsFresh && g_resetSoundFiles.insert(pSounds).second) {
+ 		for (int i = 0; i < count; ++i) pSounds[i].available = 1;
+ 	}
+ 	g_EnsureAvailableSlotsForGender_Hook.Disable();
+@@ -152,14 +152,14 @@ void TasDeterminism::SoundSessionEnd() {
+ 	// timer and the waves played since the reset load.
+ 	if (CarryLoadPending()) return;
+ 	bool fresh = ResetLoadPending();
+-	if (fresh) *g_impactSoundTime = 0.0f;
++	if (fresh && !Skip("impact")) *g_impactSoundTime = 0.0f;
+ 	g_soundSlotsFresh = fresh;
+ 	g_resetSoundFiles.clear();
+ }
+ // The timer advances during the load. When the reset session starts it is set to what first playbacks have there: 0 after
+ // a map load, two ticks after a save load.
+ void TasDeterminism::SoundSessionStart() {
+-	if (!InResetSession()) return;
++	if (!InResetSession() || Skip("impact")) return;
+ 	bool save = tasPlayer->playbackInfo.GetMainHeader().startInfo.type == TasScriptStartType::LoadQuicksave;
+ 	*g_impactSoundTime = save ? 2 * *engine->interval_per_tick : 0.0f;
+ }
+@@ -179,7 +179,7 @@ static Interface *g_waveDataCache;
+ static bool(__rescall *IsDataLoadCompleted)(void *, void *, bool *, bool *);
+ DECL_DETOUR_T(void *, AsyncLoadCache, const char *file, int size, int start, int flag) {
+ 	void *h = AsyncLoadCache(thisptr, file, size, start, flag);
+-	if (!Enabled() || !h) return h;
++	if (Skip("soundload") || !Enabled() || !h) return h;
+ 	auto t0 = std::chrono::steady_clock::now();
+ 	for (;;) {
+ 		// stop waiting when the data is there, and also when the handle is not valid or the file is missing
+diff --git a/src/Features/Tas/Determinism/StartState.cpp b/src/Features/Tas/Determinism/StartState.cpp
+index c5d5050c..7bcec4f3 100644
+--- a/src/Features/Tas/Determinism/StartState.cpp
++++ b/src/Features/Tas/Determinism/StartState.cpp
+@@ -67,7 +67,8 @@ static constexpr float STARTUP_TIME = 1.88997054f;
+ static constexpr int MAP_START_DRAWS = 95289, SAVE_START_DRAWS = 94777;
+ static int *g_ivpSeed;
+ void TasDeterminism::ResetRandomState() {
+-	*g_ivpSeed = 1;  // the physics random seed: 1 in a new process, and loads do not reset it
++	if (!Skip("physseed")) *g_ivpSeed = 1;  // the physics random seed: 1 in a new process, and loads do not reset it
++	if (Skip("random")) return;
+ 	bool save = tasPlayer->playbackInfo.GetMainHeader().startInfo.type == TasScriptStartType::LoadQuicksave;
+ 	uint32_t bits;
+ 	memcpy(&bits, &STARTUP_TIME, 4);
+@@ -125,7 +126,7 @@ ON_INIT {
+ // pairs are removed too.
+ static void **g_EntityCollisionHash;
+ void TasDeterminism::OnEntityRemoved(void *ent) {
+-	if (!PlayingTas() || !ent || !*g_EntityCollisionHash) return;
++	if (Skip("nocollide") || !PlayingTas() || !ent || !*g_EntityCollisionHash) return;
+ 	void *hash = *g_EntityCollisionHash;
+ 	if (Memory::VMT<bool(__rescall *)(void *, void *)>(hash, Offsets::IsObjectInHash)(hash, ent))
+ 		Memory::VMT<void(__rescall *)(void *, void *)>(hash, Offsets::RemoveAllPairsForObject)(hash, ent);
+@@ -186,21 +187,21 @@ static void resetSessionStart() {
+ 	g_hostTickOffset = hostTick() - (loadTicks + HOST_TICKS_BEFORE_LOAD);
+ 	g_hostTickOffsetValid = true;
+ 	// the stuck timers of a new process
+-	if (server->g_GameMovement) memset((char *)server->g_GameMovement->ThisPtr() + Offsets::CGameMovement_m_flStuckCheckTime, 0, sizeof(float[MAX_PLAYERS + 1][2]));
++	if (server->g_GameMovement && !Skip("stuckclock")) memset((char *)server->g_GameMovement->ThisPtr() + Offsets::CGameMovement_m_flStuckCheckTime, 0, sizeof(float[MAX_PLAYERS + 1][2]));
+ }
+ 
+ // SAR runs CGameMovement::CheckStuck on host time. While a TAS started with the cvar on plays, that is the host time of
+ // a first playback. The offset is the one of the last reset session, so a `start now` TAS keeps the one of the TAS
+ // before it.
+ static float firstPlaybackHostTime() { return (float)(hostTick() - g_hostTickOffset) * *engine->interval_per_tick; }
+-float TasDeterminism::HostTime(float real) { return PlayingTas() && g_hostTickOffsetValid ? firstPlaybackHostTime() : real; }
++float TasDeterminism::HostTime(float real) { return !Skip("stuckclock") && PlayingTas() && g_hostTickOffsetValid ? firstPlaybackHostTime() : real; }
+ 
+ // The sound system times its entries on host time, a float: the last bits of a time difference depend on how long the
+ // game has been running, and they can decide on which frame a sound operator starts the next sound. So from the reset
+ // load on, it gets the host time of a first playback too.
+ static Interface *g_soundServices;
+ DECL_DETOUR_T(float, SoundHostTime) {
+-	if (!Enabled() || !g_hostTickOffsetValid) return SoundHostTime(thisptr);
++	if (Skip("soundtime") || !Enabled() || !g_hostTickOffsetValid) return SoundHostTime(thisptr);
+ 	return firstPlaybackHostTime() + *(float *)((char *)engine->cl->ThisPtr() + Offsets::CClientState_m_tickRemainder);
+ }
+ void TasDeterminism::ResetHostTime() {
+@@ -241,7 +242,7 @@ void TasDeterminism::UsercmdSeed(CUserCmd *cmd) {
+ 		}
+ 	}
+ 	g_lastCmdnum = cmd->command_number;
+-	if (PlayingTas()) cmd->random_seed = (int)(MD5PseudoRandom((unsigned int)(cmd->command_number - g_cmdnumShift)) & 0x7fffffff);
++	if (PlayingTas() && !Skip("cmdseed")) cmd->random_seed = (int)(MD5PseudoRandom((unsigned int)(cmd->command_number - g_cmdnumShift)) & 0x7fffffff);
+ }
+ 
+ // CGameMovement::CheckInterval runs the stuck, ladder and ground checks on every n-th command number, so it gets the
+@@ -249,7 +250,7 @@ void TasDeterminism::UsercmdSeed(CUserCmd *cmd) {
+ extern Hook g_CheckInterval_Hook;
+ DECL_DETOUR_T(bool, CheckInterval, int type) {
+ 	auto player = *(char **)((char *)thisptr + Offsets::CGameMovement_player);
+-	auto cmd = player && PlayingTas() ? *(CUserCmd **)(player + Offsets::CBasePlayer_m_pCurrentCommand) : nullptr;
++	auto cmd = player && PlayingTas() && !Skip("interval") ? *(CUserCmd **)(player + Offsets::CBasePlayer_m_pCurrentCommand) : nullptr;
+ 	if (cmd) cmd->command_number -= g_cmdnumShift;
+ 	g_CheckInterval_Hook.Disable();
+ 	bool result = CheckInterval(thisptr, type);
+@@ -271,7 +272,7 @@ extern Hook g_MaintainTurnActivity_Hook;
+ // By address. Accepted limitation: a motor allocated at the address of one freed earlier in the session is not reset.
+ static std::set<void *> g_motorsSeen;
+ DECL_DETOUR_T(void, MaintainTurnActivity) {
+-	if (Enabled() && server->gpGlobals && g_motorsSeen.insert(thisptr).second) {
++	if (!Skip("aimotor") && Enabled() && server->gpGlobals && g_motorsSeen.insert(thisptr).second) {
+ 		float &g = *(float *)((char *)thisptr + Offsets::CAI_BlendedMotor_m_flNextTurnGesture);
+ 		// Heuristic: a time the motor set itself is positive and less than a minute ahead. Anything else is taken to
+ 		// be uninitialised memory.
+@@ -315,7 +316,7 @@ static void tickPhaseStart() {
+ 
+ void TasDeterminism::StartStateSessionStart() {
+ 	if (InResetSession()) resetSessionStart();
+-	if (InStartSequence() && !CarryLoadPending()) tickPhaseStart();
++	if (InStartSequence() && !CarryLoadPending() && !Skip("tickphase")) tickPhaseStart();
+ 	g_newSession = true;
+ 	g_motorsSeen.clear();
+ 	g_firstConnectPending = false;
+diff --git a/src/Features/Tas/Determinism/Steam.cpp b/src/Features/Tas/Determinism/Steam.cpp
+index f93600b0..aea4f41a 100644
+--- a/src/Features/Tas/Determinism/Steam.cpp
++++ b/src/Features/Tas/Determinism/Steam.cpp
+@@ -24,7 +24,7 @@ using namespace TasDeterminism;
+ // - the auth ticket answer, a game-server callback, zeroes the player's bounds until the next command.
+ // So a map, cm or save TAS only starts once the profile has loaded (WaitForProfile). From the moment its reset load is
+ // requested until the TAS ends, the profile and workshop events and the game-server callbacks are held back.
+-static bool holdSteam() { return PlayingTas() && ResetLoadRequested(); }
++static bool holdSteam() { return !Skip("steam") && PlayingTas() && ResetLoadRequested(); }
+ 
+ using Clock = std::chrono::steady_clock;
+ static Interface *g_mmEvents;
+diff --git a/src/Features/Tas/TasDeterminism.cpp b/src/Features/Tas/TasDeterminism.cpp
+index ed5b4edf..678196ad 100644
+--- a/src/Features/Tas/TasDeterminism.cpp
++++ b/src/Features/Tas/TasDeterminism.cpp
+@@ -15,6 +15,13 @@
+ 
+ #include <string>
+ 
++#include "Command.hpp"
++static std::string g_skip = ",";
++bool TasDeterminism::Skip(const char *part) { return g_skip.find(std::string(",") + part + ",") != std::string::npos; }
++CON_COMMAND(sar_rng_fix_skip, "test build: turns single parts of sar_rng_fix off\n") {
++	g_skip = std::string(",") + (args.ArgC() > 1 ? args[1] : "") + ",";
++	console->Print("sar_rng_fix_skip: %s\n", g_skip.c_str());
++}
+ static std::string g_missing;  // what the ON_INITs did not find
+ static bool g_tasOn;           // this TAS was started with the cvar on, and the cvar has not been turned off since
+ 
+@@ -104,7 +111,7 @@ static bool canPlay(const TasPlaybackInfo &info) {
+ 
+ bool TasDeterminism::OnActivate(const TasPlaybackInfo &info) {
+ 	if (!canPlay(info)) return false;
+-	if (WaitForProfile(info)) return false;
++	if (!Skip("steam") && WaitForProfile(info)) return false;
+ 	g_tasOn = Enabled();
+ 	g_step = StartStep::Warmup;
+ 	g_prerunDone = 0;
+@@ -228,11 +235,11 @@ DECL_DETOUR_T(bool, ServerLevelInit, const char *map, const char *ents, const ch
+ 		// A warm-up load only gets ResetSoundState and ResetView, a carry load nothing.
+ 		bool resetLoad = g_step == StartStep::Reset;
+ 		if (resetLoad) FlushSoundSystems();
+-		if (resetLoad) DisableLocalBackdoor();
++		if (resetLoad && !Skip("backdoor")) DisableLocalBackdoor();
+ 		if (resetLoad) ResetHostTime();
+ 		if (g_step != StartStep::Carry) {
+ 			ResetSoundState();
+-			ResetView();
++			if (!Skip("view")) ResetView();
+ 		}
+ 		if (resetLoad) ResetRandomState();
+ 	}
+diff --git a/src/Features/Tas/TasDeterminism.hpp b/src/Features/Tas/TasDeterminism.hpp
+index 1a9091fd..ff3614f4 100644
+--- a/src/Features/Tas/TasDeterminism.hpp
++++ b/src/Features/Tas/TasDeterminism.hpp
+@@ -6,6 +6,7 @@ struct TasPlaybackInfo;
+ // sar_rng_fix: every TAS plays like the first playback after launching the game (docs/determinism.md).
+ // The cvar can only be 1 in the Windows version of Portal 2. While it is 0, the functions below change nothing in the game.
+ namespace TasDeterminism {
++	bool Skip(const char *part);  // test build only
+ 	bool Enabled();  // sar_rng_fix is 1
+ 	void Unhook();   // restores the engine code and vtables patched at load
+ 
+diff --git a/src/Modules/Engine.cpp b/src/Modules/Engine.cpp
+index 266c7c56..dadf934c 100644
+--- a/src/Modules/Engine.cpp
++++ b/src/Modules/Engine.cpp
+@@ -799,7 +799,7 @@ void _Host_RunFrame_Render_Detour() {
+ 	});
+ 	// sar_rng_fix: sar_tas_skipto renders every frame, because the calls below do not run the same client
+ 	// code as a rendered frame
+-	if (engine->IsForcingNoRendering() && !TasDeterminism::Enabled()) {
++	if (engine->IsForcingNoRendering() && (!TasDeterminism::Enabled() || TasDeterminism::Skip("render"))) {
+ 		// We need to do this or else the client doesn't update viewangles
+ 		// in response to portal teleportations (and it probably breaks some
+ 		// other stuff too). This would normally be done within
