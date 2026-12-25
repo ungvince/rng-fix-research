@@ -1,0 +1,80 @@
+/*
+ * Map: Bridge The Gap
+ * Authors: Burger40, szeimartin, Blender09
+ * Time: 
+ * Platform: 
+ * Environment: 
+ * Consistency: 70%
+ */
+
+version 1
+start map sp_a2_bridge_the_gap
+// Start and stairs
+// Szeimartin
+0>|||sar_give_betsrighter|
+10>0 -1
+100>0 0
+194>0 1
++7>0 0||||strafe forward
++12>||D||autojump on
+369>||d||autojump off; strafe forward 270ups
+
+// Burger
+373>||||strafe off;decel 270
+376>||||autojump on;strafe vec 278ups forward
+
+//Pre-hop through door
+416>||||strafe vec 294ups -90deg
+435>||||strafe veccam -55deg 298ups
++50>||||strafe veccam -2deg 298ups
++10>||||strafe veccam -1.8deg max
+531>||B1||autoaim -323.771 -642.154 1152.031 
++1>||||autoaim off
+571>||d||autojump off; strafe veccam 340ups 25deg
++25>||||strafe veccam -20deg
+
+// Chamber
+// Szeimartin
+601>||O1||autoaim -545.198 -703.9 1183.139
++1>||||autoaim off;strafe vec max -24deg;setang -18.9 -29 7
++10>||U1||strafe off; autoaim -264.537 -612.896 1533.969
++3>||B1||autoaim off
++3>||||strafe -90deg
++4>||||autoaim -128.867 -1087.969 1310 
++5>||||strafe off
++5>||O1||autoaim off; absmov 0
++8>||||strafe 0deg nopitchlock
++16>||||autoaim -189.533 -620.395 1152.031; absmov 0
++1>||B1||autoaim off
++10>||D||autoaim 575.969 -130.543 1078.727
++3>||B1||autoaim off; 
++2>||||autoaim -129 -959 1403
++2>||U1||
++9>||||autoaim off
++10>||||strafe 89.5deg;
+// Cube throw (thanks Blender)
+707>||||setang -5 -170 
++8>||||setang -3 100
++7>||U1||
+
+// Szeimartin
++38>||||strafe off; setang 60 120 20
++20>||U1||
++12>||d||setang 0 180 30
++30>||||strafe off; 
++10>||||absmov -100
++73>||U1||absmov off; setang 0 15 20
++10>||||absmov 15
++7>||||strafe 15deg
+
+
+//End ele
++75>||||strafe veccam 90deg
++155>||||strafe off; absmov off
++97>||||setang 0 -90 30
++30>||||absmov 90
++50>||||absmov off 
+
++350>||||
+//Session: 1634 (27.233)
+

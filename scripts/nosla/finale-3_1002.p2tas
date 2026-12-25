@@ -1,0 +1,71 @@
+/*
+ * Map: Finale 3
+ * Author: rainbow
+ * Time: 1002 ticks (16.7)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment, sar_autorecord -1, no stop
+ * Consistency: 100%
+ */
+
+version 4
+start save sp_a4_finale3
+
+0>>
++1>|||sar_give_betsrigher; ent_fire func_areaportal close
+
+// Shoot blue just high enough to land on the hole
+10>>strafe letspeedlock -127deg
++10>>setang .95 -120 15; strafe letspeedlock -120deg
+37>||B1
+
+// Shoot orange pointing as much toward the hallway
+99>>setang 26 131 20; strafe letspeedlock -140deg
+124>||O1
+
+// Jump before going through portal to get more 
+// speed towards hallway
+134>||D10
+135>||J1||autoaim -450 -570 55; strafe letspeedlock 87deg
+136>||B1
+
+// Traverse hallway
++10>>autoaim off; setang 0 90; strafe letspeedlock 88deg
+271>>strafe letspeedlock 87.5deg
+
+// Slope down
+332>>strafe off; absmov 95
++30>>absmov -90deg
++4>>absmov off; strafe letspeedlock -32deg
+
+// Strafe along funnel
+396>>strafe letspeedlock 45deg
+409>||J1
+
++13>>strafe 84deg
++100>>strafe 87deg 758ups
+
+// Bonk on wall and go to pipe
+796>>strafe off; absmov -67; setang 14 180 20
+811>>absmov off; strafe -64deg
+839>>strafe -90deg
+845>>strafe off; absmov -64
+
+// Get off the pipe and into the door
+863>>absmov 100 .9
+864>||D||absmov 100
++6>>absmov off; strafe 145deg
++20>>strafe 180deg
+
+914>||B1
++2>>setang -75 180 8; strafe nopitchlock
++10>||O1
+// +1>|||ent_fire @transition_script kill
+
+940>>setang 0 -80
+947>||O1d||strafe off
+949>>setang -81 99 30
+
+987>>absmov 180
++6>>absmov off; strafe 180deg nopitchlock; autojump on
+
+1001>|||save sp_a4_finale4_pre|

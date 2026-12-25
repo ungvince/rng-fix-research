@@ -1,0 +1,95 @@
+/*
+ * Map: Portal Carousel
+ * Authors: Can't Even, szeimartin
+ * Time: 1964 ticks (32.733)
+ * Platform: SAR 1.12.7-pre3, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 15%
+ */
+
+version 2
+start map sp_a1_intro2
+
+// Can't Even
+// TAS start
+0>||||
+
+// Back up
+60>||||absmov 180
+69>||||absmov off
+
+// Jump out of the elevator
+192>||||absmov 0
++6>||||absmov off; strafe 0deg
++12>||D||autojump on
+
+// Start decelerating ASAP while still hitting the door trigger at the first possible tick
+264>||d||autojump off; strafe off; absmov 180 0.975
+
+// Jump through the door
+290>||||absmov 0
++9>||||absmov off; strafe 1deg
++8>||||autojump on
+
+// Redirect left
+352>||||autojump off; setang 0 78 20; strafe 1deg
++3>||||strafe 84deg
++11>||D1||autojump on
+
+// Edgebug (real)
+408>||||autojump off
+
+// On the ground
+447>||||setang 16.3 -27.070 30; strafe 61deg
+459>||D|| // Crouch to get cube
+465>||U1|| // Button
+485>||U1|| // Cube
+486>||d|| // Uncrouch because crouched :(
+
+// Cube throw
+487>||||setang 10 -65 2; decel 0
+503>||||decel off; absmov 0
+510>||||setang -3 13 5; absmov off; strafe 63deg
+515>||J1D1||
+516>||U1||
+
+// Hit the ending portal button
+517>||||strafe off; absmov 180
+522>||||absmov off; setang 9.4 144.48 40; strafe 150deg
+572>||||strafe -70deg 100ups
+579>||U1||strafe -55deg
+581>||||setang 15 -55 40
+589>||J1D1||
+
+// Pick up and throw cube
+// (inputs copied and modified from szeimartin script)
+625>||U1||
+653>||||decel 0; strafe off; absmov off; setang 83 -17 20
++13>||||absmov 168
++7>||||absmov off; strafe 168deg nopitchlock
++4>||||setang -86 168
++1>||D1J1||
++6>||U1||
+
+// Race to the ending portal
++1>||||setang 0 -84 40; autojump on; strafe -84deg
+767>||||autojump off
+781>||||setang 5 90 40; strafe 10deg
+799>||||strafe off
+
+// Movement towards the ending elevator
+833>||||absmov 90
+
+// Run a check to see if the door is actually open
+890>||||check pos -318.7 683.2 -60.0
+
+// Precise elevator movement :)
+891>||||absmov off; decel 0
+931>||||decel off; absmov 90 0.25
+
+// Activated elevator
+1703>||||setang -15 -90 60; absmov 90 0.25
+1731>||||absmov off
+
+// TAS end
+1961>||||

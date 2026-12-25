@@ -1,0 +1,72 @@
+/*
+ * Map: Triple Laser
+ * Author: Krzyhau
+ * Time: 1230 ticks (20.500)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 20%
+ */
+
+version 2
+start map sp_a2_triple_laser
+0>|||sar_give_betsrighter
+//strafing out of ele (very optimal)
+119>0 -1
++10>0 0
++62>0 0.5
++1>0 1
++7>||||strafe forward max
++11>||D||autojump on;strafe -170deg max
++13>||||strafe 180deg max
+
+// manouvering towards the doors
+// also seamshot to allow the cube fall faster into the portal
+328>||d||autojump off;setang 8 -89.999 11;strafe -167deg max
++16>0 0||B1||strafe off;
++1>0 1||||strafe max -170deg
++13>||||setang 5.45 -107.35 5;strafe max -100deg
+
+// portal shot tick 367, timed to be made as soon as doors open
++9>||D
++1>||O1|
+
+// going through doors and shooting a portal
+// close to the exit
++1>||||setang 3.5 -174 10;strafe max -70deg
++12>||B1
+
+// shooting portal right below us so we can fall into it
++1>0 0||||strafe 0deg
++5>||||setang 89 -10 5;strafe off
++7>||O1||strafe off
+
+// peek-a-portal for the laser
++1>||||autoaim 7456 -5656 70 5
+411>||DB1||autoaim off;decel off;
+
+// very fast LSG (thanks szei for help)
++1>-1 0||||setang 24 10 10;
++1>-1 0.2||||check pos 7190 -5403 5 posepsilon 5
++10>||O1
++1>1 -1||U1||setang -20 20
++1>||||setang -15 -28
++3>||||setang -38 20 3
+
++5>-0.9 -1||d||
++19>0 0||||setang 20 -14;absmov 180
+
+// doing second lsg here
++24>||||setang 20 -18;absmov 180
++2>||||setang 20 -27;absmov 180
+
+//  fun stuff in ele
++10>||U1||setang 0 180 120;absmov 180
++120>0 0||||absmov off
++30>||Z2||setang -23 176 20
++20>||||setang -23 -176 60
++156>||Z2||setang 0 180 20
++30>0 1
++8>||||strafe max 180deg
++60>0 0||||strafe off
++30>||||setang 0 0 30
++300>|||

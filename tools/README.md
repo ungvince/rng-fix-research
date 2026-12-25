@@ -9,7 +9,7 @@ sar_rng_fix_skip <part>[,<part>...]   // turns parts off; without a part, everyt
 
 The names of the parts are in [examples.md](../examples.md).
 
-1. Put `scripts/turret_blocker.p2tas` into `portal2/tas`.
+1. Put `scripts/main/turret_blocker.p2tas` into `portal2/tas`.
 2. Turn a part off and the fix on, for example `sar_rng_fix_skip cmdseed; sar_rng_fix 1`.
 3. Play the script with `sar_tas_play turret_blocker`, and compare it with a playback where no part is off.
 

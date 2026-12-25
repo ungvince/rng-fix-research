@@ -1,0 +1,90 @@
+/*
+ * Map: Laser Catapult
+ * Author: Burger40
+ * Time: 1802 ticks (30.033)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 100%
+ */
+
+version 1
+start map sp_a4_laser_catapult
+
+//movement until wheatley dialogue starts
+2>|||sar_give_betsrighter
+60>||
++20>||
++30>||Z1||absmov -90
++20>||Z1||absmov off
++30>||Z1
++16>||Z1
+178>0 1
++7>||||strafe vec max forward
++11>||J1D||autojump on
+270>||||strafe vec 299.99ups 100deg
+280>||||strafe vec max 87deg
+306>||||strafe veccam 299.99ups 0deg
+312>||d||autojump off ; strafe veccam 299.99ups 55deg
++2>||J1||autojump on
++15>||||strafe veccam 299ups 0deg
+//5.683 dialogue
+
+//Setting up the fling
+350>||||autoaim -816 -513 122 20
+440>||||autoaim off ; strafe off; setang 0 0 36 ; autojump off
+550>0 0||||setang 20.599 176.955 20;absmov 90
++14>||||absmov off
++16>||B1
++30>||||setang -16 100 30
++20>||Z1
++30>||Z1
++30>||||absmov -98
++10>||||autoaim -263 -731 72 20
++30>||O1||
++30>||||absmov off ; autoaim off
++20>||||absmov 180 0.9
++8>||||absmov off;setang 0 -90 20
+
+820>0 1
++12>||J1||absmov -165
++10>||||absmov off
++22>0 0||||setang 14.881 -96.614 16;decel 0
+
+880>||||setang -12 50 10
+890>||Z1||setang -3 62 30
+930>||Z1||setang 14.881 -96.614 10
+
+//Start flinging just in time for the dialogue skip
+942>||D|
++16>0 1||||
++8>1 1
++10>0.4 0
++13>1 0||||setang -8 -9 20
+
++63>0 0||d||autojump on;setang 16 1 26
++80>||||autojump off
+
+//Waiting around for elevator
+1220>||||absmov -8;setang -13 89 40
++12>||||absmov off
++28>||||setang -13 -31 40
++40>||||setang -20 -107 40
++40>||||setang -17 179 20
++30>||||setang 28 179 16
++26>||||setang -37 -179 16
++26>||||setang 28 179 16
++30>||||setang 2 0 20
+
+//Move into elevator
+1481>||||absmov 0
+1560>||||setang 4 -179 30
++40>||Z1
++20>||Z1
++20>||Z1
++20>||Z1
++20>||Z1
++20>||Z1
++20>||Z1
++20>||Z1
+
++150>

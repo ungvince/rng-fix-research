@@ -1,0 +1,170 @@
+/*
+ * Map: Bridge Intro
+ * Author: Burger40
+ * Time: 2162 ticks (36.033)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 80%
+ * 
+ * Bridge Intro TAS in 2162 ticks
+ * Author: Burger40
+ * 
+ * Make sure to put the bridge_good.p2rng file into your main Portal 2 folder
+ * Time spent on it: Way too much to count, but roughly around 45-50 hours.
+ * The camera clip might just be the worst trick ever to tas.
+ * 
+ * Huge shoutouts to mlugg, who fixed the rng when getting teleported up by the bridge.
+ * Without that, this map would be impossible to TAS single-segment.
+ */
+
+version 3
+start map sp_a2_bridge_intro
+rngmanip bridge_good
+
+0>|||sar_give_betsrighter
+20>|-1.9 0|||
+90>||||absmov 90
++14>||||absmov off
+170>|0 0|||setang 0 -90 14
+192>0 1||||
++7>0 0||||strafe vec max forward
++9>||D||autojump on
+//6.283 Door Trigger
+
+358>||||autojump off
+371>||d||strafe off
+396>||||strafe -92deg
++7>||||strafe vec max -90deg
++8>||D||autojump on
+423>||||strafe -83.5deg veccam
+479>||d||autojump off;strafe veccam 0deg
+492>||||autojump on
+
+//Knocking down the camera off the wall
+498>||||setang -2.698 1.959 5;strafe 0deg
+504>||O1
+510>||||setang -13 -10.295 14;strafe 0deg;autojump off
+523>||B1
+
+//Shooting the bridge in a precise way to teleport us up slightly
++1>||||setang 5.936 -3.425 10;strafe 0deg
++11>||B1
++1>||||setang -2.895 0.829 10;strafe 0deg
+544>||||decel 140
+548>||O1
+
+//Crouch jump then get teleported up by the bridge
++1>||J1D||setang -13 -180 12;strafe off;decel 60;absmov -180
++15>||O1d
++1>||||setang 12.826 59.835 10;absmov 180;decel off
+571>||||strafe 180deg
+576>||B1|
++1>||||setang -45.928 99.903;strafe 180deg nopitchlock
+
+//Button Press
++1>||U1||absmov off;strafe off;decel 0
++1>||||setang 10 -2.3 6
++7>||||decel off;absmov 180
+590>||B1
++1>||||setang 10.031 82.3 10;absmov 180
+600>||||strafe vec max 180deg
+602>|||
+604>||O1||strafe off;absmov off;decel 0
+
+//Setting up for the camera clip
++3>||U1||setang 21 -66 6;absmov off
++1>||||decel 0;strafe off
++7>||||setang 89 -5 10;absmov 0
++4>||||absmov off
++3>||||setang -19 -6 4;absmov 180
++4>||||absmov 180
++5>||||setang -19 -10 5;absmov 180
++5>||||decel 0;absmov off;strafe off
+
+
+
+//Camera Clip starts here
+645>|-0.136 0
++1>|-0.580 0.068|U1
++1>|-1.901 0.102
++1>0 0.5|-1.705 0.273
++1>0 1|-2.046 0.273
++1>0 1|-2.455 0.239
++1>|-2.489 0.205
++1>|-2.455 0.136
++1>|-1.841 0.068
++1>|1.057 0.034
++1>|-0.341 0.068
++1>|-0 -0
++1>|0.239 0
++1>|0.477 0.034
++1>|0.818 -0.068
++1>|1.262 -0.205|D
++1>|1.671 -0.341
++1>|1.773 -0.443
++1>|2.080 -0.580
++1>|1.705 -0.546
++1>0.5 1|1.773 -0.716
++1>1 1|1.739 -0.750
++1>|1.603 -0.784
++1>|1.432 -0.784
++1>|1.228 -0.784
+// +1>|1.159 -0.887
+// +1>|1.330 -1.159
+
+//Slowing down, shooting the bridge portal and grabbing the cube
+670>0 0|0 0|||decel 100
++6>||d||setang 27.607 14.58 10;strafe 0deg 270ups nopitchlock
+690>||O1||autojump on
+696>||||decel off;setang -79 -179.3 10;strafe 0deg 280ups nopitchlock
++10>||U1
++2>||||setang 14 0 10;strafe 0deg 280ups
+
+//Dropping the cube, so we can shoot the next portal as soon
+//as we get through the current one.
+717>||||strafe 0deg
+740>||U1
+
+750>||||setang -7.2 -19.40 20;strafe 0deg
+773>||O1||autojump off;strafe off;decel 0
++1>||U1
++2>||||setang 11 1 10;absmov -6
+790>||||decel 0;absmov off
+
+//Cube through glass
+792>||||setang 22 110 14
+806>||U1
++1>||||absmov 180
++7>||||strafe 180deg
++5>||||strafe off;absmov 0
+830>||||setang 1.7 94.5 6;strafe 0deg
+836>||O1
++1>||||strafe 0deg
+841>||||setang 9 -90.3 6;strafe -90deg
+848>||B1
+
+//Killing Time
+857>||||autojump on
+921>|-5 0
+
+1019>|0 0|J||setang -20 135 10;strafe off;decel off;autojump off;absmov off
+1117>||||
+1250>||||setang 0 -90 20;absmov 90
++20>||B1||absmov -90
+
+1344>||||strafe 180deg
+1386>||||strafe 90deg
+1430>||||setang 16.7 90 14;strafe 90deg
++60>||||strafe off;absmov off
+1520>||||setang -59.4 90 64
++12>||Z1
++66>||Z1
++10>||||setang 0 90 14
+
+1846>||||absmov 90
++7>||||strafe 90deg
++55>||||strafe off;absmov off;setang 0 -90 20
+
+
+//to beat: 14.117 dialogue
++300>|||

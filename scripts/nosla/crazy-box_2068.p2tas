@@ -1,0 +1,65 @@
+/*
+ * Map: Crazy Box
+ * Author: AMJ
+ * Time: 2068 ticks (34.467)
+ * Platform: SAR 1.12.7-pre7, build 8491, Linux
+ * Environment: sar_autorecord -1, ??
+ * Consistency - 90%
+ *
+ * Woot woot free timesave!
+ * It's worth mentioning that szeimartin has been theorycrafting a
+ * different route for this, with a peek-a-portal to below the cube.
+ * If achieved, this will save about 0.6sec.
+ */
+
+version 2
+start map sp_a3_crazy_box
+0>|||sar_give_betsrighter
+2>||||autoaim 2109.554 -713.594 124.383
+// 5>|||ent_remove @transition_script
+10>||||absmov 90deg 0.25
+188>||||autoaim off; setang 0 -90 70
+200>||||absmov off
+249>||||absmov -90deg
++7>||||absmov off; strafe -90deg
++2>||D||autojump on
+390>||||setang 20.5 -90 15; strafe -90deg nopitchlock
+413>||B1
+430>||||setang -58.940201 -174.780045 26; strafe -90deg nopitchlock
+434>||||autojump off
++2>||d
+457>||O1
++2>||||strafe off; setang 25 180 10
+479>
+487>||B1||autoaim 975.969 -520.031 1855.969
++1>||||autoaim off; setang 90 90 11
++11>||O1
++1>||||autoaim 576 -1024 1536.031 11
+506>||D
+511>||B1
++1>||||autoaim off; setang 12 -104 15
+531>||O1||autoaim 1271.969 -1152.117 1679.990
+532>||||autoaim 476.427 -1007.675 1536.031 11
+543>||O1
+566>||B1||autoaim 887.613 -520.031 1732.286
++1>||||autoaim 523.133 -1010.026 1633.750 9
+576>||U1
++2>||||autoaim off; setang -30 -26 22
++24>||||setang -30 154
+608>||U1
+624>||||autoaim off; setang 47 -90 15
+639>||B1
++1>||||autoaim 627.552 -510.942 1536.031 26
+666>||O1
++1>||||autoaim 1143.969 -1472 1952 11
+678>||B1
++1>||||autoaim off; setang 0 90 60
+696>||||strafe 299.999ups 79.43deg
+739>||d||strafe off; absmov -88deg; decel 0ups
+752>||||check pos 630.7 -301 1979 posepsilon 5
+820>||||absmov off; decel 0ups
++452>||||absmov 90deg
++7>||||absmov off; strafe 90deg
++10>||D||autojump on
++91>||d||autojump off; strafe off; setang 0 -90 60
+2068>

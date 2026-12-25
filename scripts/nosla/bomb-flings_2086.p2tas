@@ -1,0 +1,85 @@
+/*
+ * Map: Bomb Flings
+ * Authors: sear, szeimartin, lucasskywalker
+ * Time: 2086 ticks (34.767)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 80%
+ */
+
+version 1
+start map sp_a3_bomb_flings
+
+// Start stuff
+0>|||sar_give_betsrighter|
+
+/* Aiming the first portal on the wall
+For some reason changing this breaks the slope boost
+so don't touch this if you don't want to redo basically everything */
+40>||||setang 8.5 -9 70
++70>||B1||
+
+// Looking forward and moving back
++1>||||setang 0 90 70
+200>0 -1
++40>0 0
+
+// Go
+260>0 1
++7>0 0||||strafe forward 90deg
++24>||DJ1||
+
+// About everything here is pretty precise, setting up the slope boost
++33>||D||strafe veccam 96.7deg 285ups; autojump on
++43>||||
++11>||||strafe veccam 0deg 299ups
++25>||||strafe veccam -2.85deg
+
+// Hopping towards the portalable surface
+468>||d||autojump off;strafe veccam -35deg
++7>||||autojump on
++20>||||strafe off; setang -56.23725 -95.18328 18
++20>||O1||
++1>||||setang 0 -23 18
+// +7>||d|| strafe veccam -35deg
++36>||||autojump off; strafe veccam -83.8deg
++9>||||autojump on
++45>||||autojump off; strafe veccam 0deg
++3>||||autojump on
++45>||||autojump off; setang 31.4 74.88 8; strafe 0deg 299ups
++6>||||strafe off; decel 0
++1>||||decel off;absmov 180
++2>||B1||
++14>||||absmov off; decel off; strafe -172.5deg; setang 10 -40 10
++12>||B1||strafe off
++8>||||setang 66 -90 5
++14>||O1||absmov 90 0.05
++1>||||setang -35.00314 -56.64162 5; absmov 90 0.05
++6>||||absmov 180
++6>||D||
++5>||O1||setang -34.97068 -56.61565; absmov off
++1>||d||absmov off; 
++1>||||
++5>||||strafe 90deg nopitchlock; setang 89 -89 5
++5>||B1||strafe off; absmov 90; setang 30 -89 5
++15>||||absmov 180
++14>||||strafe -130deg 150ups
+// +10>||D||
++8>||D||
++4>||||absmov -80 0.8
++8>||||strafe -86deg
++12>||||setang 7 0 10; strafe 0deg
++8>||||decel 0
++4>||||strafe off; absmov 90 0.8
+819>||O1||strafe 90.5deg
++2>||d||setang 0 90 30; strafe 92.3deg; autojump on
++105>||D||strafe veccam 89.5deg
+1004>||d||autojump off
+1024>>strafe 180deg veccam
+1037>||J1||setang 0 180 5; strafe 180deg 295ups
+1069>>strafe -90deg 295ups veccam
+1090>||J1||setang 0 -90 10; strafe -90deg
+1136>>strafe off; absmov -90 0.85
+1214>>absmov off
+1220>>setang 0 90 120
++120>

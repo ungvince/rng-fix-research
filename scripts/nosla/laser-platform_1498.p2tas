@@ -1,0 +1,142 @@
+/*
+ * Map: Laser Platform
+ * Author: szeimartin
+ * Time: 1498 ticks (24.967)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 3%
+ *
+ * This script hits a fadeout trigger after the cubeclip,
+ * To avoid the screen going completely dark, you can run
+ * a "fadein" command in order to bring it back.
+ */
+
+version 1
+start map sp_a4_laser_platform
+
+// Stuff
+0>|||sar_give_betsrighter|
+
+// Stairhops
+100>0 -1||||
++30>0 0||||
+178>0 1||||
++7>||||strafe -0.4deg 
++11>||D||autojump on
+
+// Portals and getting in position
++114>||B1||setang 6 20
++10>||||strafe veccam forwardvel
++2>||O1||setang 10 26; autojump off
++16>||||strafe veccam 90deg
+
+//Portal on the far wall
++13>||dB1||setang -20 -50
++2>||||strafe off; setang 27.3 72.5 12
+
+// Portal stand
++11>||||decel 0
++2>||O1||absmov 0; decel off
+
+// Reportal
++10>||||setang -24 75 5
++7>||B1||
+
+// Button
++2>||||strafe -56deg; setang 8 -56 30
++37>||||strafe off; absmov 124
++10>||U1||setang 0 124 10
+
+// Back to portal
++4>||||strafe veccam 124deg
++4>||B1||setang -26.5 -16.8
+
+// Setting up super reportal
++43>0 0||||strafe off; absmov off; decel 0
++6>||||absmov -160 0.7
++1>||||absmov off; setang -10 71.9 2
+
+// Getting stuck
++3>||J1B1||
+
+// Reportals (5)
++6>||||setang -85 0 6
++6>||O1||
+repeat 3
+    +12>||O1||
+end
++2>||||setang 43 0 8
++10>0 0||O1||
+
+// Flying through the air, grabbing the cube and setting up a portal
++1>||D||setang 65 90; strafe 180deg
++10>||||strafe -90deg nopitchlock
++1>||B1||setang 22.89 81.55
++4>||U1||setang 65 100
++2>||||strafe -90deg
++1>||||setang -30 161 10
+
+// Dropping cube, start to pray about here
++30>||U1||strafe off; strafe 180deg
+
+// Other portals and going through portal
++10>||||setang 3.1 46 16
++20>||O1||
++2>||||setang 14 148 8
++10>||dB1||strafe forwardvel
++2>||U1||setang 25 -130 12
++12>||U1||
++4>||||strafe 90deg; setang 3 65 5
+
+// Fake oob - falling, dropping cube and placing portals
++13>||||strafe off; decel 0; setang 65 0 2
++6>||U1||decel off; absmov -10
++10>||U1||
++30>||B1||setang 35 50; 
++4>||||absmov off; decel 0
++8>||O1||setang 25 0
+
+// Picking up cube and moving to the right place
++1>||U1||setang 35 -20; absmov 0 0.3
++2>||||setang 0 0 10
++12>||||setang -29.98 0 8; decel off; absmov 0 0.398255
++6>||||absmov off
+
+// Cube clip
++10>||U1||
++2>0 1||D||
+
+// Outside - Falling down
++22>||||decel 0; setang 0 180
++8>||d||decel off; absmov 90
+
+// Strafing to the right position and turning towards it
++6>||||strafe veccam 90deg 299ups
++37>||||strafe veccam 0deg 290ups
++1>||||check pos 866.3 -897.0 -542.1 // This check can produce false positives
++21>||||strafe veccam -1deg; autojump on
++26>||D||
+
+// Redirect
++232>||||autojump off; strafe veccam -90deg 295ups
++13>||D||autojump on
++4>||||strafe veccam -91.1deg 299ups
+
+// Falling down, moving to the right place midair
++78>||||strafe off; decel 0
++21>||||absmov 90
++3>|||absmov off; strafe 90deg 299ups //This doesn't actually do anything, but I'm leaving it in just in case
++10>||||strafe 180deg 299ups
++34>||||decel 0; setang 0 0
+
+// Start strafing towards the exit pod
++8>||||decel off; strafe veccam 0deg 299ups
++6>||D||strafe veccam 0deg 299ups
++42>||||strafe veccam 0deg; autojump off
++61>||||strafe off; setang 89 0 15
+
+// Uncrouch to hit the trigger earlier
++10>||d||absmov 135
+
+
++250>|||

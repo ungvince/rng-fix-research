@@ -1,0 +1,127 @@
+/*
+ * Map: Laser Chaining
+ * Authors: Can't Even, szeimartin
+ * Time: 1510 ticks (25.167)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 75% (somehow)
+ */
+
+version 1
+
+start map sp_a2_laser_chaining
+
+// Start
+// Author: Can't Even
+0>|||sar_give_betsrighter|
++69>||||absmov 180
++3>||||absmov off
+
+// Circlejump - Tick 297 with simple jump
+// NOTE - This circlejump can be initiated 3 ticks earlier,
+// but this is done to hit the door cycle as late as possible,
+// letting us carry as much speed into the door as possible
++123>||||strafe 0deg max vec
++17>||||autojump on
+
++88>||||autojump off; decel 0
++18>||||decel off; strafe 0deg max vec
+
++13>||||autojump on
++10>||||strafe 5deg 306ups vec nopitchlock
+
+// Last jump down to the platform
++60>||||setang -23 -98.3 45
++45>||O1||
++5>||||setang 77 0 40
++40>||B1||
++1>||||setang 22 110 5
+
+// Grab the cube and strafe to the portal
++5>||U1||strafe 0deg max vec
+
+// Start turning the cube to the right angle
+// Szei: I changed this angle slightly to make the door activation a bit more consistent
++20>||||setang -8 147.82 60; strafe 0deg max vec
+
+// Landed on the platform
++65>||||autojump off
++10>||||strafe off; decel 0
++8>||||decel off; absmov -120
++1>||U1
++2>||||absmov 180
++7>||J1||absmov off; setang -16 165 25; strafe 180deg 297ups vec
++25>||B1
++1>||||setang -19.3 161.3 11; strafe 180deg 297ups vec
++11>||B1
++1>||||setang 75 -90 40; strafe 180deg 297ups vec
++6>||||strafe -170deg 297ups vec
+
+// Off the platform
++12>||||strafe off; decel 0
++22>||O1||decel off; absmov -90
++2>||||setang 30 -90 6
++4>||||absmov off; setang -18 -173 12; strafe -90deg max vec
++11>||||strafe off; decel 45
+
+// Shoot the portal peek
++10>||O1
++1>||||setang 86.36 -111.31 31; absmov -15
++3>||||absmov off; strafe -15deg max vec nopitchlock
+
+// Shoot the portal at the bottom
++28>||B1
++1>||||absmov 180; setang 29.999 180
++13>||||absmov -90
++2>||||absmov off; strafe -90deg max vec
++4>||||strafe -20deg max vec
+
+// Grab the cube
++4>||U1||setang 13.21 163.37
++1>||||setang 0 80
++1>||||setang 0 -175 14
++14>||||strafe off; setang 0 -171.27; absmov -170
++12>||||absmov off; strafe -170deg max vec
++6>||||strafe off; decel 0
+
+// Drop the cube and look + shoot the catapult portal
++17>||U1
++1>||||setang -13.4 31.5 20
++16>||||absmov 180
++6>||D||absmov off
++7>||O1
+
+// Szeimartin
++1>||U1||setang 30 -43; strafe 180deg max vec nopitchlock
++4>||||strafe 90deg max vec nopitchlock; setang 45 180
++3>||J1||
+
+// Redirecting with the camera
++3>||||strafe off
++11>||d||setang 85 -150
++4>||U1||absmov off; decel 0
++3>||||absmov 135deg; setang 0 100
++12>||||strafe 100deg
+908>||B1||autoaim -512 740 610
++1>||||autoaim off; strafe -90deg
+
+// Through the portal, look at the destination
++9>||||setang 0 0 40; autojump on; strafe 0deg
+
+
+// Through the door
++82>||||autojump off; strafe off; absmov -175
+
+// Setting up for and doing the prehop
++30>||||absmov 175
++100>||||absmov off
++23>||||absmov 0
++7>||||strafe 0deg
++10>||||autojump on
+
+// Turn around
++90>||||autojump off; strafe off; setang -12 180 40; absmov 90 0.3
++28>||||absmov off
+
+// TAS finish
++261>||||

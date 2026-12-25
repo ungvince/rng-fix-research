@@ -1,0 +1,117 @@
+/*
+ * Map: Portal Gun
+ * Author: Blenderiste09
+ * Time: 1732 ticks (28.867)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 70%
+ */
+
+version 1
+start map sp_a1_intro3
+
+0>|||
+150>0 -1|
+170>0 0|
+192>||||absmov 90
+
+//344: 290.89vel
+//     167.9 (higher better)
+
+//stairs 9.183
++7>||||strafe max forward
++11>||D||autojump on
++82>||||decel 235
++4>||||strafe 240ups 90deg
++30>||||strafe max 90deg
++12>||d||setang 0 80 6;strafe max 75deg
+392>||||autojump off;strafe veccam max 23deg
+429>||D||autojump on;strafe vec max 23deg
+436>||||strafe vec max 28deg
+462>||||autojump off;strafe veccam 299ups 103deg
+464>||J1d
+475>||||strafe veccam max 112deg
+495>||||strafe veccam max 176deg
+//499>||||strafe veccam 299ups 176deg
+502>||||autojump on;strafe veccam 299ups 176deg
+508>||||strafe veccam max 176deg
+540>||||autojump off
+560>||||absmov off;decel 0;strafe off
+578>||||decel off
+
+
+
+580>||||absmov 49
++4>||||absmov off; strafe veccam 140ups 49deg
++10>||||strafe veccam 200ups -90deg
++20>||||strafe veccam 200ups 179deg
++36>||||strafe veccam max 90deg
+686>||||autojump on;strafe veccam max 86deg
+
+//554vel boost
+//Portal entry old: 4.350
+//Door trigger old: 1.817
+
+//Portal entry new: 4.250
+
+763>||U1||setang -14.850 43.623 20;strafe vec max 86deg
++7>||U1
++7>||U1
+784>||U1
+786>||||setang 4.5 94 6;strafe 88deg; autojump off
+792>||B1||strafe off; absmov 140
+
+//1st peek
++1>||||setang -20 22 10
++10>||||
++3>||B1||absmov 90 0.85
+
+//2nd peek
++1>||||setang -6.3 55.7 8; 
++11>||B1||absmov 100 0.5
+
+//3rd peek
++1>||||setang 0 30 8; 
++11>||B1||absmov 90 0.69
+
+//4th peek
++1>||||setang -5 77.7 8; 
++11>||B1||absmov 90 0.57
+
+//5th peek
++1>||||setang 0 143.9 8
++11>||B1||absmov 90 0.595
+
+//6th peek
++1>||||setang 0 134 8
++12>||B1||absmov 90 0.563
+
+//7th peek
++1>||||setang 0 90 8
++12>||B1||absmov 90 0.628
+
+//8th peek
++1>||||setang 11 21 8
++11>||B1||absmov 90 0.5665
+
+//9th peek
++1>||||setang 16 84.8 8
++12>-0.3 1||B1||
+
++1>||||absmov off
++13>0 0||||strafe max right veccam
++10>||||strafe max 90deg veccam
++25>||||autojump on
++60>||||autojump off; strafe off
+
+//end
++1>||||absmov -88.5; setang 0 90 10
++150>||||absmov off
++173>||||absmov 90
++7>||||absmov off; strafe max 90deg vec
++56>||||autojump on
+
++90>||||autojump off; strafe off; setang 0 -90 60
+
+//1772
++200>|

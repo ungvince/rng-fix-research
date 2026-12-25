@@ -1,0 +1,120 @@
+/*
+ * Map: Smooth Jazz
+ * Author: Burger40, Krzyhau, Can't Even
+ * Time: 1306 ticks (21.767)
+ * Platform: SAR 1.12.7-pre3, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 10%
+ */
+
+version 1
+start map sp_a1_intro4
+
+// Burger's part
+0>|||
+110>||||absmov 180
++20>||||absmov off
+194>0 1
++7>||||strafe vec max forward
++11>||DJ1||autojump on
+288>0 0||d||autojump off;decel 150;strafe off
+//Door 4.917
+
+320>0 1
++7>||||strafe vec max forward
++10>||D2J1||autojump on
+
+// Krzyhau's part
+
+// prepare for seamshot setup
++73>||||autojump off
++4>||||strafe veccam -90deg
++34>0 0||||strafe off;decel 0;setang 89 180 30
+
+// peek-a-portal double seamshot setup
+// sometimes it fails because orange portal opens
+// too late and i have no fucking idea why
++32>||||absmov 0
++8>||||strafe max forwardvel
++20>||||strafe off
++2>||D1J1
++43>||B1||
++1>||||absmov off;setang 0.003 -69 10
+
+// fuck it manual absmov
++13>0.9 -0.35||||
+
+// seamshot happens here
++7>0 1||||absmov -90 0.013
++1>||B1|
+
+// peek-a-portal below the cube 
+// so we can preserve it for later
++1>||||setang 44 -80 12;decel 0
++2>||D
++6>||||decel off;absmov -90
++8>||||absmov off;strafe max forwardvel
++4>0 0||||strafe off;absmov 90 0.6
++2>||||absmov off;decel 0
++5>||B1||decel off
+
+// now placing the portal on the wall
+// preparing for seamshot through doors
++1>||||setang -34.93 -125 10;absmov 90
++1>||d
++4>||||absmov -90 0.98
++14>||B1||
+
+// seamshotting through the doors here
+// super inconsistent because of the cube
++1>||||setang 0 -89.99993 20;absmov -90 0.99
++29>||B1|
++1>||||absmov off;setang -10 0.035 10;decel 0
++6>||||decel off;absmov -90 0.78
++5>||B1
++1>||||absmov off;decel 0
+
+// quickly turning around and grabbing the cube
++1>||U1||setang 10 100;absmov 90;
+
+// preparing for the cube clip
++2>||||setang -1 -90;
++1>||||setang -25 -130 6;
++13>||||absmov off;setang -38 -90.4 6;decel 0;
++10>||||setang -39 -90.6 6
+
+698>||U1||
++2>||||decel off;setang 0 72 18;absmov -90;
++8>||J1D1
+
+719>||||absmov -10
++1>||||check pos 995 -558 128 posepsilon 16
++13>||||setang 0 0 20; strafe max -11deg
+
+// Can't Even's part
+// Moving around the ANNOYING corridor
+744>||||absmov off; strafe -45deg
+754>||||check pos 1076.3 -598.3 134.0
+777>||||strafe 90deg
+792>||||autojump on; strafe 40deg 299ups
+
+// Straighten out to enter the door
+827>||||strafe off; autojump off; decel 0
+833>||||decel off; absmov 4
++5>||||absmov off; strafe 0deg 298ups
++21>||||autojump on
+
+// Trigger hit
+873>||||strafe off; autojump off; absmov 180
+892>||||absmov off; strafe 180deg
+901>||J1||
+941>||||strafe off; absmov -2
+954>||||absmov off; strafe 0deg
+985>||||autojump on
+
+// In the elevator
+1093>||||strafe off; autojump off; setang -12 180 40
+1094>||||check pos 2140.9 -524.9 5.0 posepsilon 16 // Bonks occasionally happen, last check to make sure everything is secure
+
+// TAS End
+1305>||||

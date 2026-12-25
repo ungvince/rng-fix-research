@@ -1,13 +1,16 @@
-# What `sar_rng_fix` fixes, with examples
+# Research behind `sar_rng_fix`
 
 `sar_rng_fix 1` is a proposed change to [SourceAutoRecord](https://github.com/p2sr/SourceAutoRecord) that makes
 Portal 2 TAS scripts play the same way every time: on every playback, after every game launch, and on Intel and AMD CPUs.
 
-This repository shows what each part of it does, with a script where exactly that part matters.
+This repository explains why playback is random without it, how each cause was found, and what each part of the change does,
+with scripts where exactly that part matters.
 
-- **[examples.md](examples.md)**: every change, what goes wrong without it, and a measured example
+- **[docs/research.md](docs/research.md)**: the causes in depth, with nine case studies
+- **[examples.md](examples.md)**: every part, what goes wrong without it, and a measured example
+- **[scripts/](scripts)**: all 136 test scripts, with their authors and what they need
 - **[data/](data)**: all measurements as CSV files
-- **[scripts/turret_blocker.p2tas](scripts/turret_blocker.p2tas)**: the main example. It starts on a normal game map and
+- **[scripts/main/turret_blocker.p2tas](scripts/main/turret_blocker.p2tas)**: the main example. It starts on a normal game map and
   needs no extra files.
 - **[tools/switches.patch](tools/switches.patch)**: adds a console command that turns single parts off, to repeat the tests
 
@@ -42,7 +45,8 @@ angle of the player and of every recorded entity, on every tick:
 | 54 community scripts, 2 playbacks each | 54 of 54 | 54 of 54 |
 | 63 maps, 2 playbacks each | 63 of 63 | 63 of 63 |
 
-The results on the two PCs are also identical to each other, for all 128 scripts and maps.
+The results on the two PCs are also identical to each other, for all 128 scripts and maps
+([data/windows-proton.csv](data/windows-proton.csv)).
 
 **"The same every time" does not mean "successful every time".** The fix always gives the result of one playback after a
 fresh game launch. If a script fails in that playback, it now always fails, and its inputs need a change (or the
@@ -57,9 +61,9 @@ Any difference from the correct result is caused by the missing part.
 All of these runs used Proton on an AMD CPU, with up to 8 games running at once. Both matter for the numbers with the fix
 off: they depend on timing, so expect other numbers on your PC.
 
-## Scripts and credits
+## Credits
 
 `turret_blocker` was written by [UngVince](https://github.com/ungvince), who also maintains this repository.
 
-54 of the scripts are from the community's NoSLA full-game TAS. They belong to their authors, so they are named
-here but not included. [data/fix-off.csv](data/fix-off.csv) lists the authors of each one.
+The scripts in [scripts/nosla](scripts/nosla) are from the community's NoSLA full-game TAS and belong to their authors, who are
+listed in [scripts/README.md](scripts/README.md).

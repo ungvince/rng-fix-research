@@ -1,0 +1,92 @@
+/*
+ * Map: Repulsion Polarity
+ * Author: Krzyhau
+ * Time: 1946 ticks (32.433)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 2% with rngmanip, <0.1% without
+ */
+
+version 3
+start map sp_a4_jump_polarity
+rngmanip repulsion-polarity
+
+0>|||sar_give_betsrighter
++30>0 -1||||
++20>0 0||||
++130>||||absmov 180
++7>||||strafe 180deg
++11>||D||autojump on
++188>||d||autojump off; absmov off; strafe off; decel 0
++20>||||absmov 11 0.8
+
+// preparing the gel to land close to the fizzler
++40>||||absmov off
+550>||Z1||setang 7 174 30
+650>||Z1||setang -14 -178 30
+684>||J1D1
+685>||B1
++1>||||setang 80 0 20;absmov 0 1
+710>||O1|
++1>||||setang -12 -175 10;absmov 180
++11>||B1
++1>||||setang -12 -180 8
+
+// getting qc here
+741>||D
++2>||O1||
++1>||||absmov off;decel 0;setang 8 -179.6 10
++11>||B1
++1>||||setang 89 180 10
++11>||O1
+
+// flying into the portal to get height and do wacky peek-a-portal
++1>||||setang -9 180 10;absmov 0
+807>||O1
++1>||||strafe 110deg max nopitchlock;setang -89 140 10
++11>||O1||check pos 1458 -49 206 posepsilon 16
+
+// getting the peek-a-portal
++1>||||setang -17.9 153.9 10
+854>||B1
+
+// going into the funnel
++1>||d||strafe off;absmov 180;setang 0 180 10;
++1>||D
++10>||O1
++1>||||setang 1 139.2 12
++5>||||absmov off;strafe max 180deg;
+
+// just walked into the funnel, wait for cfg
++8>-1 0||B1||absmov off;strafe off
++5>0 0||||setang -54 -133 20
++12>||d
+
+// fly out with cfg and reportal
++13>||O1
++1>||||setang 0 -90 18
++21>||O1||
+
+// navigating to the end
++1>||||strafe 299.999ups 135deg veccam
++25>||||check pos 1335.5 1121.8 409.2
++66>||||strafe 97deg 299.999ups veccam
++6>||||strafe 97deg max veccam
+
++91>||||setang 0 90 150
++59>||||strafe 87deg max
++94>||||strafe 90deg max
+
+// epic rotations
++150>||||strafe off
++30>||D||setang -30 -90 23
++23>||d||setang 0 90 13
++30>||D||setang 30 -90 23
++23>||d||setang 0 90 13
+
+// entering the ele
++69>||||absmov 90
++7>||||strafe max 90deg;absmov off
++40>||||strafe off;setang 0 -90 40
+
++600>||||

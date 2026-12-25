@@ -1,0 +1,204 @@
+/*
+ * Map: Escape
+ * Author: Burger40
+ * Time: 2256 ticks (37.600)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 90%
+ *
+ * Rewrote it once because of new save from Jailbreak, saving 10 ticks.
+ * There is a setup for the pancake shot that can be reused to sync up with
+ * turret factory to not need to re-write the entire map in case an
+ * improvement to Escape is made.
+ *
+ * Update 2: Found a route where we can use the turret to boost ourself
+ * forward (Object bonk). This saved 84 ticks in total.
+ *
+ */
+
+version 2
+start save sp_a2_bts2
+
+0>|||sar_give_betsrighter
+1>||D||strafe veccam 280ups -100deg;autojump on
+24>||||strafe veccam 286ups 2deg
+60>||||strafe veccam 330ups 2deg
+80>||d||autojump off
+88>||||strafe veccam -95deg
+132>||||strafe veccam 269.99ups 5deg
+146>||J1D||strafe veccam 299ups 5deg
++1>||||strafe veccam 299.99ups 83deg ; autojump on
+188>||||strafe veccam max 82.3deg
++36>||||strafe veccam max 88deg
+//3.917 Turret Trigger
+
+236>||d
+280>||d||autojump off
+288>||||strafe veccam 4deg
+297>||J1D||autojump on
+326>||||setang 9.195 -13.525 16;strafe 4deg
+344>||B1
++1>||||autoaim 1945.89 -2864 74 10;strafe -2deg
++11>||O1
++1>||U1||autoaim off;setang 15 113 6;strafe -6deg
+370>||||setang 19 11 6;strafe -6deg
+380>||||autojump off;strafe -6deg
+391>||d||strafe -37deg
+392>||||setang 19 11 6;strafe -37deg
++1>0 0||||autoaim off
+400>||||strafe -34deg
+408>||||strafe 259.99ups right
+412>||||strafe 215.99ups right
+416>||||strafe 215.99ups right
+418>||||strafe 215.99ups right veccam
+432>||D||autojump on
+//Portal Passthrough 6.917 (3.000)
+
+//Setting up hops for the hop save
+441>||||strafe veccam 297ups 85deg
+508>||||strafe veccam 299ups 132deg
+534>||||strafe veccam 299ups 172deg
+543>||||strafe veccam max 176deg;autojump off
+581>||d||
+589>||||strafe 172deg
+
+//Going around the invisible wall
+592>||D||strafe veccam 297ups 82deg;autojump on
+624>||||strafe veccam 345ups 84deg
+654>||||setang 0 -84 6;strafe 345ups 97deg
+675>||||setang 0 97;strafe 345ups 97deg
++1>||U1
++1>||||setang 0 -90 4;strafe 95.9deg
++10>||U1
+700>||||strafe 95deg
+
+
+//start at 675
+//719:
+//pos: -1710, lower better
+//vel:553
+
+/*
+677>||||setang 0 97;strafe 345ups 97deg
++1>||U1
++1>||||setang 0 -90 4;strafe 97deg
++10>||U1
+*/
+
+
+
+//Setup for perfect stairhops
+// 690>||||strafe max 95deg
+// 700>||||strafe max 95deg
+// 720>||||strafe max 94deg
+780>||||strafe 90.5deg
+799>||||setang 0 90;strafe 90.5deg
++1>||U1
++1>||||setang 0 -90 4;strafe 90.5deg
+812>||U1
+830>||||setang 20 -90 10;strafe 90deg
+860>||||setang 0 90;strafe 90deg
++2>||U1
++1>||||setang 10 -90 4;strafe 90deg
++15>||U1
+
+//838: 467velocity
+//877: 608velocity
+
+//Redirect
+916>||d||autojump off;strafe vec 90deg
+917>||||setang 0 180 10;strafe 0deg
+928>||||strafe 0deg 299ups
+931>||||strafe -2deg 299ups; autojump on
+934>||||strafe -3deg
+938>||||setang 0 0;strafe -3deg
++3>||U1
++1>||||setang 0 180 4;strafe -3deg
++12>||U1
+980>||||strafe -2deg
+1004>||||setang 0 0;strafe -3deg
++3>||U1
++1>||||setang 0 180 4;strafe -3deg
++12>||U1
+
+
+//land 1027, 522vel, 2040pos, higher better
+
+1027>||||autojump off;strafe -2deg
+1033>||||setang 10 -90 6;strafe 90deg
+1041>||||strafe 90deg 299ups
+1043>||||autojump on;strafe 90deg 297ups
+1056>||||strafe 92deg
+1074>||||setang 0 92;strafe 92deg
++2>||U1
++1>||||setang 0 -90 4;strafe 92deg
+//+22>||U1
+1110>||||setang 0 90 12;strafe 92deg
+
+
+//1098 land, 428vel, 285pos, higher better
+
+
+1155>||||strafe 90deg 557ups
+1200>||||autojump off;strafe 90deg 299ups
+1212>||J1D||strafe 90deg
+
+
+
+//NEW Elevator: 20.583
+//newer: 20.450
+
+//In elevator
+1241>||d||strafe 135deg
+1254>||||strafe off
+
+
+1270>0 0||d||strafe off;autojump off
++10>||||setang 4 -89 30
++50>||||absmov -90
++24>||||absmov off
+1370>||||setang -60 90 40
+1460>0 0||||setang 9 -96 20
+1480>||||setang 5 -100 20
+
+//Pancake setup
+1530>||||absmov -137
+1590>||||absmov off;setang 0 91.5 14
+1613>||||absmov -88.5
++367>0 0||||absmov off
++2>|||
+
+//Start the prehop here
+2040>0 1
+//good: origin: 2172.690918 1408.281250 624.031250
+//      angles: 0.000000 91.500008 0.000000
++7>||||strafe vec max forward
++10>||||autojump on
++16>||||autoaim 2144 1699.731 657.926
++1>||O1
++1>||||autoaim off ; autojump off
++20>||||autoaim 2192 1999 801
++1>||B1
++1>||||autoaim off
++5>||||strafe veccam max -171deg
++8>0 0||||strafe off
++4>||||autoaim 2166 1999 818.2 20
++20>||B1
++1>||||autoaim off
++7>||||autoaim 2144 1948 673 20
++20>||O1
++1>0 1||||autoaim off
++9>0 0
++10>||||setang -0.138 89.445
++18>0 -1||J1|
++12>|||fadeout
+repeat 25
+    +1>|||fadeout
+end
++1>0 1|||fadeout
+repeat 16
+    +1>|||fadeout
+end
+2261>|||
+
++100>

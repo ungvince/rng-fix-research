@@ -1,0 +1,92 @@
+/*
+ * Map: Funnel Intro
+ * Author: Burger40
+ * Time: 1574 ticks (26.233)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, YES stop bind
+ * Consistency: 8%
+ */
+
+version 1
+start map sp_a4_tb_intro
+2>|||sar_give_betsrighter
+60>||||autoaim 1114 95 -447 100
+90>0 -1
+100>0 0
+160>||||autoaim off;setang 0 90 20
+
+180>0 1|||
++7>||||strafe vec max 90.03deg
++11>||DJ1||autojump on
+270>0 1||d||decel 279.2 ; strafe off ; autojump off
+286>||||strafe
+308>||||strafe vec max 91.2deg
++10>||DJ1||autojump on
+322>||||strafe vec max 83deg
+340>||||autojump off
+344>||||strafe veccam 299ups 76deg
+346>||J1
+356>||||strafe veccam 299ups 0deg
+382>||||strafe veccam max 0deg
+//Door 4.683
+//Dialogue 5.850
+
+407>||||autoaim 1415 510 -511
++1>||O1
++1>||||autoaim off
+410>||||strafe off;setang -69.603 0.426 10
+428>0 0
+434>||B1
++2>||||setang -21 -176 30
++30>||d|
++15>-1 0||B1|
+504>||||check pos 1735.6 465.8 472.0
+510>||||autoaim 1654 504 543 5
++5>||O1
++1>||||autoaim off ; setang 0 180
+524>||||setang 6 -179 6
++6>||B1
+532>0 1||||setang 35 -90
+
+574>||||strafe vec 240ups -70deg
+
+584>||||strafe vec 242ups 113deg
+600>||U1
+606>||||autoaim 1654 125 298
++4>||||autoaim off
+620>||||strafe veccam 259ups 60deg
+642>||||strafe off;decel off;setang 60 60
++8>||||setang -48 60 6
++10>0 -1||U1
++1>||||setang 49 116
++20>||||strafe vec 200ups -90deg
+685>||||autoaim 1524 738 543 3
++5>||B1
++1>||||autoaim off; setang 49 116
+710>0 0||||strafe off ; decel 150
++14>||||strafe vec 150ups 90deg
+736>-1 1||||autoaim 1662 1023 -250
++1>||B1||decel 100
++1>||||autoaim off ; strafe vec 100ups 90deg
+760>0 -1||||decel off;strafe off
+770>-1 1
+776>0 1
+778>0 0
+790>||||absmov 27
+806>||||autoaim 1621 939 -511
++1>||B1
++1>||||autoaim off
++1>||||strafe vec max 40deg ; setang 0 40 20
+
+// input : logic_choreographed_scene.CallScriptFunction(PlayNextScene)
+// input <NULL>: logic_choreographed_scene.Start()
+
+860>||||strafe vec max 34deg
+916>0 0||||strafe off;absmov off;setang 1 0 20
+960>0 1
+1160>0 0
++30>||||setang -15 -89 30
+1228>-1 0||||autoaim 2721 504 13
+1450>||||autoaim off;setang 13 -175 50
+
++150>

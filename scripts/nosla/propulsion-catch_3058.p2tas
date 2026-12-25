@@ -1,0 +1,131 @@
+/*
+ * Map: Propulsion Catch
+ * Authors: Burger40, szeimartin
+ * Time: 3058 ticks (50.967)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 44% (11/25)
+ */
+
+version 1
+start save sp_a4_speed_tb_catch
+
+0>|||sar_give_betsrighter
+
+// Align with and groundstrafe through the door
+1>||||absmov 180
+20>||||absmov off;decel 0
+28>||||decel off;absmov -27
++7>0 0||||strafe vec 299ups -27deg
++10>||J1||autojump on;strafe veccam max -92deg
+
+// Stop strafing, get to the button
++53>||||strafe off;absmov off;autojump off;decel 0
++48>||||strafe vec max 90deg
++30>||||strafe off;decel 0;setang 2 -40.9 10
++10>||B1
++2>||||setang 89 -90 10
++10>||O1
+
+// Portal passthrough
++24>||||strafe veccam 299ups 160deg
+
+// Button Press and Wall portal placement
++35>||U1||strafe off;setang -46.72 -168.68 10
++10>||O1||strafe off
+
+// Move to portal and reportal
++2>||||setang 15 -34 12
++6>||||absmov -28
++46>||||strafe vec max -90deg
++2>||||setang 12 -122 10
++8>||
++2>||B1||strafe vec 380ups 90deg nopitchlock
+
+// Fling! And shoot portals
++60>||||setang 68 90 10
++10>||O1
++15>||||strafe off;absmov off
++4>||||setang 5.4 166.1 8
++8>||O1
++20>||||setang 45 -90 20
+
+//Grab cube, lift over the clip
++21>||B1U1
++2>||||setang 89 -90
++6>||||setang -89 -90
++10>||||setang 74 -90 10;absmov -90
+
+
+// Put down the cube in position to grab it later
++44>||||absmov -90;setang 0 -90 4
++4>||||absmov off;setang 24.5 113 24
++94>||||absmov 174;setang 16 172 14
++20>||U1||absmov off;decel 0
+
+
+//Waiting around, getting in position for the
+//setup sequence
+653>||||setang -8 178.58 22
++28>||B1
++2>||||absmov 90;setang 89 90 10
++5>||||absmov off;decel off
++5>||O1
++30>||||setang 2 -59 20
++30>||||setang -14 -110 20
++40>||||absmov 90
++17>||||absmov 48
++100>||||absmov 122;setang -42.2 -90.7 30
+
+//Setup sequence
+956>||||absmov off
++2>||B1
++2>||||absmov -50
++7>||||strafe vec 299ups -47deg
++10>||J1||autojump on;setang 0 -47
++134>||||autojump off
++19>||||strafe off;absmov -90
++10>||||absmov off;decel 0;setang 9 -90 10
++10>||O1
+
+//Start the fling here
++8>||||absmov -90
++7>||||strafe vec max -90deg
++16>||||strafe vec max 90deg
++2>||||strafe vec 297ups 164deg nopitchlock
++6>||||autoaim 511.96 1342.910 139.469 10
++12>||O1
++2>||||autoaim off;setang 30 177 6
++59>||D||setang 84.017 -151.8 4
++5>||B1
++24>||||strafe vec max 174deg nopitchlock
++27>||||setang 29.4 169.5 10
++12>||O1
+
+//Look towards P-body
+//First setang number can be changed
+//Second setang number only slightly
++1>||||setang 5 -168 6
++18>||U1
+1381>||||autoaim off;setang 40 80 6
++8>||||setang -25 -144 1
++2>||U1
++1>||U1||setang 60 70
++22>||dU1||
++2>||||setang -37 41 10; autojump on
+1441>||||setang -35 176.5 1
++2>||U1|
++1>||||setang -30 -150 10
+1455>||U1||
+1465>||||strafe veccam max -90deg
+1475>||||autojump off; decel 0; strafe off; absmov off
++10>||||absmov 87; setang 0 -90 10
+
++7>||||strafe 87deg; check pos -2252.6 384.7 4.0
++53>||||strafe off; absmov off; decel 0
++5>||||absmov -90
++7>||||strafe -90deg
++30>||D||autojump on
++113>||d||absmov off; strafe off; autojump off; decel 0; setang 0 90 200
+
++300>||||

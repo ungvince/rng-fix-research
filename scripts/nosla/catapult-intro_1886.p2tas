@@ -1,0 +1,92 @@
+/*
+ * Map: Catapult Intro
+ * Author: Burger40
+ * Time: 1886 ticks (31.433)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 50%
+ */
+
+version 1
+start map sp_a2_catapult_intro
+
+0>|||sar_give_betsrighter|
+104>0 -1|||
++14>0 0
+192>0 1
++7>||||strafe -90deg
++11>||J1D||autojump on
+300>||d||
+364>||d||autojump off
+370>0 0||||strafe off;decel 0
++10>||||absmov 0
++7>||||strafe vec 0deg
++17>||||absmov off;strafe off;decel 0
+
+//Prewalk (saves 0.017!!!)
+448>||||absmov -90
++7>||||strafe -90deg
++10>||||
++30>||d||autojump off
+
+//Prejump through door
++16>||||decel 155
++5>||J1||decel off;strafe vec 288ups -120deg
++39>||||strafe vec 288ups -90deg nopitchlock
+
+///Placing portals and camera yeet
+//Camera yeet is about 10% consistent
+556>||||setang -2.19250 -92.43013 4
++5>||O1
+566>||||strafe vec max 180deg
+574>||||setang -53.2 164.1 8
++10>||B1||strafe off;decel 0;absmov off
++2>||||setang -81.3 90 8
++2>||J1
++8>||B1U1
+607>||||setang -75 127
+611>||U1
+
+//Finishing level
+612>||||setang 12 -82 10;absmov -82
++6>||||strafe vec max -82deg
+640>||J1
+691>||||strafe off;absmov off;decel off;setang 20 -90 20
+750>||||setang 14.1 92 24
++25>||B1
++16>||||setang 20 -90 14
+881>||||decel 0
+887>||U1||absmov 90
++7>||||strafe vec max 90deg
++10>||J1||setang 0 90 20
+951>||||strafe off;absmov off
+990>||U1
+1010>||||setang 80 167 10
+1036>||U1
++2>||||absmov -170;autojump on
+1080>||U1
++2>||||strafe vec max 93deg;setang 29.9 93 20
+1120>0 1||||setang 50 92 10;strafe off;absmov off;autojump off;decel off
+1142>||U1
+1154>0 0||||absmov 27;setang 61 28 14
++10>||||absmov -70;setang 61 -70 14
++26>||||absmov -90;setang 30 -90 14
+1210>||||absmov off;decel 0
+1220>||||absmov -90
++7>||||strafe vec max -91deg;setang 10 -90 14
+1238>||||strafe off;absmov off;decel 0
+1450>||||decel off;absmov -90
++7>||||strafe vec max -90deg
++30>||||autojump on
++70>||B1
+repeat 6
+    +13>||O1
+    +13>||B1
+end
+
+//5.917
+//door-2.767
+//573
+//dialogue-1.933
+
++300>||||

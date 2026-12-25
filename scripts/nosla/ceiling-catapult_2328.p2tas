@@ -1,0 +1,143 @@
+/*
+ * Map: Ceiling Catapult
+ * Authors: AMJ, Can't Even, szeimartin
+ * Time: 2328 ticks (38.800)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 30%
+ */
+
+version 1
+start map sp_a2_sphere_peek
+
+/* CM WR (unity)
+Door - 6.933 (416) - 6.933
+Catapult - 2.467 (148) - 9.400
+Button Press - 15.300 (918) - 24.700
+Cube Grab - 1.533 (92) - 26.233
+Laser Receiver - 7.867 (472) - 34.100
+Flags - 1.967 (118) - 36.067
+*/
+
+// AMJ
+// Start stair hops
+0>|||sar_give_betsrighter|absmov -90; autoaim -1824 575.969 -271.969
++192>||||absmov 90; autoaim off; setang 0 90
++7>||||absmov off; strafe max 90deg
++10>||||autojump on
+
+// Can't Even
+// Reroute in the beginning room to hit the trigger for the floor to drop down
++91>||||strafe 299ups 90deg
++27>||||strafe max 130deg
++13>||||strafe max 90deg
++48>||||strafe max 50deg
+
+// Get to catapult
++23>||||strafe off; autojump off; decel 0
++29>||||decel off; absmov 90
++6>||||absmov off; strafe 111deg max; setang 0 111 16
++20>||J1D1||
+
+// Activate catapult
++51>||||setang 10 -100 100; strafe 70deg 200ups
++24>||D||
++12>||||strafe off
++24>||||strafe -130deg 299ups
+
+// Landed on the debris
++40>||d||setang 0 0 67
++18>||||strafe off; absmov -90
++12>||||absmov off; decel 0
++6>||||decel off; absmov 0
++25>||||absmov off; decel 0
++5>||||absmov -90 0.209
++8>||||absmov 180 0.23982
++8>||||absmov off
+
+// AMJ
+// Window jump
++276>||||absmov -10
++14>||||absmov off; strafe vec 299ups -10deg; autojump on
++14>||||strafe vec 298ups -42deg
++37>||||strafe vec 298ups 0deg
++3>||||strafe vec max 1deg
+
+// Szei
+// Setting up reportal and gaining speed
++30>||||setang 5.43 82.1 12
++74>||B1||
++1>||||setang 0 0 10
++11>||||autojump off; strafe veccam 90deg
++15>||J1||
++12>||O1||
++27>||||strafe off
+
+// Reportal happens here
++2>||O1||setang -1 -90
++2>||||setang 22 -168 30
+
+// Button press, shooting portals midair
++63>||U1||
++2>||||setang 25.3 -2.9 12
++18>||O1||
++2>||||setang -3 -75 20
+
+// Reportal, strafing towards dropper
++23>||B1||
++4>||||setang -10 8 20; absmov 45
++3>||||strafe 45deg
++26>||||strafe 0deg
+
+// Get cube, prays it gets out
++13>||U1||strafe off; decel 0
++4>||||setang 0 -130 8; absmov -150
++8>||||setang 30 -107 10
++5>||||strafe -130deg 299ups
++24>||||absmov off; strafe off; decel 0
+
+// Drop cube, pray again
++21>||U1||decel off
+
+// Moving a bit towards the top of the portal
++1>||||absmov 0; setang 20 -107
++5>||||absmov off; strafe 88.14deg
++9>||||autojump on
+
+// First portal on the angled panel
++15>||||autojump off; autoaim -1196.921 2040 134 10
++10>||O1||autoaim off; decel 100; strafe off
+
+// Second portal on the floor, precise angle
+// Going through right after
++2>||||setang 89 114.35 20
++30>||B1||decel off; absmov -55
++5>||||absmov off; decel 0
+
+// Moving to get the right fling
++20>||||absmov -140; decel off
++11>||D||absmov -170
++4>||||absmov 180
+
+// In the air by this point, shoot the portals to end the level
++5>||||autoaim -990 1600 88 10
++10>||B1||
++1>||||autoaim off
++4>||||setang 52.5 177.8 40
++50>||O1||
+
+// Going through the door and ele stuff
++33>||d||absmov -90
++19>||||strafe -90deg
++5>||D||autojump on;
++95>||d||strafe off; absmov off; autojump off; decel 0; setang 0 -90 30
++11>||||decel off; absmov 90.1
++7>||||strafe 90.1deg
++104>||||absmov off; strafe off
++71>||||absmov -90
++7>||||strafe -90deg
++10>||D||autojump on
++91>||d||autojump off; strafe off; absmov off; setang 0 90 90
+
+// TAS end
++259>||||

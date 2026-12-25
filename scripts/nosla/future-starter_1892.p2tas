@@ -1,0 +1,145 @@
+/*
+ * Map: Future Starter
+ * Authors: Can't Even, Burger40
+ * Time: 1892 ticks (31.533)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 20%
+ */
+
+// Start
+version 1
+start map sp_a1_intro6
+
+// Move back
+69>||||absmov -90
++51>||||absmov off
+
+// Circle jump and initiate bhopping
+// NOTE: Optimal hopping can actually hit the door trigger 2 ticks faster,
+// but because of door cycles, the door doesn't open any sooner
++72>||||absmov 90
++6>||||absmov off; strafe 90deg max vec
++10>||||autojump on
+
+// Hit the door trigger
++87>||||strafe off; absmov -90; autojump off
++15>||||absmov off
++1>||||strafe 90deg max vec; setang 7.004 87.819 17
++15>||||autojump on
+
+// Shoot the first blue portal
++2>||B1||autoaim 432 -256 -112
++1>||||autoaim off
+
+// Hit the trigger to open the portal, start moving right
++43>||||strafe 0deg max vec; autojump off
+
+// Backup to get more speed into the portal
++10>||||strafe off; absmov -90
+
+// Move into the portal and start lining up the LP shot
++26>||||absmov 90; setang 37.9 109.610 18
++8>||||absmov off; strafe 90deg max vec
+
+// First tick through portal, shoot LP shot and jump
++10>||B1J1||absmov -170
+
+// Shoot portal by button + grab cube later
++1>||||setang 18 -12 29
++29>||B1U1
+
+// Look back at cube and start moving towards the button
++1>||||setang 9.916 180
++3>||||absmov off; strafe -180deg max vec
+
+// Drop cube and start moving towards door
++36>||U1||strafe 72deg max vec
++1>||||setang 0 0
+
+// Change strafe direction to straight forward - jump through corridor
++33>||||strafe 0deg max
++6>||||autojump on // Delayed autojump for getting under door
+
+// Start slowing down to regain control ASAP after hitting the trigger (NOTE: You can hit the trigger two ticks faster
++28>||||autojump off; strafe off; decel 0
+
+// Strafe into the door (This jump is one tick late to gain control)
++40>||||decel off; autojump on; strafe -2deg max vec
+
+//14.117
+// In second room, start groundstrafing right
+// OPTIMAL MOVEMENT (this took forever)
++47>||||autojump off; strafe -48deg max vec
++10>||||strafe -45.2deg 298ups vec; autojump on
++84>||||strafe -6.4deg 298ups vec
++12>||||strafe -6.4deg max vec
+
+// Crouch for extra height
++6>||D
+
+// Landed on the button platform, initiate go-towards-button
++34>||d||autojump off; strafe -45deg 289ups vec
+810>||J1||autojump on
+
+// Start strafing towards the button
++7>||||autojump off; strafe 0deg 298ups vec; setang 29.999 0 20
+
+// Start moving backwards for the hops to the portal
++20>||||decel 260
++4>||||absmov 165
+
+// Stick the button and begin moving backwards
+859>||||decel off;absmov off; strafe 145deg 297ups vec
+862>||||setang -28.428 154.056 6
+869>||B1
++2>||||setang 0 145 10
+884>||J1D
+
+// Turn towards the pit and aim at the portal shot
++2>||||strafe 98.4deg 297ups vec
++18>||||strafe vec max 96.4deg
+
+// Shoot the blue portal
++12>||||setang -16 0 78 // Swag
+
+// Start strafing towards the orange portal
++19>||||strafe 180deg max vec
++2>||||strafe 152deg max vec
+
+// Strafe backwards so that I have less height coming out of the fling
+956>||||strafe 180deg max vec
++2>||||strafe 151deg max vec
++41>||||decel 0
+//1003>||||decel off;strafe vec max 178deg
+
+// Strafe out of the blue portal and initiate hehe
++6>||||decel off; setang 0 0 34; strafe -3deg max vec
+
+//17.883
+// hehe
++34>||||setang 16 -180 34
+
+// More hehe
+1078>||d||autojump off; strafe off
+1100>||||absmov 0.2
++7>||||strafe vec max -21deg
++30>||||strafe off;absmov off;setang 20 0
+1157>||||absmov 90
++7>||||strafe veccam max 0deg
++125>||||strafe off;absmov off
++94>||D||absmov -30
++20>||||absmov -64 0.5
++4>||d||absmov off;setang 10.7 -160.2 14
++40>||D||
++9>0 -1
++2>1 -1
++2>1 0
++90>0 0||||setang -89 -105 16
++30>||d
+repeat 16
+    +13>||B1
+end
+1800>|2 0|||
+
++259>

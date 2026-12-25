@@ -1,0 +1,74 @@
+/*
+ * Map: Laser Vs Turret
+ * Author: sear
+ * Time: 1740 ticks (29.000)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 25%
+ */
+
+version 1
+start map sp_a2_laser_vs_turret
+
+//Beginning
+0>|||sar_give_betsrighter|
+74>0 -1|||
++6>0 0
+192>0 1
++7>||||strafe 90deg
++9>0 0||D||autojump on
+290>||d||autojump off;decel 0
+301>||D||strafe 92deg;autojump on
+340>||||strafe veccam 83.2deg
+396>||d||autojump off;strafe 50deg 296ups;setang -13.15 -20.9 15
+402>||D1J1
+415>||B1||
++1>||||setang 38.77 90.73 10
+420>||||strafe 100deg 270ups nopitchlock
+427>||O1
+439>||||strafe off;decel 60
++5>||||setang -89 -90 10
+456>||O1
++1>||||strafe 90deg;setang 26.44 -85.15 20
+490>||B1
++2>||||setang 32.21 112.14 10
+509>||U1
+511>||||decel 0;setang -10.21 112.14
++8>||||absmov -145
++7>||||strafe -126deg 230ups
++8>||D1J1||strafe -84deg 230ups;setang -18 -46.9
++6>||U1||decel 0;strafe off;absmov off
+
+//idk
+569>||||absmov 54
+574>||||strafe 54deg;setang 16 57 15
+611>||||strafe -94deg 190ups
+614>||U1
+
+
+638>||J1||setang 16.09 -84.02
+646>||U1||strafe off;decel 0;absmov off
+
+
+669>||||absmov 90
+673>||||strafe 95deg;setang 20 92 15
++17>||U1
++1>||||setang 0 80 10;strafe 80deg
+
+740>||||decel 0;setang 0 142 10;strafe off;absmov off
+757>||||absmov 142
++7>||||strafe veccam 142deg 299ups
++8>||D||autojump on
+782>||||strafe veccam -150deg 299ups
+822>||||strafe veccam -180deg
+850>||||strafe -180deg
+862>||U1
+896>||d||autojump off
+900>||||strafe off;absmov 90
+912>||||absmov 180
+1034>||||absmov -167
+1075>||||absmov 173
+1162>||Z1||absmov off;decel 0;setang 62.7 -179.61 10
++72>||Z1||absmov 180;setang 0 0 70
+
++500>||||

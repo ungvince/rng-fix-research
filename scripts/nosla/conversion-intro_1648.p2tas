@@ -1,0 +1,203 @@
+/*
+ * Map: Conversion Intro
+ * Authors: Can't Even, Krzyhau, sear (reference)
+ * Time: 1648 ticks (27.467)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 40% (Jumping out of the elevator)
+ */
+
+version 2
+start map sp_a3_portal_intro
+
+// Can't Even
+// TAS start
+0>|||sar_give_betsrighter|
+
+// Back of the elevator
++69>||||absmov 180
++14>||||absmov off
+
+// Jump out and beginning catwalk movement
++131>||||absmov 0
++6>||||absmov off; strafe 0deg
++4>||||autojump on
+
+// Check to see if the elevator opened correctly
++14>||||check pos 1450.9 -1119.7 -2904.6
+
+// Slight turn
++21>||||strafe -2deg 420ups
++85>||||strafe 10deg 420ups
+
+// Left turn
++52>||||strafe off; autojump off; setang -18 91.6 40; absmov 130
++5>||||autojump on; absmov 90
++2>||||absmov off; strafe 90deg
++33>||O1||
++8>||||setang 0 90 12; strafe 90deg
+
+// Slight right
++12>||||strafe 80deg
+
+// Rock climbing
++36>||||autojump off; strafe off; setang 12.7 -16.6 120; absmov -30
++3>||D||autojump on; absmov off; strafe 20deg 299ups
++14>||||strafe 19deg
++86>||||strafe 0deg 299ups
+
+// 1 tick delayed jump
++2>||||autojump off
++1>||||autojump on
++15>||B1d||autojump off
++12>||||strafe -28deg 299ups
++14>||||strafe -20deg 299ups
+
+// Through the portal
++4>||||setang 0 -180 20; strafe -110deg 299ups
++7>||||strafe -175deg 0ups
++3>||D1J1||strafe -175deg
+
+// Left turn
++47>||||setang -38 101.74 21; strafe 0deg
++21>||O1||
++1>||||setang 0 0 16; strafe 0deg
++16>||B1||
++1>||||setang 42.95 37.46 9; strafe 0deg
+
+/*
+DESIRED ANGLE: 57.27 -49.95 (40.95)
+STARTING ANGLE: 0.00 -90.00 (0.00)
+
+Desired angle * 9/12: 42.95 37.46
+*/
+
+// Portal fiddly movement
+742>||||strafe off; absmov 180
+747>||||absmov 90
+748>||||setang 57.27 -49.95 3; absmov 90
+751>||B1||
+752>||||setang -8 -90 8; absmov 90
+
+// Set up lemonade skip
+760>||||absmov off; strafe -91deg
+767>||||setang 63.83 120.05 20; strafe -100deg
+777>||||strafe off; decel 30
+786>||B1||
+788>||||setang 29 120 8; decel off; absmov 116.6
+
+// Player is stuck, initiate reportals
+811>||||absmov off; setang 29 140 8
+822>||B1||
+
+/*
+With stuck shot tick of 820, it dosnt work :(
+With stuck shot tick of 821, it dosnt work :(
+With stuck shot tick of 822, exit tick is 1008
+With stuck shot tick of 823, exit tick is 1010
+*/
+
+// Initiate reportals
++1>||||setang -29.9 80 11
++11>||O1||setang -60 70 41 // 1
++12>||O1|| // 2
++12>||O1|| // 3
++12>||O1|| // 4
++5>||||setang -55 134 41
++8>||O1|| // 5
++12>||O1|| // 6
++12>||O1|| // 7
++9>||||setang -30 135 41
++4>||O1|| // 8
++12>||O1|| // 9
++12>||O1|| // 10
++13>||O1||setang -30 69 41 // 11
++12>||O1|| // 12
++13>||O1|| // 13
++13>||O1|| // 14
++1>||||setang 80 80 11
++12>||O1|| // 15
+
+/*
+Drawlines:
+sar_drawline 4160 -288 3824 4160 0 3824 0 255 0 - green drawline for top of the poral surface
+sar_drawline 3455.969 -191.976 2799.970 3455.969 -191.976 2928 255 0 0 - red drawline for seam
+Instructions for hitting the seamshot:
+Your Y position should be in a range between -191.96975 and -192.0, preferably as close to the first value as possible.
+*/
+
+// Lemonade achieved, now time for TAS strafe moments
++1>||||setang 20 80 30
++26>||||strafe -170deg 299ups
+1040>||||setang -55.22 -0.000661 80; strafe -170deg 297ups nopitchlock
+1082>||||strafe off; absmov 0
+
+// bonk incoming
+1101>||||absmov off; strafe -90deg 297ups nopitchlock
+1127>||||strafe off; absmov 90 0.6
+
+// Seamshot
+1130>||O1D||
+
+// Air movement into the portal
+1131>||||absmov off; strafe -90deg 297ups nopitchlock
+1143>||||setang 29 -5 18; strafe -90deg 297ups nopitchlock
+1161>||||strafe off; decel 0
+1170>||||decel off; absmov -5
+1172>||||strafe -5deg 297ups nopitchlock
+1240>||||strafe 20deg 280ups nopitchlock
+1249>||d||setang 70 -5 11
+1255>||||strafe 0deg 280ups nopitchlock
+
+// Shoot portals to get into the ending shaft
+1259>||B1||
+1260>||||setang 12.2 15 8
+1264>||||strafe off; absmov 180
+1269>||||absmov 0
+1275>||B1||
+
+// Krzyhau
+// reportal for epic speed timesave fast
++1>||||setang 0 140 10;absmov 0
++12>||O1||absmov off;strafe 0deg max
+
+// Shoot portals and move to get stuck
++1>||||setang 71.4 135 10;strafe -28deg max
++12>||O1
++2>||||setang 45 45 10;strafe -10deg max
++13>||O1||strafe off
+
++1>||||setang 1 160 10;
++11>||B1
+
++1>||||setang 0 -171 86; //setang 0 -171 86
++11>||B1
++13>||B1
++12>||B1
++13>||B1
++13>||B1
++12>||B1
+
+// Can't Even
+// Begin air movement
++12>||B1||setang 0 52 72; absmov 53
++4>||||absmov off; strafe 53deg
+1469>||D||strafe off; absmov -76 0.6
+1487>||||absmov off; setang 0 90 40; strafe -90deg
+1488>||||strafe off; absmov 90
+1492>||||absmov off; strafe 88deg
+1543>||d||
+
+// Open the door
+1553>||U1||
+1566>||||strafe off; absmov -90
+1569>||||absmov off; strafe -91deg
+1574>||||strafe off; absmov 90
+1583>||||absmov off; strafe 90deg
+
+// Trigger is hit
+1611>||||strafe off; absmov 180 0.25
+1612>||||absmov off
+
+// TAS end
+1647>|||save tas_sp_a3_end_pre|

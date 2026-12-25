@@ -1,0 +1,92 @@
+/*
+ * Map: Laser Over Goo
+ * Authors: Blenderiste09, szeimartin, Burger40
+ * Time: 1602 ticks (26.700)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 100%
+ */
+
+version 1
+start map sp_a2_laser_over_goo   
+
+// Blenderiste
+0>|||sar_give_betsrighter
+140>0 -1||||
+150>0 0||||
+192>0 1||||
+199>||||strafe vec max forward
+211>||D||autojump on
+
++115>0 -1||d||strafe off; decel 0; autojump off
++15>||||decel off
+
++10>||||strafe max -90deg vec
++17>||||autojump on
+// Panels 5.383
+
++100>||d||strafe off; decel 0; autojump off
++5>||||decel off
++35>0 1|
++7>||||strafe 90.8deg veccam
++12>||DJ1||autojump on
++73>||||strafe left
++3>||d||strafe 92.8deg
++60>||D||strafe 90deg
+
+// Prepare the fall
++63>||d||strafe max veccam 95deg; autojump off
++6>||||strafe max veccam 180deg
++30>||||strafe off; decel 210
+
+// Door
+
+// Burger
++18>||||decel off; strafe max vec 164deg
++38>||||strafe max vec -157deg
++12>||||autoaim 2740.180 -1791.969 61.350
++1>-1 1||B1||
+
+//From here, no strafe cause raw isn't doing well on moving panels
++5>1 1||||autoaim off; strafe off;setang -5 -69
++6>0 1||||setang -5 -30
++9>||||setang -5 -12
++6>0 1||O1||setang -5 -10
++1>||||setang 0 5
+
+
+// Szeimartin
++6>||||decel 30; autojump on
++6>||O1||setang -5.9 42; strafe 75deg
++8>||||setang 51 140 2
++2>||U1||
++8>||||setang -5 80 4
++4>||B1||
++9>||||setang 7.2 -179.65 4; strafe off
++4>||U1B1||
++2>||U1||autoaim 3583.969 -1029.546 281.181
+
+//Burger
++2>||||strafe 176deg nopitchlock; autoaim off
++10>||||setang 0 -7
++3>||||setang 17.3 -31
++6>||||setang -18.6 -175 6
++10>||U1||
++4>||||strafe 490ups -174.1deg;setang 3 -174 10
++16>||||autojump off
++8>||||autojump on
++55>||||strafe max 180deg;setang 3 180 10
+
+//Prehop Setup
+1082>||||autojump off;strafe vec max 0.2deg
+1110>||||strafe vec max -1.7deg
+1230>0 0||||decel 0;strafe off
+
+//Start prehopping here
+1270>||||absmov 180
++7>|5 0|||strafe vec max 180deg
++24>||J1||autojump on
+1420>|0 0|||setang 0 0 30
+1470>|0 0|||autojump off;strafe off;absmov off
+
++300>

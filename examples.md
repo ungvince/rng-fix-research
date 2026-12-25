@@ -1,5 +1,7 @@
 # Every change, with an example
 
+How the causes work and how they were found is in [docs/research.md](docs/research.md).
+
 Each example compares two builds that differ in **one part** of `sar_rng_fix`. "Off by" is the distance to where the
 player or entity is on the same tick with everything on. The number after a map name is part of the script's name.
 
@@ -62,7 +64,7 @@ state recorded from a fresh launch.
 **`cmdseed`**: shots and some effects use a seed made from the number of player commands so far, which keeps counting
 over restarts. The fix counts as in the first playback.
 
-- **[turret_blocker](scripts/turret_blocker.p2tas)**: right until tick 680, then the cube flies differently and is 63 units
+- **[turret_blocker](scripts/main/turret_blocker.p2tas)**: right until tick 680, then the cube flies differently and is 63 units
   off on tick 691.
 - *test (5562)*, 2nd playback: the player ends 43 units off.
 
@@ -78,18 +80,18 @@ These parts make the game advance by a fixed time per frame instead of following
 **`mixer`**: the game mixes as much sound as the sound card asks for, and sound effects use random numbers while mixing.
 The fix mixes exactly one frame of sound per frame.
 
-- **[turret_blocker](scripts/turret_blocker.p2tas)**: differs from tick 120, cube 48 units off on tick 691.
+- **[turret_blocker](scripts/main/turret_blocker.p2tas)**: differs from tick 120, cube 48 units off on tick 691.
 - *escape (2256)*, 2nd playback: the player ends 450 units off.
 
 **`soundclock`**: where the sound clock stands when a level starts depends on how long the game has been running. The fix
 starts it from the same point.
 
-- **[turret_blocker](scripts/turret_blocker.p2tas)**: differs from tick 120, cube 33 units off on tick 691.
+- **[turret_blocker](scripts/main/turret_blocker.p2tas)**: differs from tick 120, cube 33 units off on tick 691.
 - *escape (2256)*: the player ends 380 units off.
 
 **`soundrandom`**: some sound scripts seed random numbers from the current time. The fix gives them a fixed clock.
 
-- **[turret_blocker](scripts/turret_blocker.p2tas)**: right until tick 680, then the cube is 65 units off on tick 691.
+- **[turret_blocker](scripts/main/turret_blocker.p2tas)**: right until tick 680, then the cube is 65 units off on tick 691.
 
 **`dspclock`**: sound effects fade over real time. The fix counts frames.
 
@@ -113,17 +115,17 @@ These parts clear what the previous playback left behind in the sound system.
 
 **`waves`**: the game remembers which variants of a sound it has already played.
 
-- **[turret_blocker](scripts/turret_blocker.p2tas)**, 2nd playback only: cube 24 units off on tick 691.
+- **[turret_blocker](scripts/main/turret_blocker.p2tas)**, 2nd playback only: cube 24 units off on tick 691.
 - *escape (2256)*, 2nd playback only: the player ends 41 units off.
 
 **`mixercache`**: loaded sounds and volume changes stay active after a restart.
 
-- **[turret_blocker](scripts/turret_blocker.p2tas)**: differs from tick 114, cube 53 units off on tick 691.
+- **[turret_blocker](scripts/main/turret_blocker.p2tas)**: differs from tick 114, cube 53 units off on tick 691.
 - *escape (2256)*, 2nd playback only: the player is up to 371 units off.
 
 **`soundblocks`**: "do not play this sound again yet" timers carry over and mute sounds in the next playback.
 
-- **[turret_blocker](scripts/turret_blocker.p2tas)**: differs from tick 120, cube 36 units off on tick 691.
+- **[turret_blocker](scripts/main/turret_blocker.p2tas)**: differs from tick 120, cube 36 units off on tick 691.
 
 **`dsp`**: echo and room effects keep their state.
 
@@ -131,7 +133,7 @@ These parts clear what the previous playback left behind in the sound system.
 
 **`impact`**: the timer that limits impact sounds is not reset.
 
-- **[turret_blocker](scripts/turret_blocker.p2tas)**, 2nd playback only: right until tick 680, then the cube is 34 units off
+- **[turret_blocker](scripts/main/turret_blocker.p2tas)**, 2nd playback only: right until tick 680, then the cube is 34 units off
   on tick 693.
 
 **`listener`**: until the first frame is drawn, the game "hears" from the old camera position.
@@ -168,4 +170,12 @@ Turning these parts off changed none of the 65 scripts:
 | `nettime` | Makes the network clock fixed |
 
 This does not prove that they do nothing. Some only matter in rare situations, or when something happens at a certain
-moment (`steam`), and another part may cover for a missing one. But there is no measured example for them here.
+moment (`steam`), and another part may cover for a missing one. Four of them have a known case from an earlier investigation:
+
+- `steam`: [4.2](docs/research.md#42-steam-answers-in-the-middle-of-a-tas-week97_main-part-steam) and
+  [4.3](docs/research.md#43-the-login-check-that-shrank-the-player-part-steam), in 1 of 4 and 1 of 120 playbacks
+- `nocollide`: [4.4](docs/research.md#44-the-turret-that-was-not-there-turret-intro_672-part-nocollide), in 7 of 1636 playbacks
+- `backdoor`: [4.9](docs/research.md#49-demo-recording-and-the-shortcut-between-server-and-client-part-backdoor), only with a demo
+  recording
+- `soundtime`: [4.6](docs/research.md#46-a-door-that-depends-on-how-long-the-game-has-been-running-part-soundtime), only in the random
+  numbers

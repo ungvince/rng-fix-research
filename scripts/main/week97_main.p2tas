@@ -1,0 +1,76 @@
+version 7
+start map workshop/2149964884853875424/1698027692
+
+// elevator
+0>> absmov -90;
+90>>absmov -60
+180>>absmov 180
++4>>absmov 90
++5>>strafe 90deg 355ups; absmov off
++15>||D||autojump on
+
+280>||d|| strafe 250ups 90deg
+365>> strafe off; autojump off;
+423>> absmov 0;
++7>> absmov off; strafe 0deg;
++10>||D|| autojump on
+
+492>||d|| strafe -80deg; autojump off; setang 0 -90 31 sin
+523>> autojump on;
+545>||B1
+
+552>> autojump off; strafe -90deg;
+568>> setang 8 -110 20 sin
+
+588>||U1
++1>> strafe -130deg;
+597>> strafe off;  setang -20 90 20 sin; strafe -110deg;
+603>||J1|| strafe off; absmov -90;
+630>> absmov off;
+
+660>>absmov 90; autoaim 843 171 450 10;
++5>||D|| strafe 40deg; absmov off;
++5>>autojump on
+
+690>||U1||
++10>> autoaim off; setang 10 -20.1 24 sin
++1>> strafe 40deg 270ups;
+
+736>||U1
+
++1>||d|| autojump off; decel 0; strafe off;
+754>> decel off; absmov -90
++10>> absmov off; strafe -90deg;
+
+771>> strafe 120deg 299.9ups; setang 5 105 20 sin
++7>||D|| autojump on
+885>> strafe 44deg 299ups
+980>||d|| strafe off; autojump off; autoaim 706 1275 153 20; absmov -20
+
++36>||B1
+
+1065>> autoaim off; absmov 0; setang 0 0 20 sin;
++7>> absmov off; strafe 0deg;
++10>||D|| autojump on;
+
+1132>||d|| decel 0; strafe off; autojump off;
++20>> decel off; absmov -179.99deg
+
+// ---gets inconsistent door boost somewhere around here---
++30>> absmov 0;
++8>> absmov off; strafe 0deg;
++10>> autojump on;
+
+
+1213>> strafe -90deg; autojump off;
++20>> strafe off; absmov 90;
+
+1267>> absmov off;
+1330>> absmov -90
++8>> absmov off; strafe -90deg;
++35>||D|| autojump on
+
+1440>||d|| strafe off; autojump off;  absmov -90
+
+
++100>

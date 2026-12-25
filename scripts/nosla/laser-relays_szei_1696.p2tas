@@ -1,0 +1,74 @@
+version 1
+start save sp_a2_laser_relays
+
+// Backing into corner
+0>0.1 -1|||
++8>||||strafe max forwardvel
++50>||||strafe off
++2>0 0||
+
+// Precise shit to get the omega boost
++41>-0.5798225 1
++7>||||strafe max -174.6deg
++21>||D||autojump on; strafe veccam -174.36deg 344.2ups
++41>||||strafe veccam -170.84deg
++12>||||strafe veccam 171.15deg
++14>||||strafe veccam 171.2deg
++6>||||strafe veccam 174.205deg
++20>||||strafe veccam 174.5deg
++19>||||strafe 175.05deg
++3>||||strafe veccam 179deg
++20>||||strafe veccam -179.7deg
++47>||||strafe 180deg
++11>||||strafe -178.85deg
++30>||||strafe -179.9deg
++2>||||strafe forwardvel
++11>||||strafe 176.2deg
++8>||||strafe 179.8deg
+
+// Shooting portals while getting up
++23>||||setang 0 104 4
+400>||B1||
++2>||||strafe 90deg; autojump off
++22>||||strafe off
+425>0 0||||setang 90 90
++4>||O1||strafe off; //absmov 160 0.2
++1>||||setang 65 170; decel 0
+
+// Grabbing cube, setting up lsg
++3>||U1||
++10>||||decel off; absmov 180
++6>||||setang -9 -175 5; absmov off
++15>||||setang -15 -46 8; absmov 0
+
+// Dropping cube and getting lsg
++8>||U1||absmov off; decel 0
++1>||d||
+
+// Goofy ending stuff
++5>||U1||absmov -92; setang 35 -14 90
++83>||||absmov off
++20>||U1||
++10>||||autoaim 447.965 -883.205 56.029 20
++20>||B1||
++10>||||autoaim 447.967 -616.416 56.029 20
++20>||O1||autoaim off
++1>||||setang 0 -59 10
++10>||||absmov -90; 
++7>||||strafe -59deg
++125>||||strafe -90deg
++6>||||strafe off; absmov off
++30>||||absmov 107
++7>||||strafe 107deg
++30>||J1||
++104>||||strafe off; absmov -90; setang 0 0 20
++2>||||absmov off
++66>||||absmov -5
++7>||||strafe -5deg
++11>||D||autojump on
++2>||||strafe veccam -90deg 299ups
++40>||||strafe veccam -90deg
++129>||d||strafe off; absmov off; autojump off; decel 0
++8>||||setang 0 90 100
++119>||||absmov -90
++400>

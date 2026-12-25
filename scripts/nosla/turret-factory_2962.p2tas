@@ -1,0 +1,178 @@
+/*
+ * Map: Turret Factory
+ * Author: Blenderiste09
+ * Time: 2962 ticks (49.367)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 40%
+ */
+
+version 1
+start save sp_a2_bts3
+//Credits to Burger
+0>|||sar_give_betsrighter
+3>||O1| //seamshot
+4>0 -1||||setang 28 -179
+10>-1 0
+18>0 0
+27>0 1
+37>||B1
+42>0 0||||setang -7.2 -101.8 5; absmov 120
++5>||||decel 0
++3>||B1||decel off; absmov 80
++12>||||setang 0 0 10; strafe 180ups vec 0deg
++5>||J1D1||strafe max vec 7deg
++33>||||setang 0 90 10; strafe off; absmov 90
++11>||||strafe 90deg max vec
++25>||||strafe off; setang 0 -90 10; absmov -90
++13>||||strafe max vec -88.5deg;
+
+//Pipe jump
++12>||d||autojump on
++120>||||autojump off; strafe 305ups veccam -105deg
++20>||||autojump on
++30>||||strafe max veccam -90deg
++60>||||strafe max veccam -100deg; autojump off
++15>||||decel 299
++2>||||decel off; strafe 299ups -90deg veccam
++2>||D||autojump on; strafe 299ups -75deg veccam
++15>||||strafe 299ups 0deg veccam
++25>||||strafe max -10deg veccam
++10>||||/*setang 0 -2 2; */strafe max -10deg veccam
+
+//Mini pipe jump
++20>||||strafe max 0deg veccam
++40>||||strafe max 3deg veccam
+
+//zig
++11>||||autojump off; strafe 299ups 100deg veccam
++43>||||autojump on
++2>||||strafe max 100deg veccam; autojump off
+
+//zag
++49>||||strafe 299ups -6deg veccam
++12>||D||autojump on
++1>||||strafe max -7deg veccam; absmov off
++62>||||strafe max 0deg veccam; autojump off
++18>||d||strafe 299.99ups 90deg veccam; autojump on
++32>||d||strafe max 90deg veccam; autojump on
+
+//zoug
++50>||||strafe 299.99ups 0deg veccam
++20>||||autojump off
++34>||||autojump on; strafe 299.99ups 0deg veccam
++14>||||strafe max 0deg veccam
++75>||||autojump off; strafe 299.99ups 75deg veccam
++7>||||autojump on
++10>||||strafe 299.99ups 50deg veccam
++5>||||strafe 299.99ups 80deg veccam
++20>||||strafe max 80deg veccam
++10>||||strafe 370ups 90deg veccam
+
+//zog
++80>||||autojump off; strafe 299ups 0deg veccam
++37>||D||autojump on
++10>||||strafe max -10deg veccam
++35>||||autojump off; strafe 260ups -12deg veccam
++13>||||strafe 270ups 90deg veccam
++7>||d||autojump on
++25>||||strafe 320ups 89.5deg veccam
+
+//Golden Jump
++47>||||strafe max 91deg veccam
++49>||D||strafe max 80deg veccam
++20>||||strafe max 90deg veccam
+
+//Conveyor
++60>||||autojump off
++20>||d||strafe 299ups 0deg veccam
++25>||||autojump on; strafe max 5deg veccam
++90>||||autojump off; strafe max -30deg veccam
++40>||||autojump on
++10>||||strafe max 5.6deg veccam
++80>||||autojump off; strafe max 22deg veccam
++21>||||strafe off; decel 238
++1>||D||decel off; autojump on; strafe 299ups 90deg veccam
++1>||||strafe 299ups 90deg veccam
++25>||||strafe max 90deg veccam
++30>||d||autojump off; strafe max 90deg veccam
++10>||||autojump on
+
+//Fall
++40>||||strafe off; absmov -90
++8>||||absmov 90
++8>||||absmov off; strafe max 83deg veccam
++30>||D||autojump on
++30>||||strafe off; decel 120
++7>||||decel off; strafe 299.99ups 85deg veccam
+//+1>||||strafe 299.99ups 85deg veccam
++20>||||strafe 299ups 80deg veccam
+
+//Pipe jump
++31>||d||strafe 299ups 70deg veccam
++5>||||strafe 299ups 120deg veccam
++40>||||strafe 299ups 90deg veccam
++29>||||strafe 299ups 40deg veccam
++95>||||strafe 299.99ups 88deg veccam
++10>||||strafe max 88deg veccam
++40>||||autoaim 9280 5445 -200 10; strafe 376ups 90deg vec nopitchlock
++10>||B1||
++1>||||autoaim off; setang 15 90 10
++11>||dO1||autojump off; strafe off; absmov -90 0.99
++1>||||setang 68 0 10
++38>1 0||||absmov off
++1>||O1||
++1>0 0||||setang -5 -170 7; absmov 180
++11>0 -1||||absmov off
++1>||B1||
++1>0 0||||setang 1 -140 11; absmov -90
++16>||||absmov 90
++2>||O1||
++1>||||setang 0 90 5
+
+//Portal
++13>||||absmov 110; setang 0 110 5
++2>||||absmov off; strafe left 180ups veccam
++5>||||strafe left 180ups veccam
++3>||D||strafe left 299ups veccam
++5>||||autojump on; strafe left 299ups veccam
++35>||||strafe -94deg max veccam
++35>||||autojump off
++23>||||strafe -170deg 299.999ups veccam
++15>||||autojump on
++15>||||strafe -175.5deg max veccam
++50>||||autojump off; strafe -90deg max veccam
++65>||D||autojump on; strafe -90deg 299.999ups veccam
++56>||||strafe -170deg 299.999ups veccam
++40>||||strafe -170deg 320ups veccam
++10>||||strafe off; setang 70 -170 30
++50>||d||setang 14 -159 10
++38>||B1||
++10>||||setang -12 -158 10
++10>||O1||
++22>||||autojump off; strafe off; decel 0; setang 0 -90 10
+
+//2713
+
+//Door
+2730>||||setang -8 175.2 2
++2>||B1||
++1>||||setang 0 90 10
++4>||D|
++7>0 0.98||O1||
++13>0 0||||decel 0
++5>||||setang 0 161
++3>||B1||
++1>||||setang 0 -156 10
++11>||O1||
++12>||O1||
++13>||O1||
++1>||||setang 0 90
++12>||O1||
++1>||||setang 0 -90; strafe max -90deg
++10>||d||strafe off; absmov 100 0.7
+2930>||||strafe off; absmov off
+2959>||||
+
+
++300>||||

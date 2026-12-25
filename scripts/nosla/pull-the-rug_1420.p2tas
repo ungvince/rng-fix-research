@@ -1,0 +1,65 @@
+/*
+ * Map: Pull The Rug
+ * Author: szeimartin
+ * Time: 1420 ticks (23.667)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 100%
+ */
+
+version 1
+start map sp_a2_pull_the_rug
+
+// Elevator
+0>|||sar_give_betsrighter|
+10>0 -1||||
+72>0 0||||setang 0 -1.1 100
+192>0 1||||
+199>0 0||||strafe vec max forward
+212>||J1||autojump on
+328>||||autojump off
+
+// Pre-room
+342>||||strafe veccam max 79deg
+372>||J1||autojump on; strafe veccam 50deg 299ups
++8>||||strafe veccam 84deg 299ups
++12>||||strafe veccam 84deg
+450>||||strafe veccam 90deg; autojump off
++10>||||autoaim -220 -639.939 25; absmov 160; strafe off
+
+// Entering Room
++7>||||strafe nopitchlock 170deg 299ups
++5>||B1||autoaim off
++7>||DJ1||autoaim -188 -639.939 -50
++17>||dO1||autoaim off; absmov off; autoaim 184.881 -639.969 -22 6
+
+// Setting up cube boost
++12>||O1||strafe off; autoaim off; absmov -93
++1>||U1||setang 8 100
++2>||||setang 22 -90
++13>||||strafe -95.5deg nopitchlock; 
++14>||||strafe -86deg nopitchlock; 
++1>||||setang 80 -90.6
++1>||||setang 80 105 29
+
+// Dropping cube
++3>||D1U1||autojump on
++1>||||strafe -90deg
+549>||||strafe 95deg
++5>||||strafe 96deg
+
+// Shooting bridge portals
++19>||B1||autoaim -184.563 -639.969 -22.066
++12>||O1||autoaim 155.852 -128.031 263.969 
++12>||O1||autoaim 319.969 -160 122; strafe 96.4deg
+
+// Looking at pressed button, then entering elevator room and elevator
++1>||||autoaim 219.221 -476.371 -154 10
++27>||||strafe 90deg
++34>||||autoaim off; autojump off; setang 0 90 20; strafe 103deg
++37>||||strafe veccam 90deg
++147>||||strafe off; absmov off; setang 0 -90 228
++228>||||absmov 90
++50>||||absmov off
+
++200>||||

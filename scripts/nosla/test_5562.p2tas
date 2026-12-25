@@ -1,0 +1,224 @@
+/*
+ * Map: Test
+ * Author: Burger40
+ * Time: 5562 ticks (1:32.700)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop (?)
+ * Consistency: ??% (TODO verify script)
+ *
+ * This is the 2nd edition of the script. Initially I made
+ * this tas to be 2 segments. 1st would have ended right after
+ * launching from the stucklaunch. Then I had the not so
+ * brilliant idea of making it into just 1 segment. On the way
+ * I ended up redoing the cube throw, and ngl it's really cool
+ * now, and also saves 0.4 seconds. Most of the worktime was 
+ * spent resetting for good cube rng, or stucklaunch rng, however
+ * surprsingly, getting the raw script demo for the whole map took
+ * only about 5 minutes. Perhaps the TAS gods looked down upon me
+ * and saw that this TASpain is just too much for anyone to
+ * handle and gave me a hand? Whoever it was, I thank them dearly.
+ */
+
+version 1
+start map sp_a4_intro
+2>|||sar_give_betsrighter
+100>0 -1
+120>0 0
+180>0 1
++7>||||strafe vec max forward
++11>||D||autojump on
+
+274>0 0||d||autojump off;strafe off;decel 0
++2>0 1
++3>||||strafe vec max forward
+318>||J1D||autojump on
+370>0 0||d||strafe off;decel 0;autojump off;setang 1 93 30
+404>0 1
++7>||||strafe vec max forward
++10>||J1
+514>||||strafe veccam max -2deg
++10>||J1
+586>||||strafe veccam max -90deg
+616>0 0||||strafe off;decel 0;setang 28 -147 20
++20>||B1
++5>||||setang 10 160 20
++20>||O1
++10>0 1
++22>||||absmov 92;setang 0 92 20
+730>||||absmov 150
+746>||||strafe vec 350ups 92deg;setang 1 84 10
++10>||||autojump on
+891>||||autojump off;strafe veccam max 0deg
+920>||J1
+940>0 0||||strafe off;absmov off;decel 0
+960>||||setang 2 -179 30
++30>-1 0
++4>0 0||||setang -5 -107.4 10
++12>||B1
++2>||||setang -4 -105.7 10
++13>||O1
++40>||||absmov -42;setang 23 -42 16
++30>||||setang 7 157 20
+
+1380>0 1
++4>||||absmov off;decel off
++20>||||strafe veccam max -179deg
++16>||J1
++45>||||strafe vec 289ups 90deg
++10>||J1||setang 5 84 10;autojump on
+1514>||||setang 5 -5 20;strafe vec 289ups 0deg
++16>||||strafe vec max 0deg
+
+1680>0 0||||strafe off;decel 0;autojump off;setang 3 -90 20
++20>||||absmov 143
++28>||||absmov off;decel off
+1850>|10 0|||
++50>|9 0
++50>|7 0
++50>|5 0
++50>|3 0
++48>|1 0
+
+
+//32.783 theoretical earliest cube throw
+2099>|0 0|||setang 3 -90 30
++30>0 1
++7>||||strafe vec 366ups forward
++10>||J1D||autojump on
+2240>||||setang 25 -62 8;strafe vec max -90deg nopitchlock
++2>||U1
+2248>||||strafe vec max -84deg nopitchlock
+2255>||||setang 10 -73
+2272>||||setang -4 -108 5;strafe vec max -84deg
+// 3.9 works too
+//2272>||||setang -3.6 -119 5;strafe vec max -84deg
+2277>||U1
+2280>||d||autojump off
+2285>||||strafe vec max -7deg
+2300>||J1
+2320>|||
+//2332>|||ent_fire "cube_test_button" pressin
+//comment this line for final run
+
+2339>0 0||||strafe off;setang 20 0 20;absmov -90 0.86
+2346>||||absmov off
+2357>0 0
+2366>||||absmov 0
+2379>||||absmov off;strafe vec 298ups 3.6deg
+//2412>||||strafe vec 299ups 3.6deg
++10>||J1D||autojump on
++1>||||check pos 421.8 2.2 3.8 // Check cube throw success
+2465>||||strafe veccam 299ups -90deg
++44>||d
++17>||D||strafe veccam 271ups -177deg
++58>||||strafe veccam 289ups 90deg
++45>||||strafe vec 380ups 90deg
++91>||d||autojump off;strafe veccam max 0deg
++15>||J1D
++40>||d||strafe vec max -3.2deg
++11>||J1||
+2800>0 0||||setang 0 175 20;strafe off;decel 0
+2820>||||absmov 175
+2827>||||strafe vec max 175deg
+2844>||||strafe off;decel off;absmov off
+2850>0 1||||setang 0 174
+2884>0 -0.4
++3>0 0
+
+//Platform movement: 7.833
+
+
+2940>||||absmov -15;setang -30 -15 60
+3077>||||strafe vec 269ups -15deg
+3081>||||setang 30 -16 20;strafe vec 269ups -19deg
+3094>||||check pos 1044.2 372.2 667.2
+3168>||||setang 2 -80 14;strafe vec 297ups -75deg;autojump on
++40>||||setang 28.528 -38.673 4;strafe vec 297ups -178deg
++4>||U1|
+//ent_fire button_2-button pressin
++19>||||setang -8 -62.05 10;strafe vec 297ups -177deg
++11>||O1
++6>||||setang -5 179 10;strafe vec 297ups -177deg
++11>||B1
+3277>||||strafe veccam 299ups 143deg
+3287>||||strafe veccam 299ups 57deg
++55>||D
++27>||||strafe vec 298ups 0deg
++10>||||strafe vec max 0deg
+
+
+//First Solve: 9.767
+
+
+3400>||d||autojump off;strafe vec 297ups 75deg
++30>||||strafe vec max -20deg
++66>||||absmov off;strafe off;setang 3 150 10
+
+3540>||||absmov 150
++7>||||strafe vec max 150deg
++10>||J1||strafe veccam max 90deg
++44>||||strafe off;autoaim 2332 -52 621 14;absmov -54
++8>||||strafe vec max -67deg
++10>||J1
++43>||||absmov off;strafe off
++7>||B1
++16>||||autoaim off;setang 0 90 12;absmov 159
++7>||||strafe vec max 159deg
++40>||||strafe off;absmov 159
++5>||||absmov -174.9454
++26>||||absmov off
++27>||||absmov 0 0.905
++1>||||absmov off
++12>||||setang -12 45 10
++12>||||setang 0 90 10
++12>||||setang -12 45 10
++12>||||setang 0 90 10
++12>||||setang -12 45 10
++12>||||setang 0 90 10
+
+//2157.972 -189.194 576.031
+
+3882>||||absmov 90
++7>||||strafe vec 299ups 90deg
++10>||||autojump on
++79>||||autojump off;strafe off;absmov off
++10>||||decel 0;setang 0 180 10
++17>||||absmov 180;decel off
++7>||||strafe vec max 180deg
++10>||J1D||autojump on
++20>||||strafe vec max -173deg
+
++17>||d||autojump off;absmov off
++10>||||strafe vec max -162deg
++26>||J1D||strafe veccam 299.99ups -145deg;autojump on
++42>||||strafe vec 299.99ups -112deg
++2>||||setang 27.557 -121.368 6;strafe vec 299.99ups -112deg
++10>||U1
++1>||||strafe vec 297ups -163deg
+
++10>||||setang 8 -70 20;strafe vec 297ups -163deg
++32>||O1
+
++20>||||setang 57 -165.6 20;strafe vec 297ups -163deg nopitchlock
++28>||B1
++9>||||setang 6 145 2;strafe veccam 297ups 145deg
++2>||||strafe veccam 297ups 41deg
++80>||d||autojump off;setang 0 34 10;strafe vec max 32deg
++40>||||strafe vec max 45deg
++73>||||setang 5 0 10;strafe vec max 0deg
++35>||||strafe off;decel 0
++40>||||absmov 90
++3>||||absmov off
++29>||||autoaim 2346 -50 609 30
++90>||||autoaim off;setang 10 0 20
++149>||||absmov 0
++150>
++33>||||decel off;absmov off
++44>||||absmov 0
++43>||||absmov off;setang -89 0 30
++10>||||absmov 176
++3>||||absmov off
++25>|3 0
++220>|0 0|||setang 0 180 60
+
++150>||||

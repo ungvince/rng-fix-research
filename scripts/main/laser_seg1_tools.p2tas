@@ -1,0 +1,52 @@
+version 7
+start map sp_a4_laser_platform
+0>|||sar_give_fly; sar_give_betsrighter;sar_trace_record lp
+70>>absmov -125 0.3
+100>>absmov off
+135>||D1J1
+173>>absmov 90
++5>>strafe 90deg
++1>>strafe 0deg
+310>>strafe veccam -14deg 299ups
+325>||D1J1
+392>>strafe veccam -86deg 299ups
+410>>setang 10 -106 130;strafe vec -86deg max
+532>||U1
+534>>strafe -20deg 290ups nopitchlock;autoaim ent box_dropper-cube_dropper_box 100
+644>|||ent_setname please-cube|autoaim off
++1>>setang -30 -90 20
+665>>strafe 150deg 299ups nopitchlock
+695>>autoaim ent please-cube 5
+700>||U1D
+710>>strafe 145deg 299ups;autoaim off;setang 0 145 20 
+775>>strafe 92deg 299ups
+785>>strafe 92deg nopitchlock;setang 0 90 20
+873>||d||absmov 180deg
+//cube throw for setup
+880>>setang 40 -87
++5>>setang -50 93 5;strafe 112deg
++7>||U1||
++5>>autoaim ent please-cube 10
+922>||U1||autoaim off;strafe off;absmov off;decel 0ups
+//big ass cube throw
++1>>setang 40 30
+937>>absmov -90deg
+941>>setang 40 37
+942>>strafe -90deg
+943>>setang 40 40
+945>>setang 40 42
+947>>setang -50 -40
+950>>strafe off
+952>||U1
++1>>strafe off;absmov 110deg
++10>>strafe 110deg
+985>>strafe off; absmov 90deg//door starts to open
++1000>
+
+/*
+old 950
+710>>strafe 110deg 299ups;autoaim off;setang 0 110 20 
+727>>strafe 110deg letspeedlock 
+
+new: 928 :)))
+*/

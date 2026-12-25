@@ -1,0 +1,141 @@
+/*
+ * Map: PotatOS
+ * Authors: Can't Even, Krzyhau, szeimartin (Reference)
+ * Time: 1526 ticks (25.433)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 10%
+ */
+
+version 3
+start map sp_a3_transition01
+
+// TAS start
+0>|||sar_give_betsrighter|
+
+// Back of elevator
+60>>absmov 0
+69>>absmov off
+
+// Shoot shot to door
+91>>setang -7.5 -88.5 60
++60>||O1||
++12>>setang 0 180 60
+
+// Jump out of the elevator
+253>>absmov 180
+259>>absmov off; strafe 180deg
+264>||D||autojump on
+
+// Turn left
+398>||d||strafe -160deg
+
+// Land and turn into portal
+450>>autojump off; strafe -45deg 220ups; setang 29 -44 20
+470>||B1||
+471>>setang 0 -105 11
+
+// Through the portal and open the door
+480>>strafe 0deg
+483>||U1||
+
+// Turn to the door
+496>>strafe off; decel 0
+503>>decel off; absmov -90; setang -4.5 177.5 30
+509>>absmov off; strafe -90deg
+
+// Turn back
+530>>strafe off; absmov 88
+535>||B1||
+543>>absmov off; strafe -150deg; setang 10 180 9
+552>||O1||
+556>>setang -47 114 8
+
+// Through portal
+565>||O1||strafe 90deg nopitchlock
+580>>setang 89 180 7
+582>>strafe 0deg nopitchlock
+
+// Shoot quantum crouch portal
+587>||B1||
+588>>setang 0 -90 5
+
+// Get quantum crouch
+597>-1 0||||strafe off
+604>0 0||D||setang 27 180 10; absmov 135
+
+// Air movement to get "pit flings style" clip stuck
+609>>absmov off; strafe 135deg 100ups
+614>||B1||
+617>>strafe 90deg 100ups
+647>>strafe 90deg 175ups nopitchlock; setang 63 -90 14
+
+// Shoot portals for pit flings style stuck
+661>||O1||
+663>>setang 43 143 10
+673>||O1||strafe off
+
+// Begin super reportal
+675>>setang -20 -150 10
++10>||B1|| // 1
++2>>setang 10 -150 58
++10>||B1|| // 2
++12>||B1|| // 3
++12>||B1|| // 4
++12>||B1|| // 5
++12>||B1|| // 6
+
+// Check for the soonest possible launch (pain)
+747>>check pos -1956.1 -1943.3 -5899.5; absmov -60; setang 2.917 124.984 72
+
+// Air movement to hit quantum french fry shot
+750>>absmov off; strafe -60deg
+775>>strafe 90deg 299.99ups
+
+// Hit quantum french fry shot
+827>||O1||
+
+// Strafe towards the exit portal
+829>>strafe off; absmov -125; setang 29.9999 0 60
+832>>absmov off; strafe -125deg
+
+877>>strafe off; absmov 90
+887>>absmov 0
+891>>setang 88.252579 -89.678017 4
+895>||B1||
+896>>setang 29 -90 8
+899>>absmov off; strafe -120deg
+
+907>>strafe off; absmov 90
+921>>absmov off; strafe 90deg
+
+// Shoot the reportal shot
++14>>setang 0 180 6
++6>||B1||
++1>>strafe off;setang 29.9999 0 6
++6>>absmov -10
+
+// doing maneuver to get into the elevator fast
+952>>absmov off;strafe max -9.5deg
+1060>>strafe off
+1092>>strafe max left
+1120>||||strafe max 47deg
+1126>||d
+1137>||||strafe max 0deg
+1149>||||autojump on
+
+1160>0 0||||autojump off;strafe off;
+
+// some random ending movement
++30>||D||setang 89 0 25
++30>1 -1
++28>0 0
++10>1 -1
++10>0 0
++40>0 -1
++10>0 0
+
++50>||d||setang 0 180 30
+
+
+1600>||||

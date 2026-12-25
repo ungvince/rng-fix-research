@@ -1,0 +1,66 @@
+/*
+ * Map: Cave Johnson
+ * Authors: sear, Blenderiste09, szeimartin
+ * Time: 1294 ticks (21.567)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 100%
+ */
+
+version 1
+start save sp_a3_03
+0>|||sar_give_betsrighter|
+1>||U1||
++5>0 -1||
++19>0 1||||setang 0 0 20
++5>||||strafe veccam 0deg
++17>||J1
+53>||||strafe veccam 86.1deg 299ups
++7>||D||autojump on
++28>||||strafe veccam 86.1deg
++100>||d||
+240>||D||strafe veccam 90deg
++27>||||autojump off;strafe veccam 105deg
++4>||DJ1||
+276>||B1||autoaim -6143 401 -4850
++1>||||autoaim off; setang 3 90 20 
+299>||d||autojump off
++2>||||strafe veccam 110deg 299ups
+317>||O1||setang 0 130
+320>||||strafe veccam -180deg 299ups
+323>||J1||
+336>||||strafe veccam 9deg; autojump on
++1>||O1||setang 0 -130
+420>||||strafe off; autojump off; strafe 25deg; setang -38.89245 113.94256 6
++2>||||strafe off; decel 220
+// 419>||J1||strafe veccam 15.1deg 299ups
+// 467>0 0||||strafe off;decel 5;setang -38.854 113.971 6
++8>|||| decel 0
++1>||||decel off; absmov -156
++2>||B1||
++1>||||setang 0 -156 10
++5>||||absmov off; strafe veccam -156deg
++8>||||autojump on
++20>||||strafe veccam -179deg
+549>||O1||autojump off;setang 10 180
+563>||||strafe off;decel 0
++4>0 -1
++9>1 -1||O1||setang -12.86 -44.3
++6>0 0||||decel 0;setang -15.1 144.3 6
++7>||O1
++1>||||setang 55.028 -90.573 10
++11>||B1
++1>||||setang 43.2 -141.33 2
++2>-1 1||||
++9>0 0||B1||
++1>||||setang 16 0 70
+765>1 0||D||autojump on
++17>0 0||||setang 15 -90 30; strafe vec -82deg 395ups; autojump off
++65>||||strafe veccam 20deg 299ups
++9>||D||autojump on;strafe veccam -40deg 298.99ups
++32>||d||strafe veccam -77deg 299ups
++7>||||strafe veccam -85deg
++15>0 0||d||setang 0 90 20; strafe vec -90deg
++30>0 -1||||strafe off; autojump off
++6>0 0||||
++120>||||

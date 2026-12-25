@@ -1,0 +1,30 @@
+/*
+ * Map: Turret Intro (1st segment)
+ * Author: lucasskywalker
+ * Time: 428 ticks (7.133)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 1% to get the correct save
+ */
+
+version 1
+start map sp_a2_turret_intro
+
+0>0 -1|||
+10>0 0
+
+// Out of Ele
+194>0 1
++7>0 0||||strafe forward
++10>||||autojump on
+
+// Door prehop
+300>0 -1||||strafe off; autojump off
+320>0 1
+332>0 0||||strafe forward
++10>||D||autojump on
+350>||||strafe 5deg
+405>||||strafe 0deg
+430>|||echo __END__;save turretboost;wait 60 stop
+
++60>||d|

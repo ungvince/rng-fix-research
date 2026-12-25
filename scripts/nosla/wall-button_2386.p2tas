@@ -1,0 +1,75 @@
+/*
+ * Map: Wall Button
+ * Authors: Burger40, Blenderiste09
+ * Time: 2386 ticks (39.767)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 20%
+ */
+
+version 1
+start map sp_a4_tb_wall_button
+0>|||sar_give_fly; sar_give_betsrighter
+2>-1 -1
+16>0 0
+140>||J1D
+154>||||setang 0 8.13 12
+168>0 1
++4>||||strafe vec max 0deg
++2>||||strafe veccam 370ups 180deg
+240>||d
+320>||J1D||strafe veccam 299.99ups -160deg
+354>||||strafe veccam 299.99ups -90deg
+368>||||strafe veccam max -90deg
+//Chamber Movement 7.050 (2.633)
+
+480>1 0||d||strafe off;autoaim 543 848 157 60
++60>||B1
++90>||||autoaim off;setang 0 -155 60
++30>0 1
++90>||||setang 0 -180 ; strafe vec max -180deg
+
+1040>0 0||||strafe off
+1090>||||setang 39 85 30
++30>||U1
++30>||||setang 0 0 20
+1172>0 0.5
++126>||D||strafe vec 289.99ups forward
++180>||d||strafe veccam 289ups -58deg
++80>0 0||||strafe veccam 299ups -146deg
+
++44>||||strafe veccam 299ups 92deg
++34>||||strafe vec max 92deg
++8>||||autoaim -1216.037 1535.969 55.047
++1>||O1
++1>||||autoaim off
++50>||U1||strafe off;setang -45 -98
+//Put U1 on the +50 line above
++24>||||setang 0 90;strafe vec max 90deg
+//End Area 29.483 (10.767)
+
+1768>0 -1||||strafe off
+1772>||||setang 54 -139
+1784>||||setang -65 -100
++8>||U1
+1804>0 1||||strafe veccam max 0deg
+1820>0 0||||strafe off; setang 0 0; absmov 20
+////Elevator 31.867 (2.483)
+
+//1840>|||ent_fire "button_1-button" pressin|absmov 0
+1840>||||absmov 0
+1888>||||absmov off; strafe vec max forward
++10>0 0||||strafe off
++20>0 1||||
+
+//Final: 39.967
+
++28>0 0
++70>0 1
++10>||||strafe vec max forward
+//+20>0 0||||strafe off
+//+20>0 -1||||
+//+20>0 -1||||
++200>0 0||||strafe off;setang 5 -180 120
+2400>
++150>

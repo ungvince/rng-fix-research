@@ -1,0 +1,99 @@
+/*
+ * Map: Cube Momentum
+ * Author: lucasskywalker
+ * Time: 1494 ticks (24.900)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 100%
+ */
+
+version 1
+start map sp_a1_intro5
+
+100>||||absmov -90
+110>||||absmov off
+
+// Out of Ele
+192>||||absmov 90
++7>||||absmov off; strafe 90deg
++10>||D||autojump on
+
+// Door prehop
+292>||||strafe 90deg 299ups
+297>||d||strafe off; autojump off; decel 0
+323>||||decel off; strafe 91deg
+328>||||strafe off; absmov 91
+330>||||absmov off; strafe 90deg
+340>||D||autojump on
+
+// First Portal shot
+400>||||strafe off; autojump off; setang 89 90 10
+411>||B1
+427>||||absmov -90
+
+// Strafing towards button and pressing it
+461>||||absmov off
+463>||||strafe -90deg veccam
+480>||||setang 59.5 -115 6; strafe -90deg nopitchlock
+487>||U1d
++1>||||setang 0 -90 5; strafe -90deg nopitchlock
+
+// Portal Stand
+520>||||setang 25 -91 10
++11>||B1
+540>||||setang 10.5 -55.99 13; strafe -90deg
+549>||||strafe off; decel 0
+555>||||absmov 180
+556>||B1
+557>||||setang 10.75 -57.54 9; absmov 180
+567>||||setang 10.85 -57.6 10
+568>||||absmov off; strafe 180deg
+573>||||strafe off; decel 0
+578>||B1
++1>||||setang 25 0 20
+600>||B1
++1>||U1||setang 0 165 8; absmov 165
+607>||||absmov off; strafe 165deg
+612>||||setang 45 165 5
+615>||||strafe off; decel 0
+631>||U1
+635>||||autoaim 64 448 290; absmov 90
+675>||||absmov 180
+729>||||autoaim off; setang -7 90 40; absmov 90
+790>||||absmov off; decel 0
+819>||||setang 10 90 25
++25>||||setang 21.2 90 35
++166>||||absmov 89
++7>||||absmov off; strafe 89deg
++20>||D||autojump on; setang -12 -90 30; strafe 90deg
+1119>||d||autojump off; strafe off
+1201>||||setang -51 -90 36
+1250>||||setang 0 -90 50
+
++50>
+
+/* New Times
+Cube Momentum - Door Trigger - 4.950 (297) - 4.950
+Cube Momentum - Portal Trigger - 1.600 (96) - 6.550
+Cube Momentum - Button Press - 1.567 (94) - 8.117
+Cube Momentum - Cube Grab - 1.900 (114) - 10.017
+Cube Momentum - Dialogue - 0.800 (48) - 10.817
+Cube Momentum - Door - 1.833 (110) - 12.650
+Cube Momentum - Transition Ready - 11.267 (676) - 23.917
+Cube Momentum - Transition - 0.033 (2) - 23.950
+Cube Momentum - End - 0.950 (57) - 24.900
+Total: 1494 (24.900)
+*/
+
+/* Old Times
+Cube Momentum - Door Trigger - 4.983 (299) - 4.983
+Cube Momentum - Portal Trigger - 1.600 (96) - 6.583
+Cube Momentum - Button Press - 1.633 (98) - 8.217
+Cube Momentum - Cube Grab - 1.867 (112) - 10.083
+Cube Momentum - Dialogue - 0.833 (50) - 10.917
+Cube Momentum - Door - 2.000 (120) - 12.917
+Cube Momentum - Transition Ready - 11.100 (666) - 24.017
+Cube Momentum - Transition - 0.033 (2) - 24.050
+Cube Momentum - End - 0.950 (57) - 25.000
+Total: 1500 (25.000)
+*/

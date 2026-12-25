@@ -1,0 +1,30 @@
+version 7
+start save laser-p-seg1
+0>0 0|||sar_trace_record lp
+1>>absmov 90deg
+30>>absmov 5deg;setang 0 105 30 
+40>>strafe 90deg letspeedlock 299ups
+110>>strafe veccam 180deg 299ups
+135>>strafe veccam 180deg
+169>>strafe off;decel 0ups;setang 0 90 30;absmov 90deg
++1>||D
+192>>strafe 90deg 299ups
+215>>strafe veccam 0deg 299ups
+240>>strafe veccam 0deg
+250>||d
+319>>strafe off;absmov off;decel 0ups
+330>>strafe veccam -20deg 299ups
++10>||D
+540>>strafe veccam -90deg 299ups
+560>>strafe veccam -90deg
++10>||d
+677>>strafe 0deg;setang 0 0 30
+895>>strafe 90deg 299ups;setang 0 90 30
+1029>>strafe veccam 10deg 280ups
+1040>>strafe veccam 7deg 280ups
+1050>>strafe veccam 5deg 280ups
++8>||D
+1080>>strafe veccam 5deg
+1150>>strafe off;decel 0ups;setang 0 0 20
+1170>||d
+1264>|||save prop-catch-start

@@ -1,0 +1,85 @@
+/*
+ * Map: Pit Flings
+ * Author: sear
+ * Time: 1836 ticks (30.600)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 100%
+ */
+
+version 2
+start map sp_a2_pit_flings
+2>|||sar_give_betsrighter
+90>||||absmov -90 0.3
+160>||||absmov off
+191>||||absmov 90 0.55
++1>||||absmov 90
++6>||||strafe 90deg
+208>||D||autojump on
+271>||d||autojump off;strafe off;absmov off;decel 0
+282>||||absmov 92 0.85
++7>||||strafe 90deg
++17>||D||autojump on
+345>||||strafe 93.4deg
+378>||d||
+420>||B1||setang 7.62 99.38691
+437>||||setang 62.83 -0.04 4;strafe off;autojump off;absmov -140
+442>||O1
++1>||||setang 48.9 15.1 10
++11>||O1
++1>||||setang 0 -7 10
++11>||B1
++1>||||setang 0 4 10
++11>||B1
++1>||||setang 0 115 10
++11>||B1
++1>||||setang 0 171 10
++11>||B1
++1>||||setang 0 -119 10
++11>||B1
++1>||||absmov 143;setang 0 143 7
++5>||||strafe 143deg 299.99ups;autojump on
+677>||||strafe veccam 90deg 299ups
+691>||||strafe veccam 90deg
+730>||d||strafe off;absmov off;decel 0;autojump off
++18>||||absmov 8
+780>||||absmov off;setang 0.5 -162.6 40
++45>||B1
++15>||||absmov -115;setang 0 -90 100
++15>||||absmov -90
+975>||||absmov -37;setang 0 -37 20
+1038>||||absmov off;decel 0
+1045>||||setang 35 -87
++2>||||setang 53.39 -86.02 20
++26>||||setang 40.5 -70.7
++2>||||setang 41.5 -104.1 20
++26>||||setang 39 -104.5
++6>||||setang 36.3 -104.3 5
++6>||||setang 33.6 -104.39 5
++6>||||setang 30.61 -104.49 5
++6>||||setang 27.3 -104.2 5
++6>||||setang 23.8 -104.5 5
++6>||||setang 20.2 -104.4 5
++6>||||setang 21.6 -105.5 5
++6>||||setang 23.3 -106.7 5
++6>||||setang 25.1 -108.3 5
++6>||||setang 27.3 -110.2 5
++6>||||setang 29.6 -112.4 5
++6>||||setang 32.2 -115.4 5
++6>||||setang 35.6 -118.8 5
++6>||||setang 39.3 -123.4 5
++6>||||setang 43.1 -129.1 5
++6>||||setang 46.6 -136.1
++6>||||setang 0 -31 20
+1354>||||absmov -31
++7>||||strafe -31deg 270ups
++10>||J1||
++64>||||strafe off;absmov off;decel 0
++10>||||setang 90 0 10
++15>||O1||decel off;strafe off
++36>||||strafe 90deg
++15>||||autojump on
++15>||||strafe 89.8deg
+1573>||d||autojump off;strafe off;decel 0;setang 0 -90 100
+
++300>||||

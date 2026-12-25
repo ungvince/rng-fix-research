@@ -1,0 +1,35 @@
+/*
+ * Map: Tube Ride
+ * Author: mlugg
+ * Time: 3104 ticks (51.733)
+ * Platform: SAR 1.12.7-pre5, build 8491, Linux
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 100% (it's Tube Ride)
+ */
+
+version 1
+start map sp_a2_bts6
+
+// Look at our bestie Glowy Cube just as he spawns
+0>|||sar_give_betsrighter
+430>||||setang 0 90 60
++120>||Z1
+
+// Look back at Wesley
+800>||Z1
++60>||||setang 0 -90 60
+
+// Take a quick look up at the pipe network while we're going straight
+1900>||||setang -55 -90 30
+1930>||||setang -55 150 100
+2050>||||setang 0 -90 50
+
+// Back to our homie Glowy Cube
+2500>||||setang 0 90 60
+
+// Follow the cube getting sucked into the detour
+2680>||||setang 0 74 30
++30>||||setang 0 60 30
++30>||||setang 0 40 30
++30>||||setang 0 -90 60
++60>

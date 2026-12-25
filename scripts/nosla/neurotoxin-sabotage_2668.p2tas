@@ -1,0 +1,114 @@
+/*
+ * Map: Neurotoxin Sabotage
+ * Author: szeimartin
+ * Time: 2668 ticks (44.467)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 1% (could be lower)
+ */
+
+version 1
+start save sp_a2_bts5
+
+0>|||sar_give_betsrighter|
+10>||||absmov 30
++22>||||absmov off; setang 0 -120 30
++61>||||absmov -125
++7>||||strafe -125deg
++8>||||strafe veccam 176.8deg
++3>||D||autojump on
++36>||D||
++98>||||strafe keep
+262>||d||autojump off
++1>||||strafe veccam 90deg 299ups
++11>||||autojump on; strafe veccam 87deg
++72>||||strafe keep
++54>||||autojump off; strafe veccam -176deg 269ups
++21>||D||autojump on; strafe veccam -177deg
++84>||||strafe veccam -176deg 290ups
++25>||d||strafe veccam 90deg 290ups
++15>||||autojump off; decel 242
++1>||||decel off; autojump on
++4>||D||strafe veccam 90deg
++161>||d||autojump off; absmov off; strafe off; decel 0
++7>||||decel off; absmov -100
++7>||||strafe -100deg
++2>||||strafe off; absmov off
++76>||||decel off; absmov 90
++7>||||strafe 90deg
++10>||||autojump on
++43>||D||
++20>||d||autojump off; absmov off; strafe off; decel 0
++7>||||absmov -70
++7>||||strafe -70deg
++30>||||strafe off; absmov off; decel 0; setang 0 97 16
++20>||||absmov 97
++7>||||strafe 97deg
++11>||D||autojump on
++69>||d||autojump off; decel 0
++2>||D||decel off; autojump on; strafe veccam 92deg 298ups
++6>||||strafe veccam 0deg 299ups
++35>||||strafe veccam 0deg
++101>||d||
++8>||||autojump off; strafe off; absmov off
++10>||||setang 0 62 60
++60>||||absmov 180 0.23
++100>||||absmov off
++128>||||absmov 179.4
++7>||||strafe 179.4deg
++10>||D||autojump on
++15>||B1||strafe 179deg
++1>||||setang 30 129 12
++16>||U1||
++27>||d||autojump off
++24>||||absmov off; strafe off; setang 0 -20 60
++171>||||absmov -10
++7>||||strafe -10deg
++8>||||strafe veccam -90deg
++3>||D||autojump on
++42>||d||
++41>||D||strafe -90deg 299ups
++46>||||strafe 0deg 299ups; setang -17.76 -116.35 10; autojump off
++13>||O1||
++1>||d||setang 30 -5; strafe off; absmov off; decel 0
++4>||U1||setang 10 -90 10
++10>||||absmov 175
++7>||||strafe 90deg nopitchlock
++10>||||autojump on
++20>||||setang 20 89
++2>||U1||
++1>||||setang 0 -90
++14>||DU1||strafe 90deg nopitchlock
++65>||||setang 42 90
++7>||||setang -10 90 3
++1>||U1||
++8>||||strafe 0.2deg nopitchlock
++4>||U1||setang 85 90
++4>||||strafe 0.2deg
++20>||||strafe 0.2deg nopitchlock 299ups
++13>||||decel 85
++3>||||strafe 90deg nopitchlock;
++10>||||setang 55 -110
++6>||||setang 55 70
++2>||U1||
++5>||U1||setang 89 70
++3>||||strafe 45deg 298ups; autojump off
++45>||D||autojump on; strafe 45deg 295ups
++20>||d||strafe 45deg nopitchlock 295ups; setang 65 45
++18>||U1||
+
+// Most of these stuff is *probably* useless, but I really don't want to check if it works without them.
++8>||U1||strafe 20deg 297ups
++6>||||strafe 20deg 297ups
++12>||||strafe veccam 84deg 298ups
++31>||||decel 30
++6>||||decel off; strafe off; absmov 90;
++8>||||setang -89 -125
++3>||||strafe -70deg nopitchlock
++1>||||strafe 90deg nopitchlock
++30>||||strafe veccam 33.5deg 297ups; autojump on
++54>||D||
++43>||||strafe veccam 89deg 297ups
++15>||||strafe veccam 89deg
+
++300>||||

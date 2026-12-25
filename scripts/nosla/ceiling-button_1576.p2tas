@@ -1,0 +1,89 @@
+/*
+ * Map: Ceiling Button
+ * Author: Burger40
+ * Time: 1576 ticks (26.267)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 5% (sometimes succeeds but 2 ticks slower)
+ *
+ * Consistency is so good, until i reach the
+ * button activation, at which point
+ * runs rarely finish. This makes me sad.
+ * Grate shot found by Szeimartin.
+ * Rest of the route by Burger40.
+ */
+
+version 1
+start map sp_a4_tb_trust_drop
+
+1>|||sar_give_fly;sar_give_betsrighter
+90>-1 -1
++14>0 0
+140>||J1D
+154>||||setang 0 99 6
+166>0 1
++4>||||strafe vec max 90deg
++2>||||strafe veccam 370ups -90deg
++20>||||strafe vec 370ups -90deg
+250>||d||strafe vec 370ups -90deg
+//Door 4.750
+
+286>0 0||||strafe off;decel 0
+287>0 1||||decel off
++7>||||strafe vec 299.99ups -90deg
++34>||J1||
++2>||||strafe vec max -99deg
+
+
+/////
+378>||||setang -3.66580 -103.19943
+379>||B1
+/////Closer grateshot
+//378>||||setang -3.79324 -103.19678
+//379>||B1
+/////
++2>||||setang -10 -129 2
+383>||||strafe vec 298ups -146deg nopitchlock
+476>||||strafe vec 297ups 121deg nopitchlock
+483>||U1||setang -45.9 -149.7
+//Button 8.117 (3.367)
+
+
++1>||||setang 0 120 6;strafe vec 297ups 121deg
+540>||||setang 6.2 84.9 13
++15>||O1
++1>0 0||||decel 0;strafe off
+560>||||setang -29.9 126 6
++6>||U1||strafe vec 51.5deg
+586>||J1
++1>||||setang 27 -87
++3>||||strafe vec -180deg
++2>||||setang 29.9 0
+612>||||setang -29.9 -177
++8>||U1
++2>||||strafe vec 298ups 165deg;setang 0 165 12
+//Dialogue 10.583
+
+690>0 0||||strafe vec 298ups -105deg;setang 0 -105 20
+710>||U1||decel 0;strafe off
+
+727>||||setang 12 -151 12
++14>||U1||absmov -151
+//+7>||||strafe vec 290ups -151deg
+
+787>
++6>||||strafe vec max -4deg nopitchlock;setang 5 -4 10
+890>||||autoaim 346 1023 273 10
++13>||B1
++2>||||autoaim -183 442 928 11
++13>||O1
++2>||||autoaim off;setang 0 0 30
+964>||||strafe vec max 0deg
+980>||||strafe off;decel off;absmov off
+1040>||||absmov 0
++7>||||strafe vec max 0deg
+1170>||||strafe off;absmov off
+1287>|5 0|||absmov 0
++40>||||absmov off
+
++150>

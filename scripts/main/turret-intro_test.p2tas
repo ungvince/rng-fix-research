@@ -1,0 +1,10 @@
+version 6
+
+start save turret_rng_test
+
+0>
+
+20>>absmov 0
+
+
++500>

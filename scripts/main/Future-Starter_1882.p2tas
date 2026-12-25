@@ -1,0 +1,75 @@
+version 7
+start map sp_a1_intro6
+
+//Start
+0>|||
+90>>absmov -60
+188>>absmov 180
++4>>absmov 90
++5>>strafe 90deg;absmov off
++13>>autojump duck
+
+284>>decel 183;autojump off
+292>>autojump on
+
+345>>setang 14.17 83.70 25 sin;strafe 87.3deg
+371>||B1|
+377>>autojump off;strafe off;decel 70
+
+392>>setang 38.22 108.806 25 sin;decel off;absmov 86
++5>>strafe 86deg nopitchlock
+423>>strafe 0deg nopitchlock
+424>||B1||
++2>>setang 17.6 -8.91 10 sin;strafe off;absmov -175 0.91
++2>||J1||absmov off
++2>>absmov -175 0.97
+444>||U1B1
+445>>setang 0 180
++1>>setang -6 -164 20 sin
+451>>strafe 180deg
+489>||U1
++1>>setang 0 0 30 sin;strafe right 200ups
+495>>strafe 80deg
+513>>strafe 15deg
+523>||D1||autojump on
+531>>strafe 2deg
+575>>autojump off;absmov 180 0.72;strafe off
+595>>check pos 861.058105 13.765407 128.399155;autojump on;absmov off;strafe -3.5deg 299.99ups
+640>>setang 0 -36 30 sin;strafe -36deg 299.99ups
+665>>check pos 1181.000854 -53.694992 170.982895
+710>>check pos 1362.901978 -185.927292 172.767136
+730>||D||setang 0 -27.3 25 sin;strafe -27.3deg 299.99ups
+755>>check pos 1554.626831 -302.259918 172.999603
+800>>setang -29.306 172.33 32 sin;autojump off;strafe 2deg
+818>>strafe off;absmov 70
+824>>absmov -166 0.88
+833>||B1||absmov -148
++1>>setang 15 95 50 sin
+836>||d||strafe -143.1deg
+848>>strafe 90deg 299.99ups
+860>||J1
+884>>strafe 95deg
+930>>strafe off;absmov 180
+932>>absmov 115
+934>>setang 29.9 180 30 sin;strafe 150deg 299ups
+969>>setang -76.77 128.679 15 sin;absmov off;strafe off;decel 0
+983>||B1
+984>>setang 27.8 -34.77 12 sin;decel off;strafe left
+997>||B1
++1>||U1||setang 29.9 -85 1
+999>>setang -2.8 -177
+1004>>setang -15 5
++2>||U1
++1>>setang 14 86 30 sin
+1043>>strafe 0deg
+1049>>strafe off;decel 0
+1237>>setang 0 0 45 sin;absmov 90
++5>>strafe 90deg
++15>>strafe 0deg
++83>>absmov off;strafe off;decel 0
++116>>absmov 0
++7>>strafe 0deg
++6>>autojump on
++82>>stop;setang 0 180 40 sin
+
++2023>>

@@ -1,0 +1,107 @@
+/*
+ * Map: Repulsion Intro
+ * Author: szeimartin
+ * Time: 2450 ticks (40.833)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 90%
+ */
+
+version 1
+start map sp_a3_jump_intro
+//Betsruner was right
+0>|||sar_give_betsrighter|
+
+//Start
+40>0 -1
++30>0 0
+100>||D||autojump on
++50>||d||autojump off
+// Repulsion Intro - Lights Trigger 2.983 (2.983)
+412>0 1|||
++7>0 0||||strafe forward
++13>||D||autojump on; strafe veccam -70deg
++25>||||strafe veccam -50deg 299ups
+548>||d||strafe veccam -90deg 299ups
++8>||D||strafe veccam -90deg 340ups
+600>||||strafe off
++5>||d||strafe veccam -0.7deg 298ups
++80>||||autojump off
++4>||||strafe veccam -90deg 299ups
+//Repulsion Intro - First Room 12.050 (9.067)
+
+//First room start
+710>||||autojump on
++20>||||strafe veccam -125deg 299ups
++35>||||strafe veccam -90deg 299ups
++8>||||strafe veccam -90deg 310ups
+785>||O1||
++22>||||strafe off
++30>||||autoaim 447 455 355
++13>||B1||; autojump off
++2>||||autoaim off; setang 0 165 15
+884>||DO1||
++2>||||setang 0 180 7; strafe 180deg
+
+//Seamshot
+913>||||strafe off; decel 0; setang -24.82 154.88966
++1>||O1||
+
+//Setting up QC
++1>||d||decel 0; setang 0 -138 20
++5>||||decel off; absmov 42
++12>||||strafe 42deg
++11>||J1||
+970>0 -1||||strafe off; setang 85 180 10; absmov off
+
+//QC
++12>||B1||
++19>||D||
++1>||||setang 20 0; absmov 0
++1>||B1||
+
+//Fling and shoot to last room
+// +20>||||decel 0
++2>||||strafe 0deg
++2>||||
++5>||||decel 0; strafe off; absmov 180 0.5
+// +9>||||autoaim -1548.024
++9>||||setang 0.695 -98.64971
+1035>||B1||absmov 180
++1>||||strafe 180deg
+// +16>||||strafe -150deg
+1055>||O1||setang 90 -15
++7>||||setang 0 -20; strafe 50deg
++10>||d||strafe 0deg
++42>||D||
++41>||d||strafe off; absmov 0
++20>||||strafe -15.5deg
++45>||||strafe off; absmov off; setang 0 -90 10
++4>||||decel 0
++4>||||absmov 125 0.9
++4>||||absmov 20
++3>||||absmov 140
+
++10>||||absmov -160
++10>||||strafe -160deg 280ups
++12>||||autojump on
++16>||B1||autoaim -1648.031 764.031 1658.031 
++1>||||autoaim off
++13>||||strafe veccam -89deg 290ups
++14>||||strafe veccam -89deg
++40>||O1||autoaim -1494.119 656.031 1130.754 
++1>||||autoaim off; setang 0 -90 30
++10>||D||
+
++28>||d||strafe veccam 90.5deg
++133>||||strafe off; autojump off; absmov off
++4>||||strafe veccam -0.5deg 299ups
+
++30>||||autojump on; strafe -0.5deg 355ups
+
++101>0 0||||strafe off; absmov off; autojump off; decel 0
++50>||||setang 0 180 20
++22>||||absmov 0
++20>||||absmov off
+
++300>||||

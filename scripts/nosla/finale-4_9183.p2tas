@@ -1,0 +1,233 @@
+/*
+ * Map: Finale 4
+ * Author: Can't Even, Krzyhau
+ * Time: 9183 ticks (2:33.050)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment, sar_autorecord -1, no stop
+ * Consistency: ~2%
+ */
+
+version 4
+start next save sp_a4_finale4_pre
+
+0>||||
+
+// Shoot portals and move through them
+1>||B1||strafe 180deg nopitchlock
+2>>setang 10 180 12
+33>||O1||
+
+// Through the portal
+39>>strafe off; absmov -93deg; setang 10 90 20
+67>>absmov off; strafe -93deg
+76>>strafe off; absmov 78deg
+92>>absmov off; strafe 78deg
+
+// Ground movement
+148>>strafe 60deg; setang 8 0 30
+162>>strafe 30deg
+174>>strafe 0deg
+191>>strafe -24deg
+209>||J1||
+266>>strafe -2deg
+
+// Catwalk turn
+336>>strafe off; absmov -110deg
+339>>absmov off; strafe -110deg
+357>>strafe 1deg 369ups
+503>>strafe 90deg; setang 10 90 20
+533>||J1||
+
+// Activate elevator
+546>||U1||strafe off; absmov -90deg
+579>>autoaim ent @potatos_prop 20 // potato
+939>>absmov off
+1231>>autoaim off
+
+// Enter the chamber
+1241>>setang -24.5 90.1 90
+1331>>absmov 145deg; autoaim 0 256 230
+1337>>absmov off; strafe 145deg
+1363>>strafe 80deg
+1447>>strafe off; decel 0
+
+// Sometimes elevator is wrong so we need this disgusting check to make Occuboinkal
+1469>>decel off; autoaim off; check pos -58.972076 323.208435 0.031250 posepsilon 0.000001
+
+1533>>absmov -51.35deg; setang 0 -90 60
++56>>absmov off; decel 0
++10>||J1||decel off
++40>>absmov 135deg
+
+// Free from wesley's grasp on tick 1729 (give or take)
+1717>>absmov off
+1729>>absmov 180deg
+1733>>absmov off; strafe 180deg 299.99ups
+
+// Check to make sure we got the right vphys hitbox rotation
+1734>>check pos -25.42 207.14 198.97 posepsilon 1
+
+// Turn to the first meme spot
+1800>||||
+1814>>strafe -90deg 299.99ups
+1840>>strafe -90deg max
+
+1861>>strafe off;absmov -90
+1871>>strafe off;absmov 0 0.16
+
+1900>>absmov 0
+1902>>absmov 180
++10>>absmov off;strafe 180deg max;
++6>>strafe off;decel 0
+
+1970>>decel off; autoaim 0 256 256 120
+
+// Krzyhau takes the wheel here
+
+// some fun camera angles during Wheatley's monologue and PPD charging
++120>||Z1||autoaim off;setang 0 22 300
+
+// snoozing
++300>>setang 20 22 400
+
+// ARGHHHHH WHAT YEAR IS THIS?!
+2840>||Z1||setang -40 28 20
++20>>setang -40 48 10
++10>>setang -40 8 10
++10>>setang -40 48 10
++10>>setang -40 8 10
++10>>setang -3 26 20
+
+// "not gonna make the same mistake"
++220>||Z1||setang -2 22 15
++15>>setang -1 31 15
++15>>setang -2 22 15
++15>>setang -4 28 15
+
+// "four plan part is this"
++50>>setang -7 22 15
++15>>setang -12 30 15
++15>>setang -5 40 15
++15>||Z1||setang -2 24 15
+
+// "1. no portal surfaces"
++90>>setang -13 51 15
++40>>setang -13 -22 15
++40>>setang -2 24 15
+
+// "2. neurotoxin"
++90>||Z1||setang -2 68 20
++70>||Z1||setang -2 24 15
+
+// "3. shields"
++100>>setang -25 47 20
++20>>setang -25 7 120
+
+// "4. bombs"
++180>||Z1||setang -27 26 20
++100>||Z1||setang -2 24 15
+
+// "yes do turn off neurotoxin not that i care"
++280>>setang -10 24 15
++15>>setang 10 24 15
++15>>setang -10 24 15
++15>>setang -2 24 15
+
+// cutscene ends, we're going LITERALLY ON FIRRE!!!
+
+// Moving over to the gel pipe and landing on the ele frame
+4342>>autoaim off;setang 0 90 20
++30>>absmov 90
++8>>absmov off;strafe max 90deg
++22>>strafe max 0deg veccam
++8>||D1J1
++154>>strafe off;absmov -45deg
++5>>absmov off;strafe -15deg max
++49>>strafe 299.99ups -175deg veccam
++44>>strafe -180deg max
++25>>strafe off;setang 45 45 100
++95>>decel 0
+
+// getting second rotation spot
++10>|||save finale4_occuboinkal_work
++2>>decel off;absmov 69 1
++19>>absmov off;decel 0
+
+// placing portals so wheatley can do ouch owie to himself
++30>>setang 32 24 200
++200>||B1
++30>>setang -36 51 100
++100>||O1
++40>>setang -38 80 400
+
+// getting third rotation spot
++571>>absmov -150 0.99
++20>>absmov off;strafe max -126deg
++11>>strafe off;decel 0
+
+// waiting for PPD to complete
++300>>setang -34 164 300
++360>||Z1
+
++300>||Z1
++30>>setang 75 167 30
++30>||B1
++20>||B1
++20>>setang -34 164 20
++80>>setang -24 176 20
+
+// rushing for the space core
++131>||||absmov 160
++7>||D1J1||absmov off;strafe 165deg max
++5>>setang -14 151 60
++36>>strafe right max
++38>>strafe off
++10>>autoaim -550 96 464 4;decel 0
++14>||U1||autoaim off
+
+// strafing around to the convenient hole in the wall
+// also bouncing off the platforms to get downward momentum
++2>>decel off;absmov -45deg;setang 0 -30 20
++4>>absmov off;strafe 299.999ups -45deg
++81>>strafe 299.999ups -8deg;setang 20 0 60
+
+// maneuvering through this bullshit like a fucking idk
++8>>strafe max right
++75>>strafe max left
++16>>strafe max right
+
++50>>strafe max left;setang 28 121 60
+
+// hit the wall, strafing to the clipping spot
++74>>strafe off; absmov 154deg
++5>>absmov off;strafe 299.999ups 154deg
+
+// navigate around the tilted panels to the spot
++99>>strafe 95deg 299.999ups
++20>>strafe left max
+
++78>||J1
++20>>strafe left 299.999ups
+
++24>>strafe 299.999ups 90deg veccam
++5>>strafe 299.999ups 120deg veccam
++44>>strafe 299.999ups 130deg veccam
++10>>strafe 299.999ups 135deg veccam
++20>>strafe 299.999ups 140deg veccam
++36>>strafe max right 
++68>>strafe max left;setang 25 143 30
+
+// reached the spot. prepare for the clip
++36>>strafe off;decel 0
++1>>setang 28 146 4
++2>||U1
++5>>absmov 0deg 0.3
++40>>absmov 170deg
++3>||J||absmov -140deg
++50>||||absmov 130deg
++10>||||absmov off
++50>||||absmov 150deg
++1>||||absmov off
++200>||B
+
+9200>

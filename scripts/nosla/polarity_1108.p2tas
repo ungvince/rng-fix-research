@@ -1,0 +1,66 @@
+/*
+ * Map: Polarity
+ * Authors: sear, Blenderiste09, Burger40
+ * Time: 1108 ticks (18.467)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 100%
+ */
+
+version 1
+start map sp_a4_tb_polarity   
+
+1>|||sar_give_fly;sar_give_betsrighter
+90>-1 -1
++14>0 0
+140>||J1D
+154>||||setang 0 99 6
+166>0 1
++4>||||strafe vec max 90deg
++2>||||strafe veccam 370ups -90deg
++20>||||strafe vec 370ups -90deg
+250>||d||strafe vec 370ups -90deg
+//Circle flying jump
+//4.750 door
+
+//door
+288>0 0||||strafe off;decel 148
++4>||||decel off;strafe off
++1>||||strafe max -90deg vec
+
+//jump and strafe
++28>||J1||setang 0 -86.9 10; strafe max -86.9deg vec;autojump on
+
++145>||||setang 0 180 10; strafe max -84.5deg vec
++9>||||setang 20 -163
++1>||O1||
++1>||||setang 0 -87 10; strafe max -84.5deg vec nopitchlock
++45>||||setang 76 -51;
++1>0 0||B1||
++2>||||setang 28.5 119.5 8
++10>||B1||strafe off;autojump off
+
++1>0 0||||setang 0 -54 8;absmov -54
++4>||||strafe vec max -54deg
++57>||||strafe veccam max -90deg
++7>||J1D
+
+630>||d||absmov 90;strafe off
+683>||||absmov off;decel 0
+700>||||decel off
+
+//Hop in the elevator
+714>0 1||||
++7>||||strafe max vec -90deg
++43>||||autojump on
++100>0 0||||autojump off; strafe off; setang 0 90 120
+
++300>
+
+//dialogue old: 8.983
+//ele old: 10.883
+//old final time: 18.867
+
+//dialouge new: 8.817
+//ele new: 10.450
+//New final time: 18.433

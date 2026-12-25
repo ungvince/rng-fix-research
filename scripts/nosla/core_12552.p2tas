@@ -1,0 +1,412 @@
+/*
+ * Map: Core
+ * Authors: AMJ, mlugg
+ * Time: 12552 ticks (3:29.200)
+ * Platform: SAR 1.12.7-pre3, build 8491, Linux
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: ~50%
+ *
+ * This can fail in a few places, but the main ones are failing to put Wheatley
+ * in the receptable, missing a not-reportal, and very occasionally missing
+ * elevator skip. That last one isn't actually because elevator skip itself is
+ * inconsistent (it's not), rather it's because actually getting on the elevator
+ * is very inconsistent. I try to resync position on the beams of the elevator
+ * shaft, which mostly works, but it's not perfect.
+ */
+
+version 2
+start next save sp_a2_core_pre
+0>|||sar_give_betsrighter
+1>||||setang 0 -90
+14>||||absmov 20
++4>||||absmov off; strafe 20deg
+39>||||setang -5 -90 10; strafe 267.999ups -92deg
+54>||D||autojump on
+140>||||strafe 308ups -90deg
+146>||B1
+170>||||autoaim -127.969 2319 -64.064 10; strafe 308ups -90deg
+181>||O1
++2>||||autoaim off; setang 44.9 -85 10; strafe 308ups -90deg nopitchlock
+210>||||strafe off; absmov 0deg; decel 285ups
++3>||O1
++2>||||autoaim -1760.700 -22.570 831.969 12; absmov 0deg
+232>||B1d||absmov off; strafe 0deg; autojump off
+237>||||autoaim off; setang 0 0 2; absmov 0deg
+242>||||absmov off; strafe 6deg nopitchlock
+
+278>||||autoaim -1622.031 0 384.031
+279>||U1||strafe off; decel 0ups
+280>||||autoaim off; setang 90 0 30
+382>||||autoaim -1616 0 384 42
+424>||||absmov 180deg
++16>||||absmov off
+
+// Shoot the walls in anger
+540>||O1
+562>||||autoaim -1840 354.533325 416 100
+662>||O1||autoaim -1840 93.969 416 220
+repeat 8
+    +13>||B1
+    +13>||O1
+end
+882>||||autoaim -1840 -352 416 60
++60>||B1||autoaim -1840 -93.969 416 142
+repeat 5
+    +13>||O1
+    +13>||B1
+end
+1084>||||autoaim -1616 0 384 45
+1138>||O1||autoaim -1746 0 384 156
+repeat 5
+    +13>||B1
+    +13>||O1
+end
+
+// Jump into vault and land on toilet
+1310>||||autoaim -1904 0 -30 30
+1314>||D||autojump on
+1510>||||check pos -1830 0 203 posepsilon 2
+1570>||||autoaim off; setang 90 0 30; autojump off; absmov 180deg 0.25; decel 0ups
+1620>||||absmov off; autoaim 0 0 150 100
+2416>||d||absmov 0deg
+
+// Follow turret as she brings it down
+2440>||||absmov off; decel 0
++20>||||autoaim -262.000000 0.000001 947.999695 40
++40>||||autoaim -262.000000 0.000001 897.999634 10
++10>||||autoaim -262.000000 0.000001 847.999634 10
++10>||||autoaim -262.000000 0.000001 797.999695 10
++10>||||autoaim -262.000000 0.000001 747.999756 10
++10>||||autoaim -262.000000 0.000001 697.999756 10
++10>||||autoaim -262.000000 0.000001 647.999695 10
++10>||||autoaim -262.000000 0.000001 597.999695 10
++10>||||autoaim -262.000000 0.000001 547.999695 10
++10>||||autoaim -262.000000 0.000001 497.999756 10
++10>||||autoaim -262.000000 0.000001 447.999725 10
++10>||||autoaim -262.000000 0.000001 397.999756 10
++10>||||autoaim -262.000000 0.000001 347.999725 10
++10>||||autoaim -262.000000 0.000001 297.999725 10
++10>||||autoaim -262.000000 0.000001 247.999710 10
++10>||||autoaim -262.000000 0.000001 197.999725 10
++10>||||autoaim -262.000000 0.000001 147.999725 10
++10>||||autoaim -262.000000 0.000001 96.999725 10
++10>||||autoaim -262.000000 0.000001 48.999720 10
++10>||||autoaim -262.000000 0.000001 -2.000282 10
++10>||||autoaim -262.182495 0.026919 -31.841503 10
+
+2920>||||autoaim -427.950 -146.443 -26.648 80
+3064>||O1
+3066>||||autoaim -358.401 -172.729 -47.469 48
+3114>||O1
++60>||||autoaim -277.468 0 -26 30
+3222>||O1
+3340>||||autoaim -313.427 146.638 -26.650 90
+3468>||O1
++2>||||autoaim -428.004 146.418 -27.130 10
++10>||O1
+
+// Follow GLaDOS' eye
++20>||||autoaim -184.561523 2.247594 124.966881 30
++30>||||autoaim -175.158539 1.761997 118.946365 10
++10>||||autoaim -175.403885 0.349817 112.505325 10
++10>||||autoaim -177.824783 -0.279066 109.443199 10
++10>||||autoaim -185.122955 -1.075774 104.623482 10
++10>||||autoaim -193.158173 -0.809231 102.916382 10
++10>||||autoaim -196.306717 -0.234178 103.155006 10
++10>||||autoaim -199.565521 0.945397 104.684074 10
++10>||||autoaim -201.972275 1.716081 106.410240 10
++10>||||autoaim -203.248352 2.031859 107.372131 10
++10>||||autoaim -205.636902 2.457267 109.171547 10
++10>||||autoaim -207.788940 2.829454 110.685028 10
++10>||||autoaim -208.714218 2.996302 111.220161 10
++10>||||autoaim -209.932983 3.215061 111.144051 10
++10>||||autoaim -210.355255 3.411059 109.908195 10
++10>||||autoaim -210.653381 3.699017 109.611557 10
++10>||||autoaim -211.291901 4.454874 109.421814 10
++10>||||autoaim -211.548187 4.929482 109.287506 10
++10>||||autoaim -211.547928 5.073940 109.196114 10
++10>||||autoaim -211.353973 5.389938 108.876114 10
++10>||||autoaim -211.041656 6.027828 108.418686 10
++10>||||autoaim -211.741852 8.217118 109.998314 10
++10>||Z1||autoaim -212.960236 19.297800 113.137299 10
++10>||||autoaim -207.483978 36.761097 105.730408 10
++10>||||autoaim -202.847900 46.013184 100.852844 10
++10>||||autoaim -195.034698 62.760628 92.785278 10
++10>||||autoaim -185.435638 80.762222 84.996391 10
++10>||||autoaim -179.838135 89.146202 81.544395 10
++10>||||autoaim -168.490662 101.999207 76.754303 10
++10>||||autoaim -157.641571 109.282379 73.260384 10
++10>||Z1||autoaim -152.756927 111.485947 71.692558 10
++10>||||autoaim -143.670853 113.200684 68.230080 10
++10>||||autoaim -136.390396 112.000389 64.269165 10
++10>||||autoaim -133.608932 110.714333 61.887146 10
++10>||||autoaim -128.931625 107.932404 56.779594 10
++10>||||autoaim -124.143211 105.748383 52.121563 10
++10>||||autoaim -121.397308 104.922798 50.282463 10
++10>||||autoaim -115.088295 104.111298 47.846416 10
++10>||||autoaim -107.893806 104.909081 47.349094 10
++10>||||autoaim -102.632675 105.942719 47.656010 10
++10>||||autoaim -88.697632 108.978065 49.315369 10
++10>||||autoaim -74.973907 116.214951 55.772377 10
++10>||||autoaim -67.764412 120.372581 58.525726 10
++10>||||autoaim -52.359154 128.470047 60.642639 10
++10>||||autoaim -39.272556 135.400543 64.498749 10
++10>||||autoaim -32.921898 138.202255 66.629059 10
++10>||||autoaim -22.432949 140.889801 67.705574 10
++10>||||autoaim -15.364727 140.791046 65.825691 10
++10>||||autoaim -13.101238 141.215195 65.767578 10
++10>||||autoaim -11.659649 142.616821 65.591339 10
++10>||||autoaim -12.810232 143.957611 65.126564 10
++10>||||autoaim -14.285614 144.407562 64.925461 10
++10>||||autoaim -23.918106 142.889343 64.714058 10
++10>||||autoaim -41.831467 137.027161 65.241791 10
++10>||||autoaim -50.441929 132.593735 65.123421 10
++10>||||autoaim -62.192749 125.264435 64.659653 10
++10>||||autoaim -67.391914 122.888618 64.930267 10
++10>||||autoaim -69.476105 121.864380 65.129593 10
++10>||||autoaim -72.698990 120.055161 65.598152 10
++10>||||autoaim -84.696045 111.878700 69.302078 10
++10>||||autoaim -91.496284 108.098473 75.175957 10
++10>||||autoaim -100.050179 104.955956 90.050186 10
++10>||||autoaim -102.113754 104.601234 97.065132 10
++10>||Z1||autoaim -102.874893 104.410614 99.588570 10
++10>||||autoaim -103.891251 102.505142 100.508064 10
++10>||||autoaim -104.562607 99.779892 98.635735 10
++10>||||autoaim -104.713791 98.279442 97.050240 10
++10>||||autoaim -104.971619 96.074059 95.180145 10
++10>||||autoaim -104.898041 94.653511 93.214027 10
++10>||||autoaim -104.474411 94.325920 91.301727 10
++10>||||autoaim -103.073380 94.140305 87.244087 10
++10>||||autoaim -101.241013 93.977509 85.435295 10
++10>||||autoaim -100.279755 93.658302 85.974312 10
++10>||Z1||autoaim -98.345917 91.803085 87.010635 10
++10>||||autoaim -98.202408 85.771790 89.944557 10
++10>||||autoaim -97.741257 79.793808 94.345123 10
++10>||||autoaim -105.003555 66.654205 104.534912 10
++10>||||autoaim -125.350716 57.463570 111.779076 10
++10>||||autoaim -136.947906 55.315132 113.604881 10
++10>||||autoaim -160.706726 53.712074 113.058083 10
++10>||||autoaim -182.202209 54.423695 109.187439 10
++10>||||autoaim -194.007614 54.953846 105.413765 10
++10>||||autoaim -211.901596 55.362965 96.704826 10
++10>||||autoaim -218.819748 55.215126 91.701569 10
++10>||||autoaim -225.605331 53.108276 88.440125 10
++10>||||autoaim -227.649719 39.359768 85.811966 10
++10>||||autoaim -217.506134 16.473213 83.421173 10
++10>||||autoaim -211.065231 5.411279 82.812500 10
++10>||||autoaim -202.138397 -12.573775 84.709663 10
++10>||||autoaim -198.006699 -28.443867 88.679535 10
++10>||||autoaim -196.903030 -34.811531 90.944664 10
++10>||||autoaim -195.300018 -42.282063 92.883629 10
++10>||||autoaim -196.207397 -43.155548 92.865067 10
++10>||||autoaim -196.843689 -42.586357 92.372162 10
++10>||||autoaim -199.898300 -41.924900 91.930389 10
++10>||||autoaim -208.965622 -40.359238 92.230095 10
++10>||||autoaim -209.228592 -39.578907 91.423607 10
++10>||||autoaim -199.339981 -38.704285 84.293831 10
++10>||||autoaim -191.575104 -36.440155 79.808693 10
++10>||||autoaim -190.397400 -34.183876 79.147842 10
++10>||||autoaim -190.646500 -27.850266 78.644676 10
++10>||||autoaim -195.456665 -19.079605 79.603745 10
++10>||||autoaim -202.842621 -13.508780 81.948036 10
++10>||||autoaim -219.978607 -2.545878 90.542519 10
++10>||||autoaim -222.381012 5.313241 93.131042 10
++10>||||autoaim -221.980911 8.961699 93.460938 10
+
+
+// Follow Wheatley as he tumbles thru the pipe
+4600>||||autoaim -191.707489 -440.447937 946.790894 150
+4750>||Z1||autoaim -109.404701 -487.615814 915.145264 10
++10>||||autoaim -24.169456 -526.605103 883.425171 10
++10>||||autoaim 69.921082 -538.542053 851.731689 10
++10>||||autoaim 163.635635 -542.253052 820.036072 10
++10>||||autoaim 255.420135 -518.075195 788.555359 10
++10>||||autoaim 343.866669 -486.811249 757.034851 10
++10>||||autoaim 419.740082 -429.809662 725.506470 10
+// Also catch him lol
++10>||||autoaim 489.914764 -367.701355 693.964111 10; absmov 58deg 0.6
++10>||||autoaim 537.759033 -285.754456 662.410461 10; absmov 58deg 0.6
++10>||||autoaim 583.191589 -202.655518 630.758545 10; absmov 58deg 0.3
++10>||||autoaim 594.193726 -108.346283 599.378296 10; absmov 58deg 0.2
++10>||||autoaim 603.199829 -13.942921 567.899963 10; absmov off
++10>||||autoaim 578.038879 77.526489 536.272827 10
++10>||||autoaim 551.217041 168.430099 504.574341 10
++10>||||autoaim 493.427734 243.724426 473.091736 10
++10>||||autoaim 434.606720 318.137665 441.542114 10
++10>||||autoaim 352.160126 365.164948 410.061951 10
++10>||||autoaim 269.306549 411.408417 378.538940 10
++10>||Z1||autoaim 175.242249 424.294617 347.140625 10
++10>||||autoaim 81.138596 436.807312 315.718201 10
++10>||||autoaim -10.477234 412.221588 284.062469 10
++10>||||autoaim -102.061485 387.526917 252.400970 10
++10>||||autoaim -177.699188 330.151733 220.984009 10
++10>||||autoaim -253.336945 272.776611 189.566986 10
++10>||||autoaim -304.814880 196.282959 152.155670 10
++10>||||autoaim -352.257782 116.994156 113.913544 10
++10>||||autoaim -372.000092 83.999878 96.333702 10
++10>||||autoaim -373.076935 75.513130 79.340370 10
++10>||||autoaim off; setang -90 90 20
+
+// Pick up Wheatley and STAB him into the receptacle
+5208>||U1
++2>||||autoaim 337.312 -11.712 -47.944 60; absmov -4.2deg 0.25
+6141>||||absmov off; decel 0ups
+6191>||||autoaim off; autoaim 0 0 150 30; absmov -123deg
++7>||||absmov off; strafe 299.999ups -123deg
++10>||||autojump on
+6254>||||strafe 299.999ups -45deg
+6279>||||strafe off; absmov -45deg; autojump off
+
+//////////////////////////////////
+// it's mlugg time :sunglasses: //
+//////////////////////////////////
+
+// Hop up and around to the floor surface, shooting first portals
+6301>||||check pos 95.99 -399.97 -63.97; absmov 90deg
++8>||J1
++24>||||absmov -70deg; autoaim off; setang 11 -70 20
++30>||B1
++1>||||setang 16 -110 10
++12>||O1
++1>||||autoaim 205 -570 -2 10; absmov off; strafe max -69deg
+
+// Hop into the portal, begin not-reportal chain
++9>||J1||autoaim off; strafe off; setang 8 180 10
++41>||||decel 0ups
++10>||O1
++1>||||setang 8 180 30
++64>||B1
++1>||||setang 89 180 15
++15>||O1
++5>||||setang 7 180 15
++47>||B1
++1>||||setang 89 0 15
++15>||B1
++1>||||setang 5 0 15
++62>||O1
++1>||||setang 89 180 30
++30>||O1
++1>||||setang 7 180 30
++55>||B1
++1>||||setang 89 0 30
++30>||B1
++1>||||setang 7 0 30
++64>||O1
++1>||||setang 89 180 30
++30>||O1
++1>||||setang 4 180 30
++73>||B1
++1>||||setang 89 0 30
++30>||B1
++1>||||setang 6 0 30
++79>||O1
++1>||||setang 89 180 40
++40>||O1
++1>||||setang 6 180 40
++76>||B1
++1>||||setang 89 0 40
++40>||B1
+// can't hit this one, going through the portal too much on the first tick so angles are fucked
+// just aim straight so it doesn't look weird
++1>||||setang 0 180 40
++100>||||setang 89 0 20
++20>||O1
++10>||||setang 1 -121.2 40
++30>||||absmov 0deg
++10>||||absmov off; decel 0ups
++36>||B1||check pos 213.1 -589.1 10.3
+
+// We've got into the stalemate room! We exit the portal right at the back, and we're fast enough to totally miss the panels
+// Redirect once we hit the floor
+7420>||||check pos -306.3 -1440.0 51.1; setang 8 0 15; strafe forwardvel
++13>||||strafe left veccam
++18>||||setang 29 41 10; strafe max 90deg nopitchlock; autojump on
+
+// We need to look quite low to activate the button - 1-tick setang the pitch from 29 to make strafing not bad
++14>||U1||setang 61 41; strafe max 90deg
++1>||||setang 29 41; strafe max 90deg
+
+// Now just exit the room asap
++1>||||setang 0 90 10; strafe max 90deg
++99>||||autojump off; autoaim 0 0 120 10; strafe max 90deg
+
+// Back into a corner
+7591>||||strafe off; absmov -135deg; decel 0ups
++49>||||absmov off
+
+// Start heading around to the elevator
+7700>||||absmov 90deg
++12>||J1
++8>||||absmov 180deg; decel 0ups
++32>||||absmov -90deg
+7790>||||absmov 0deg
++10>||||absmov off; strafe 0deg
++10>||||autojump on
+
+// this is cool as FUCK we got on top of the panels let's try and hop around them
+7983>||||strafe 65deg 295ups
+8050>||||strafe 85deg 295ups
+8076>||||strafe 95deg 295ups
+8110>||||strafe off; decel 250ups
+8119>||||strafe 115deg 250ups
+8165>||||strafe 125deg 250ups
+8210>||||strafe 145deg 250ups
+8256>||||strafe 160deg 295ups
+8301>||||autojump off; strafe off; absmov 180deg
++30>||||absmov off; decel 0ups
+
+// Walk off the panels to behind the elevator
++120>||||absmov -90deg
++20>||||absmov off
+
+// Look up at Wheatley as the transfer finishes
+9500>||||autoaim off; setang -13 -90 40
++150>||||absmov -90deg 0.5
++90>||||absmov off; decel 0ups
+
+// ele skip 2 babey
+10400>||||setang 30 -90 40
++230>||||absmov -90deg
++20>||J1D
++50>||||absmov 90deg // resync y on back beam
++30>||d
++40>||||absmov -90deg
++10>||||absmov 180deg // resync x on side beam
++12>||||absmov 102deg
++30>||||absmov off; setang 10 90 60
+
+// Get released and fuck off the elevator
+10940>||||absmov 90deg
+
+// Position is slightly inconsistent here - resync in a corner
+10960>||||absmov off; strafe veccam left 295ups
+11005>||||strafe off; absmov 97deg; setang -13 -65 30
+
+// Go around the back to prepare for prehop
+11180>||||check pos -176.0 400.0 -64.0; setang 0 -90 20; absmov -90deg
++7>||||absmov off; strafe -90deg max
++10>||||autojump on
++114>||||autojump off; strafe -90deg 295ups; decel 295ups
++4>||||decel off; autojump on
++8>||||strafe 0deg veccam 295ups
++46>||||strafe 0deg 300ups
+
+// Stop hopping, look at Wheatley
+11428>||||strafe off; autojump off; decel 0; setang -3 125 30
+
+// Begin prehop
+11880>||||setang 5 50 30; absmov 50deg
++7>||||absmov off; strafe 50deg 270ups
++12>||||autojump on
++66>||||setang 5 90 20; strafe 90deg 270ups
++10>||||strafe 90deg 295ups
++60>||||strafe off; decel 270ups
++7>||||setang 5 108 20; strafe 108deg 270ups
++30>||||setang 25 180 30; strafe 180deg 295ups
++14>||||strafe 180deg max
+
+// Duck under elevator
++50>||D||autojump off
++34>||||strafe off; setang 85 180 40
+
++100>

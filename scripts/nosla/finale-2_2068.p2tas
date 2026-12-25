@@ -1,0 +1,166 @@
+/*
+ * Map: Finale 2
+ * Authors: Burger40, Krzyhau
+ * Time: 2068 ticks (34.467)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 100%
+ *
+ * This script plays seamlessly into Finale 3 with "start next now".
+ * Due to Portal 2, Finale 3 has issues with crashing if played on its own,
+ * so the two scripts are recommended to be played side-by-side
+ * You may need to edit the script filename at the bottom of this script
+ * in order to correctly play it.
+ */
+
+version 3
+start next save sp_a4_finale2_pre
+
+//Pre-fly setup
+0>||D
++7>||||decel 0
++1>||||decel off; absmov 75
++3>||||absmov off; strafe 75deg
++49>||||strafe off; decel 0; setang 0 -103.5 20
+
+//Start pre-fly here
++30>||||absmov -103.5
++3>||||strafe -103.5deg 299ups
+
+//Turn right
++62>||||strafe veccam 180deg 299ups
++17>||||strafe veccam 177.5deg
+
+//Uncrouch to redirect here
++158>||d||
++13>||||strafe veccam 109deg 299.999ups
+
+//Crouch again to save 2 ticks
++8>||D
+
+//Getting around the invisible clipbrush
++76>||||strafe veccam 180deg 299ups
++28>||||strafe veccam -120deg 299.999ups
++62>||||strafe veccam -175deg 299.999ups
++11>||||strafe veccam -174.5deg
++130>||||strafe -90deg
+
+//Smashed into the wall, get in position for pre-fly
++22>||||strafe off; strafe -21deg
++17>||D||
++23>||||strafe off; decel 0;
++5>||||setang 0 -179 10
++10>||||decel off; absmov -179
++5>||||strafe veccam -179deg
++50>||||strafe veccam 178.206deg
+
+//Uncrouch to redirect here
++120>||d||
+
+//Decel to 299 then get off the rail
++14>||||decel 299.99
++3>||||decel off;strafe veccam 154deg 299.999ups
+
+//Careful manouvering to bonk down with the stairs
++3>||D||strafe veccam 104deg 299.999ups
++20>||||strafe veccam -121deg 299.999ups
++40>||||strafe veccam -89deg 299.999ups
++1>||||strafe veccam 0deg 299.99ups
++22>||||strafe veccam -94.3deg
++187>||||strafe veccam -85deg
++30>||d
+
+//Get ready for another pre-fly
++16>||||setang 0 180 12;absmov 0;strafe off
++4>||||strafe 0deg
+
+//Pre-fly starts here
++22>||||decel 0;absmov 90;strafe off
++16>||D||strafe 90deg
++2>||||strafe 176deg
++62>||||strafe 180deg
+
+/////Comparisions with old script
+//old: 3.250
+//11.117 (7.867)
+//off rail: 356, with 283vel
+//20.917 (9.800)
+
+//new: 3.250
+//10.850 (7.600)
+//off rail: 350, with 289vel
+//20.617 (9.767)
+
+// Krzyhau The Pro TAS Maker takes an ownership of the part of this script below
+// previous part made by Burgur - TASsing for your families since 2021
+
+// getting into the passage and placign portals to the glass room
+1380>||d||absmov off;strafe -178deg max
+1422>||||strafe 179.9deg max
+1500>||||setang 0 169 50
++50>||B1
+1556>||||strafe 179deg max
+1565>||D
+1569>||||strafe off;decel 0;setang -37.8 103.87 8
+1580>||O1 // TIGHT!!!
+
+// strafe into the portal and slow down a little bit
+// to be able to reportal on the wall
++1>||d||absmov 32
++7>||||strafe max 53deg
+1593>||||strafe max 90deg
+1594>||||strafe off;absmov -5
+1602>||||decel 0
+1603>||||setang 0.795 145 5
+1608>||B1||
+
+// getting qc
++11>||||setang 80 90 10;decel 0
++11>||O1
++1>||||setang 0 -180 10;absmov -90 0.1
++19>-1 1||||decel off;absmov off
++8>0 0||D||setang 5 90 2;absmov 90
+
+// amazing cool epic maneuver
++4>||O1||absmov 180 0.37
++1>||||setang 0 -90 4
++25>||||absmov -28
++6>||||absmov off;strafe -29deg max
++16>-1 0||||strafe off
++5>||||setang 0 -140 65
++65>0 0||B1||
+
+// copied from old script I CANNOT BELIEVE IT WORKS!!
+// getting back from QC shot and jumping into the portal
++11>||||absmov 63deg
++4>||||absmov off;setang 0 90 40;strafe max 65deg
++45>||d||strafe max 84deg
++47>||||strafe off;decel 0
++1>||D1J1||decel off
++1>||||setang -89 -90 30
++60>0.34 0
++19>||O1||
++1>||||setang 89 -90 8
+
+// preparing for wrong warp
++11>||||setang 10 -39.9 4;absmov -30
++4>||B1||
++8>||||absmov off;setang 3 180 12;strafe -1deg max
++10>0 0||||strafe off;absmov 90
++1>||||absmov -90 0.6647
++1>||||absmov off;decel 0
++2>||B1
++1>||||absmov 180
++6>||||absmov off;setang 39 107 18;strafe max left
++12>||J1||
++6>||||setang 39.5 105.4;strafe max left nopitchlock
++3>||B1||strafe 0deg 0ups
+
+// wrong warp wooooooo
++8>||||strafe off;absmov 175
++8>||||absmov off;setang 89 180 6
++6>||O1
++1>||||setang 0 90 6;absmov 40deg
+
+// start next script for the next map
++10>|||sar_tas_play finale-3_1134

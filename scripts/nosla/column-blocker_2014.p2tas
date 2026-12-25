@@ -1,0 +1,91 @@
+/*
+ * Map: Column Blocker
+ * Authors: szeimartin, Can't Even
+ * Time: 2014 ticks (33.567)
+ * Platform: SAR 1.12.7-pre3, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 30%
+ */
+
+version 1
+start map sp_a2_column_blocker
+
+// Szeimartin
+// Starting elevator
+1>|||sar_give_betsrighter|
++129>0 -1 
++64>0 1||||
++7>||||strafe vec max forward
++10>||||autojump on
++189>0 0||||autojump off; strafe off 
+
+// First room
++280>0 1
++3>0 0
++410>||||absmov -150
++45>||||absmov off; setang 0 30 20
++57>0 1|||
++7>0 0||||strafe vec max forward
++10>||D||autojump on; strafe veccam 87.5deg
++3>||||
++62>||||strafe 85.5deg nopitchlock
+
+// Can't Even
+// Shoot portals into the observation room
++24>||d||autojump off; setang 41.5 88 20; strafe 85.5deg nopitchlock
++20>||O1||
++12>||||setang -18 179.84 40; strafe 85.5deg nopitchlock
++41>||||strafe 180deg nopitchlock
++1>||B1||
+
+// In the observation room, perform chorus skip
++6>||||setang -89 40 7; strafe off; decel 0
++7>||B1||decel off; absmov -140
++2>||||setang -1.5 95 10
++10>||O1||
++2>||||setang -57.06 38.49 10
++3>||||absmov off; strafe -140deg nopitchlock
+
+// Jumpshot
++5>||J1||
++8>||O1||
+
+// Clip shot
++2>||||setang 0 30 10
++10>||O1||strafe off
+
+// Got the clip
++1>||||setang 10 180 60; absmov 90
++7>||||absmov off; strafe 90deg
+
+// Off of the clipbrush
++31>||||strafe off; decel 0
++8>||||decel off
+
+// Position check
++28>||||check pos -928.441040 251.198685 4.281250 posepsilon 0.000001
+
+// Enter the elevator (2 ticks late due to Jerry)
++58>||||absmov 180
++7>||||absmov off; strafe 180deg
++10>||||autojump on
+
+// Elevator activated, Jerry skip time
++87>||||autojump off; strafe off; setang 0 0 20
++10>||||absmov 90 0.1523
++6>||||absmov 0
++5>||||absmov 180
++7>||||absmov off
+
+// Skip
++5>||||absmov 45
++8>||D||
+
+// Jery skip achieved
++45>||||absmov off; setang 89 0 120
+
+// Post-Jerry position check
++22>||||check pos -1464 270 -394 posepsilon 8
+
+// TAS end
++238>||||

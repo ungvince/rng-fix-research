@@ -1,0 +1,72 @@
+/*
+ * Map: Propulsion Flings
+ * Authors: szeimartin, Burger40
+ * Time: 1930 ticks (32.167)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 2%
+ */
+
+version 1
+start map sp_a3_speed_flings
+//Preshoot
+0>|||sar_give_betsrighter|
+10>0 -1
+40>0 0||D||setang -3.377 48.331 50
+90>||||autoaim 3583.969 1150 -30
++1>||B1||autoaim off
++5>||d||setang 0 90 50
+
+//Hops - thru portal by 524ticks
+262>0 1
++7>0 0||||strafe 90deg
++30>||D||autojump on
+340>||d||autojump off
++14>||||strafe veccam 0deg 290ups
++14>||D||strafe veccam -3.9deg 289ups; autojump on
+402>||d||strafe veccam 299ups 42.4deg
+420>||||strafe veccam max 42.6deg
+480>||||autojump off;strafe off;setang 30.9 -4 18
+500>||O1
+502>||||strafe veccam max -67deg
+
+//SR Setup
+523>0 0||||strafe off;decel 68
+525>||||setang -12.55 -72.98 10
+
+//12.317 535 (12.283 possible, but rare)
+//SR and fling
+535>||B1
++4>||||autoaim 2785.000 -88.000 -351.969 8
++10>||J1O1|| //Gel portal
++2>||||autoaim 2732.512 -379.969 -249.303 8
++10>||O1|| //Wall portal, first reportal
+repeat 3
+    +12>||O1||
+end
++2>||||decel off;autoaim off; setang 40 20 6
++10>||O1||setang 0 180 3 //Last reportal to get unstuck
+
+//Fling and ele
++2>||||setang 0 180 30;strafe vec max 180deg
++20>||D
+//+6||D
+
+745>0 0||d||strafe off;decel 0
+//770>0 1||||decel off
+//+7>||||strafe vec max 180deg
+760>0 0||||strafe vec max -171deg
+800>||||strafe off
+850>||||absmov 90
++5>||||absmov off
+
+//Move in on cue
+1020>||||absmov 180; setang 0 0 30
++100>0 0||||absmov off
+1230>||Z1||autoaim 2528.276 -144.211 -351.969 20
++24>||O1
++6>||Z1||autoaim 2204 1687 -415 12
++14>||B1
++10>||Z1
++120>||Z1||autoaim off;setang 0 0 30
++200>||||

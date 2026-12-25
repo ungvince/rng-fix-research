@@ -1,0 +1,104 @@
+/*
+ * Map: Stop The Box
+ * Authors: sear, Burger40
+ * Time: 1840 ticks (30.667)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 64% (16/25)
+ */
+
+version 1
+start map sp_a4_stop_the_box
+
+//Ele Jump
+0>|||sar_give_betsrighter|
+74>0 -1
++6>0 0|||
+178>0 1
++7>||||strafe 0deg
++11>||D||autojump on
+
+//Door
+287>||d||strafe off;autojump off;decel 0
++17>||||strafe 0deg
+319>||D||autojump on
++5>||||strafe -7deg
+340>||||autojump off;strafe veccam -40deg 297ups
++7>||||autojump on
++2>||||strafe -40deg 297ups
+
+//Button/Portal Entry
+371>||||setang -8 -129 10
++10>||B1||
++2>||||
+390>||||setang 33 -22 25
+423>||U1||
++2>||||setang 0 -40 10
+437>||d||autojump off
+448>||||strafe veccam 0deg 299ups
+460>||||strafe off;decel 60;setang 64 90 10
+470>||||absmov 100
++10>||O1||
+
+//Shit Shot/Cube Grab
++12>0 0||||decel 0
++2>||||setang -14.8 -19.9 10
++10>||||absmov off
++2>1 0
++4>||O1||
++4>0 0||||decel 0
++2>||||decel off;absmov 90 0.8
++3>||||absmov off;setang -40 101 20
++6>||||absmov 180
++5>||||absmov off
+
+//180 Redirect
+550>||U1||absmov -87
++6>||||
++3>||||absmov 91
++1>||D1J1||absmov -170
++1>||||strafe veccam 175ups -170deg
++8>||||decel 135;strafe veccam -70deg 135ups
++28>||||setang 0 -66 4;strafe vec 299ups -67deg
+634>||||strafe vec max 3deg
++1>||||setang 0 0 15
++4>||J1
+678>||||strafe vec max 16deg
+
+//Cube Throw!!!
+700>||||setang 0 -30;autojump off
+705>||||strafe 90deg
+711>||||setang 2.8 50 3
++5>||U1||
++2>0 0||||absmov off;decel off;setang 30 87 14
+750>||||strafe off;setang 45 89 14
+900>||||setang 10 -90 20
++16>||||absmov -90
++7>||||strafe vec 296ups -90deg
++10>||J1D||autojump on
++30>||||strafe vec 296ups -165deg;setang 10 -165 16
++100>||||strafe vec 296ups -90deg;setang 10 -90 16
++64>||||strafe veccam 296ups 0deg
++60>||||strafe vec 296ups 0deg
++40>||d||strafe off;autojump off;absmov off;setang -20 115 16
++40>|2 0
+
+//Elevator walk-in
+1538>|0 0|||absmov 0
+1570>||||setang -20 180 20
++70>||||setang 0 180 40
+
++400>||||
+
+//CM WR MTRIGGERS | TAS MTRIGGERS
+// Stop The Box - Door Trigger
+// 5.067 (5.067) | 4.650 (4.650)
+
+// Stop The Box - Button Press
+// 7.533 (2.467) | 7.117 (2.467)
+
+// Stop The Box - Door Activation
+// 13.800 (6.267) 13.383 | (6.267)
+
+// Stop The Box - Flags
+// 14.933 (1.133) | - 

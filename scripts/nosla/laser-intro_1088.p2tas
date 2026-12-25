@@ -1,0 +1,51 @@
+/*
+ * Map: Laser Intro
+ * Authors: AMJ, Blenderiste09
+ * Time: 1088 ticks (18.133)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 100%
+ */
+
+version 3
+start map sp_a2_laser_intro
+
+0>|||sar_give_betsrighter|absmov 180deg
+1>||||autoaim -800.031 0 -207.969
+// 5>|||ent_remove @transition_script
+160>||||autoaim off; setang 0 0 30
+192>||||absmov 0deg
++7>||||absmov off; strafe 0deg
++11>||D||autojump on
+//215>||||check pos -1246 0 -258 posepsilon 5
+292>||||strafe off; absmov 0deg
+293>||d||absmov off; strafe max 0deg; decel 210.078755ups; autojump off
+308>||||autoaim 335 219.046 65.214 24
+331>||||
+333>||B1||autojump on
++2>||||autoaim off; setang 17 0 20
+354>||O1D
++2>||||setang -2 -90 30
++2>||D
+400>||||strafe off; absmov 180 1
+408>||||strafe max 180deg;
+410>||d||strafe off; absmov 0 1 
+411>||O1||autoaim off; absmov 0 1; autojump off
+412>>setang 0 -90; strafe -85deg vec
+
+//portal_place 346.510 220.507 63.332
+//portal_place 353.783 219.531 68.600
+
+//Landed
+430>||||strafe off; setang 0 -62 10; absmov 0
+435>||||absmov 0
+440>||||strafe 23deg veccam
+474>||J1||strafe 0deg veccam
+491>||||strafe off; absmov -179.5
+560>||||absmov off; decel 0ups
+698>||||absmov 0deg
++7>||||absmov off; strafe 0deg
++10>||D||autojump on
++108>||d||absmov 45deg 0.11; autojump off; strafe off; setang 0 180 60
+1030>||||absmov off; decel 0
+1092>

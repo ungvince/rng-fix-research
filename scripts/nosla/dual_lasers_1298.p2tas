@@ -1,0 +1,46 @@
+/*
+ * Map: Dual Lasers
+ * Authors: szeimartin, Burger40
+ * Time: 1298 ticks (21.633)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 100%
+ *
+ * NOTE: This script doesn't get the correct fade for me,
+ * unsure exactly why
+ */
+
+version 1
+start map sp_a2_dual_lasers
+
+// Betsruner was right
+0>|||sar_give_betsrighter|
+//Start
+50>0 -1
+150>0 0
+192>0 1||||
++7>0 0||||strafe forward 360ups
++12>||D||autojump on
+375>||d||autojump off; strafe off; decel 258
++4>||D||strafe 86deg; autojump on
++35>||||setang -19.4 89.99 10
++14>||B1||autoaim off
++6>||||autoaim 351.969 26.900 1006 28
+464>||O1d||autoaim off;autojump off
++4>||||setang -7.2 53.4 16;strafe 50deg
+512>||B1
+554>||||setang 0 0 20;strafe 0deg
++10>||J1
+620>||||setang -23.533 168.302 12;strafe 0deg
+622>||||decel 0;strafe off
+640>||B1||absmov 0
++10>||||setang 0 0 20;absmov 0
+697>||||strafe -3deg
+718>||||decel 0;strafe off;absmov off
+870>||||absmov 0
++7>||||strafe 0deg
++20>|5 0|||autojump on
+
+1011>|0 0|||autojump off;strafe off;absmov off;setang 0 180 40
+
++200>||||

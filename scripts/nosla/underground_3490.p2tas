@@ -1,0 +1,188 @@
+/*
+ * Map: Underground
+ * Authors: rainbow
+ * Time: 3490 ticks (58.167)
+ * Platform: SAR 1.12.7-pre7, build 8491, Linux
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 100%
+ */
+
+version 1
+start map sp_a3_01
+
+0>|||sar_give_betsrighter
+
+// cj
+769>||||setang 0 -176 7; absmov -176
++8>||||absmov off; strafe -176deg
++10>||D||autojump on
+
+// Turn
++135>||d||autojump off; strafe 85deg veccam
++20>||D||autojump on
+
+// Shoot the ceiling panel
+1063>||||strafe 93deg veccam
++30>||||setang -11.80 19.39 20; strafe 93deg vec
+1117>||B1||
++1>||||setang 17 84.5 10; strafe 90deg vec 545ups
+
+// Go through
++11>||O1
++15>||||setang 0 -90 30; strafe 90deg vec 545ups
+1176>||||strafe off; setang 0 -178; absmov -178
++4>||||strafe -178deg veccam; autojump off
++10>||||setang -29 94 20; absmov -178
++2>||d||absmov off; strafe -178deg
++5>||||autojump on
+
+// Shoot far surface and go into it
++20>||B1
++5>||||setang 30 101 15; strafe 90deg vec 298ups
+1250>||||strafe 90deg max
+1251>||DO1||autojump off
++5>||||setang 46 69 8; strafe 90deg max nopitchlock
+
+// Shoot and go back asap
+1266>||O1||strafe -10deg 0ups nopitchlock
++2>||||autoaim -416 3876 530 8; strafe off; decel 0
++10>||dO1||decel off; absmov 169deg
+
+// Portal stand
++1>||||autoaim off; setang 29.99 71; absmov 169deg
++6>||||absmov off; strafe 169deg
+
++11>||||strafe off; setang 15 104 4; decel 0
++5>||||absmov 12
++1>||B1||
+
+// Go do longshot
++12>||||strafe forwardvel
++4>||||absmov off; setang 0 55 50; strafe 65.7deg
++10>||||autojump on
++50>||||autojump off
++30>||||setang 0 -8.8 20; strafe 90deg
+
+// Longshot
++13>||||strafe off; decel 0
++3>||D10J1|
++5>||||setang 8.117 -8.7 15 // pitch credit szei
++10>||||decel off; absmov -120.5
+1445>||B1||
+
+// Go back to portal surface
++1>||||setang 0 -124 20; absmov -121
++2>||||absmov off; strafe -121deg
+
++25>||O1|
++10>||D||autojump on
++60>||d||autojump off
+
+1567>||||strafe 180deg
++10>||||strafe off
+
+// Shoot inside button room 2
++5>||||setang -14 -99 5
++10>||O1
+
+// Peek blue next to room 1
++5>||||setang -10 92 40
++37>||||absmov 90
+1638>||B1|
+
+// First button press
++1>||||absmov off; setang 10 115 8; strafe 115deg 150ups
++8>||||strafe off; decel 0
++2>||U1|
++1>||||decel off; setang 0 -90 8; absmov -90
++8>||O1||absmov off; strafe -90deg
+
+// Press second button
++6>||||setang 12 -150 10; strafe -90deg
++10>||O1||strafe off; decel 0
++1>||U1||setang 20 75
+
+// Old:
+// Underground - Second Button Press
+// 27.983 (0.433)
+// New: 
+// Underground - Second Button Press
+// 27.917 (0.433)
+
+
+// Fun while waiting for the vault door
+
++20>||||autoaim 5435.78 4657 -12 50
++51>||||autoaim off
++200>|.1 0
++10>|0 0
+
++20>||||setang 20 -87 15
++20>||O1||absmov 90
++20>||||autoaim 5435.78 4605 -15 50; absmov off
+
++100>||||absmov 180
++30>||||absmov off; strafe -169deg nopitchlock
+
++40>||||autojump on
++50>||||autojump off
+
+2265>||||strafe -129deg nopitchlock
++20>||||strafe 180deg nopitchlock
+2345>||||autoaim 3690 4480 -369 20; strafe off; decel 0
+
+// get on railing
++20>||||decel off; absmov 30 0.5
++10>||J1||
+2420>||||absmov 180
++10>||||absmov off; strafe 180deg
+
+// "let there be light" - god
+2490>||||strafe 155deg
+2505>||||strafe 180deg 200ups
+2520>||||strafe off; decel 0
++30>||U1
+
+// watch light show
++50>||||autoaim off; setang -34 -16 150
+2790>||B1
++20>||||setang -22.7 32.180 30
++35>||B1
++20>||||setang 0 0 30
+
+// Go do prehop
+2909>0 1|||
++7>0 0||||decel off; strafe veccam
++5>||||autojump on
++128>||O1||
++10>||||autojump off; strafe 299.99ups
++40>||J1||strafe -68deg 299.99ups veccam
++80>||||strafe off; absmov 0
++69>||||absmov -90deg; setang 10 -90 10
++21>||||absmov off; strafe keep veccam -100deg; autojump on
++10>||||autojump off
+
+// Prehop
++57>||||strafe 0deg veccam
++12>||J1||strafe 0deg veccam
++10>||||setang 23 0 10; strafe 0deg
++13>||U1||
+
+// Old:
+// Underground - Final Door
+// 56.250 (28.300)
+// New:
+// Underground - Final Door
+// 56.183 (28.267)
+
+// Prehop after door opens
++10>0 -1||||strafe off
+3390>||||strafe 180deg
++3>0 0||||strafe off; absmov -160
++4>0 1||||absmov off
++10>0 0||||strafe 0deg
++10>||||autojump on
+
+// Session: 3490 (58.167)
+
+3489>|||

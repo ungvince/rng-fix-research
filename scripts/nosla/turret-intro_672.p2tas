@@ -1,0 +1,96 @@
+/*
+ * Map: Turret Intro (2nd segment)
+ * Authors: lucasskywalker, szeimartin
+ * Time: 672 ticks (11.200)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 25%
+ */
+
+version 1
+start save turretboost
+
+0>|||sar_give_betsrighter
+20>||||strafe off; setang 30 0; decel 0
++1>||B1
++11>||||setang 24 67
++1>||O1
++12>0 -1||||setang 5 -1.5; decel off
++1>||B1
++12>-1 0||||setang 7 89
++1>||O1
+
+// Szeimartin
+// Note: The script crashes for me with sar_tas_interpolate 0 (1.12.6-pre4)
+// Setting up the portal shot mid air and getting rid of turret
++12>||||setang 7.7 -90.2
++1>||B1
++5>0 0||D||absmov 120 
++4>||||absmov -150 0.89; setang 30 -130 10
++17>||B1||
++2>||||setang -7.539337 151.21 8
++15>||O1||absmov -130
++1>||||setang 50 -90 10
++15>||B1||
+
+// Ceiling portal and going backwards
++7>||d||decel 0
++5>||||setang -13.96 7.74 6
++5>||B1||absmov 180 0.65
+
+// Setting up and shooting first peek-a-portal
++9>||||absmov 0 0.4; setang 2.5 -111.63 2
++3>||B1||
+
+// Setting up and shooting second peek-a-portal
++4>||||absmov off; setang 44 128 2
++8>||B1||
+
+// Going through the portal and angling myself towards the cube
++1>||||absmov 180 0.95
++10>||||absmov off; setang 14 -71 2
++8>||||absmov 0
++4>||O1||
+
+// Falling
++2>||D||strafe 0deg nopitchlock
++6>||||setang -7 -156 8
++18>||O1||strafe -7deg nopitchlock
++11>||||setang 70 0
++1>||B1||
++2>||||strafe -90deg
+
+// Flinging and getting rid of turret
++10>||d||setang 30 80 10
++10>||O1||
++48>||||autojump on; strafe veccam 85deg
+
+// Through the door
++10>||||autojump off
++19>||||strafe right
+
+// Setting up a slope boost
++11>||||strafe off; setang 0 180 10; absmov off; decel 0
++7>||||decel off; absmov -110 0.95
++11>||||strafe -175deg;
++5>||||strafe 180deg; autojump on
+
+//Stopping after hitting trigger
++109>||||strafe off; absmov off; autojump off
++1>||||decel 0
++4>||||absmov 0
++10>||||strafe 0deg
+
+// Pre-hop
++46>||||absmov 180
++12>||||strafe 180deg
++10>||||autojump on
++35>||D||
+
+// Walking backwards to hit trigger on laser relays
++56>0 0||d||autojump off; strafe off; absmov off
++7>||||absmov 0; decel off
++7>||||strafe 0deg
+
+// Save next map
+671>||||

@@ -1,0 +1,226 @@
+/*
+ * Map: Turret Sabotage
+ * Author: Can't Even
+ * Time: 3402 ticks (56.700)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 5%
+ *
+ * More optimization is possible, but this was already quite the project. I'm satisfied in calling
+ * this one done, but it is by no means perfect.
+ */
+
+version 1
+start next save sp_a2_bts4
+
+// TAS Start
+0>|||sar_give_betsrighter
+
+// Move into back corner for map parity
++20>||||absmov 111.8; setang 0 -90 60
++56>||||absmov off
+
+// Circlejump through the first door
++57>||||absmov 0
++6>||||absmov off; strafe 0deg max vec
++8>||||strafe -90deg max vec
++26>||||autojump on; setang 15 -90 30
+
+// Go through the door and shoot movement portals
++40>||B1
++1>||||setang -10 15 11; autojump off
++11>||O1
+
+// Turn towards the fizzler
++16>||||setang 11.1 -60.9 26; strafe 0deg 297ups vec
++19>||||strafe 42deg 298ups vec
+
+// Shoot the portals in the second room
++7>||O1||autojump on
++4>||||setang 26.0 39.7 12; strafe 42deg 298ups vec
++12>||B1||autojump off
+
+// Set up for "seamshot"
++18>||||setang -19.8 -29.78 4; strafe 150deg 298ups vec
++6>||B1
+
+// Move back to portal to jump onto conveyor
++1>||||strafe 90deg max vec
++4>||||strafe off; absmov 0
++12>||||absmov off; strafe 0deg max vec
++7>||||strafe -90deg max vec
++8>||DJ1||setang 25 0 30; strafe 0deg max vec
+
+// On conveyor, bhop sequence
++73>||||setang 8 -90 12; strafe -90deg max vec
++9>||||autojump on
+
++46>||||autojump off; setang 8 -60 8; strafe -60deg 297ups vec
++3>||||autojump on
++62>||d||setang 8 0 30; strafe 0deg 297ups vec
++10>||||strafe 0deg max vec
+
+// First redirect
++87>||||autojump off; setang 8 -90 14; strafe -92deg max vec
++14>||||autojump on
+
+// Second redirect
++74>||||strafe off
++17>||||autojump off; setang 8 -180 10; strafe -180deg 299ups vec
++11>||||autojump on; strafe 174deg max vec
+
+// Shoot portals
++20>||||setang -22 160 20; autojump off
++20>||O1||strafe -90deg max vec
++1>||||setang 22 -115 11
++11>||B1||
++6>||||setang 2.89 -157.0 6; strafe off; absmov 74
++6>||B1||
++12>||||absmov off; strafe 74deg max vec
+
+// Through the portal
++2>||||setang 5 -90 30; strafe -19deg max vec
++16>||||autojump on; strafe -90deg 299ups vec
++20>||||strafe -90deg 420ups vec
+
+// Turn right
++154>||||autojump off; setang -5 180 15; strafe 180deg max vec
++15>||||autojump on
+
+// Grab the turret
++100>||||setang -29.9 180 20
++19>||U1||
++1>||||setang 5 180 20
+
+// Turn left
++62>||||autojump off; setang 5 -90 15; strafe -90deg max vec
++15>||||autojump on; strafe -90deg 297ups vec
+
+// Left again
++26>||||setang 5 0 20; strafe 0deg 297ups vec
++20>||||strafe off; decel 0
++2>||||decel off; strafe 0deg 267.99ups vec
+
+// Set the turret down
++50>||||setang 29.99 -179 20; strafe 0deg 267.99ups vec
++34>||U1||
++11>||||strafe 0deg max vec
+
+// Jump on the turret
++31>||||strafe off; autojump off; absmov -180
++29>||||absmov off; strafe -180deg max vec
++7>||||autojump on
+
+// Grab the turret
++46>||U1||
++30>||||autojump off
+
+// Jump off the beam
++5>||||strafe off; decel 0
++3>||||decel off; autojump on
+
+// Redirect left
++59>||||autojump off; setang 55 -160 10; strafe -90deg max vec nopitchlock
++1>||D1||autojump on
++13>||U1||autojump off
++1>||||setang 29.99 -160 20
+
+// Beam movement
++16>||||autojump on; setang 8 -90 20; strafe -90deg max vec nopitchlock
++11>||U1||strafe -110deg max vec
++40>||||autojump off; strafe -180deg max vec
++6>||||strafe -101deg max vec
++2>||||autojump on
++49>||||autojump off; setang 8 -180 20; strafe -180deg 393ups vec
++7>||||autojump on
+
+// Landed on the catwalk
++88>||||autojump on; strafe -180deg 393ups vec
+
+// Turn left
++91>||||autojump off; setang 8 -90 16; strafe -90deg 369ups vec
++13>||||autojump on
+
+// Turn right
++91>||||autojump off; setang 8 172 16; strafe 173deg max vec
++12>||D1||autojump on
+
+// Enter the classroom
++46>||||autojump off; setang 8 60 36; strafe 161deg max vec
++14>||||strafe 45deg max vec
++22>||D1||autojump on; strafe 50deg 299ups vec
++16>||||strafe 62deg 299ups vec
+
+// Enter the science fair hall
++77>||||strafe 135deg 299ups vec
++8>||||setang 8 180 30; strafe 135deg 299ups vec
++20>||D||strafe 135deg 299ups vec
++4>||||strafe 180deg 299ups vec
++5>||||strafe -175deg max vec
+
++31>||||autojump off; strafe 135deg 299ups vec
++4>||||autojump on
++12>||||strafe 180deg 299ups vec
++15>||||strafe 180deg max vec
++26>||||strafe -174deg max vec
+
++16>||d||autojump off; strafe -90deg 0ups vec
++5>||||strafe -163deg 240ups vec
++15>||||setang 8 -90 30; strafe -163deg 240ups vec
++15>||||strafe -90deg 200ups vec
++6>||||strafe -70deg max vec
++5>||||autojump on
+
+// Over the hump
++21>||||strafe -95deg 400ups vec
+
+// Turn right
++95>||||autojump off; setang 8 175 14; strafe 175deg 0ups vec
++8>||||autojump on; strafe 175deg 299ups vec
+
+// Turn right
++47>||||setang 8 95 40; strafe 95deg 299ups vec
++31>||||strafe 95deg max vec
+
+// Turn left into staircase area
++58>||||autojump off; setang 8 180 16; strafe 180deg 370ups vec
++12>||D1J1||
+
+// Turn left
++88>||||setang 8 -90 16; strafe -90deg 299ups vec
++12>||J1||
+
+// Turn left
++31>||||setang 8 0 30; strafe 0deg 299ups vec
++19>||||autojump on; strafe 6deg max vec
++38>||||strafe -5deg max vec
+
+// Turn left
++28>||||autojump off; setang 8 90 12; strafe 60deg 200ups vec
++7>||D1||autojump on; strafe 50deg max vec
++6>||||strafe 90deg max vec
+
+// NASCAR
++40>||||autojump off
++3>||||setang 8 180 16; strafe -178deg max vec
++12>||||autojump on
++51>||||strafe 180deg max vec
+
+// Trigger hit
++137>||||autojump off; strafe off; decel 0
++18>||||absmov 45
++10>||||absmov off; strafe 45deg max vec
++37>||||strafe off; decel 0
+
+// Bhop into door
++6>||||decel off; absmov 180
++6>||||absmov off; strafe 180deg max vec
++10>||D1||autojump on
+
+// Trigger hit, level time locked
++63>||||autojump off; strafe off; decel 0
++10>||||decel off; absmov 3
++26>||||absmov off
+
+// TAS end
++90>||||

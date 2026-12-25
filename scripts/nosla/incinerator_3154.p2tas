@@ -1,0 +1,99 @@
+/*
+ * Map: Incinerator
+ * Author: Can't Even
+ * Time: 3154 ticks (52.567)
+ * Platform: SAR 1.12.7-pre3, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 100%
+ *
+ * Once the dialogue trigger in the room with the portal gun is hit,
+ * the map is on cap, so all of the timesave over previous TAS is in the beginning
+ */
+
+version 2
+start map sp_a2_intro
+
+// Can't Even
+// TAS Start
+0>|||sar_give_betsrighter|
+
+// Gain control
+1273>||||setang 7 -33 16; absmov -34
+1279>||||absmov off; strafe -34deg
+1283>||||strafe off; absmov -34
+1285>||||absmov off; strafe -34deg
+
+// Jumps
+1293>||||autojump on
+1315>||||setang 7 0 40; strafe -7deg
+
+1355>||D||strafe -4deg
+
+1455>||||strafe 0deg
+
+// Funny movement in the room that makes you slow down :(
+1484>||d||autojump off; strafe off; decel 0
+1488>||J1||
+1489>||||decel off; strafe -25deg 241ups
+
+1512>||||strafe 2deg
+
+// Run around the trigger
+1549>||||strafe -90deg 299ups
+1568>||||absmov 0
+1572>||||absmov off; strafe 0deg
+1586>||||autojump on; strafe 7deg
+
+// Dialogue trigger is hit, level is now on cap
+1635>||||autojump off; strafe 30deg
+1652>||||setang 29.9 23 17
+
+// Grab the gun and back up
+1669>||U1||
+1670>||||setang -25 11.5 35; absmov -140
+1683>||||absmov off; strafe -140deg
+1705>||O1||
+1706>||||setang 25 -119 12
+1718>||B1||
+1719>||||setang 20 0.013691 12; strafe -140deg
+1724>||||strafe off; absmov -45
+1727>||||absmov 90 0.64
+
+// Seamshot
+1733>||B1||
+
+// Position/angle from old TAS
+// pos -355.496613 511.947235 -10572.090609
+// ang 22.898926 0.009620
+
+// Through the portal
+1736>||||absmov 106
+1739>||||absmov off; strafe 106deg
+
+// Shoot portals
+1795>||||setang -18 158.4 20; strafe 106deg
+1815>||O1||
+1817>||||setang 25 105 20; strafe 106deg
+1837>||B1||
+
+// Jump over the panels
+1847>||||strafe 180deg
+1851>||J1||setang 0 180 40; strafe 180deg
+
+// Fall down
+1924>||||strafe off; decel 0
+
+// Movement to ending elevator
+1965>||||setang 0 180 60
+2050>||||absmov 180
+2056>||||absmov off; strafe 180deg
+
+2092>||||setang 0 90 30; strafe 90deg
+2110>||||strafe off; absmov 88.2 0.4
+2571>||||absmov 91.8 0.4
+
+// Trigger elevator
+2711>||||setang -7 -90 60; absmov off;
+
+// TAS End
+3153>||||

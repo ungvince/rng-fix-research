@@ -1,0 +1,257 @@
+/*
+ * Map: Wakeup
+ * Author: Burger40
+ * Time: 9038 ticks (2:30.633)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 100%*
+ *
+ * Final time varies between 10-30 ticks depending on clipboard
+ * Correct time is very rarely achieved
+ * Starting this map with a skipto breaks it,
+ * in order to successfully use skipto you must
+ * start the map and then set your skipto
+ */
+
+version 1
+start next save sp_a1_wakeup_pre
+
+0>||||strafe 297ups 73deg
++4>||D||setang 0 75 10;autojump on
+
+
++118>||||strafe veccam 297ups 5deg
++16>||||setang 0 5 6;strafe 5deg
+218>||||setang 0 0 6;strafe 4deg
++24>||||setang 0 6 6;strafe 5deg
+
+
+268>||||setang 3 45 10;strafe 5deg
+292>||||setang 2 86 10; strafe 83deg
+320>||||setang 2 90 10; strafe 83deg
+345>||||strafe 88deg
+350>||||autojump off
+352>||d||
++2>||||strafe veccam 44deg
+372>||J1D||setang 0 1 10;strafe 297ups 5.8deg
++2>||||autojump on
+378>||||strafe 5.8deg
+404>||||strafe 5.8deg
+424>||||strafe 4deg
+469>||||autojump off
+475>||d||
+482>||||strafe veccam -90deg
+496>||J1||setang 20 -90 20;strafe 297ups -110deg
+537>||||strafe veccam 297ups -30deg
+564>||||strafe veccam 40deg
+566>||||strafe veccam 250ups 90deg
++4>||J1D||strafe veccam 250ups 90deg;autojump on
+//Drop 11.333
+
+//lands: 475 tick
+//pos: 10707, higher better
+
+//tick 620
+//pos: 1131.8, higher better
+//vel: 285
+//to make it: 1132.6 (at least)
+
+624>||d||
+629>||||strafe veccam 299ups 165deg
+670>||||strafe veccam 299.99ups -173deg
+685>||||strafe veccam 299.99ups -142deg
+712>||
+746>||D||strafe veccam 299.99ups 180deg
+772>||||strafe veccam 299ups 135deg
+794>||
+804>||||strafe veccam 299ups 180deg
++7>||||strafe veccam max 180deg
+
+//Dialogue 13.850 (2.517)
+//Endtime: 2:36.933 (No betsrighter)
+//best clipboard: 2:30.633
+
+864>||d||autojump off;strafe vec max -177deg
+892>||||setang 0 90 26;strafe vec max 90deg
+920>||||setang 0 180 26;strafe vec max 180deg
+942>||J1||autojump on
+1000>||||strafe vec max -177deg
+1030>||||setang 8.7 -132.5 10
+1049>||||autojump off
+1053>0 1||||setang 2 -86;strafe vec max -86deg
+1083>0 1||||autojump off;strafe off
+//In the room
+
+1330>0 0||||setang -54 -25 50
++120>||||setang -71 -144 44
++94>0 -0.2||||setang -21 -72 40
++100>0 0||||setang 70 -65 20
++20>||||setang -84 -50 60
++50>||Z1
++30>|-0.2 0
++120>|0 0|Z1
++30>1 0||||setang 45 -61 30
++50>0 0||||setang -31.53 -22.64 14
++30>||
++16>||D3
++20>||D3
+repeat 12
+    +14>||D5
+end
++60>|10 0|
++150>|0 0
++40>||||setang 38 -2 350
++350>
++2>||||setang 39 -44 30
++50>0 1
++1>||DJ1||autojump on
++80>0 0||d||autojump off
++30>||||setang 64 97 24
++30>-1 -1
++8>0 0
++380>||||absmov -85
++6>||||absmov off
++30>||||setang -87 60 24
++24>0.7 -0.4
++4>0 0
++380>|3 0|||absmov 90 0.1
++8>||||
++204>|0 0|||absmov 70
++10>||||absmov off
++70>|-3 0
++173>||D||
++2>||||autojump on
++10>||d||
++2>|0 0|||setang 57 45 20
++40>||||absmov 34;autojump off
++60>||||absmov off
++30>||||absmov -27
++40>||||absmov -121
++20>||J1||setang -6 54 30
+4590>||||absmov off
+4600>||||absmov 0
+4630>||||absmov -70
+4640>||||absmov off;setang 4 87 14
+
+//unity's fizzler intro WR circlejump
+4660>
++1>0 1||jduzbo||setang 4.270534038543701 87.05204010009766
++1>0 1||jduzbo||setang 5.1945576667785645 81.99205017089844
++1>0 1||jduzbo||setang 5.194559097290039 81.99205017089844
++1>0 1||jduzbo||setang 6.118587017059326 75.17203521728516
++1>0 1||jduzbo||setang 6.118588447570801 75.17203521728516
++1>0 1||jduzbo||setang 6.866617202758789 67.12004089355469
++1>0 1||jduzbo||setang 6.8666181564331055 67.12004089355469
++1>0 1||jduzbo||setang 7.526648998260498 59.596038818359375
++1>0 1||jduzbo||setang 7.526651859283447 59.596038818359375
++1>0 1||jduzbo||setang 7.790677547454834 57.220035552978516
++1>0 1||jduzbo||setang 7.790679454803467 57.220035552978516
++1>-1 1||jDuzbo||setang 6.822707653045654 63.24803924560547
++1>-1 1||jDuzbo||setang 6.822709560394287 63.24803924560547
++1>-1 1||jDuzbo||setang 5.282732963562012 75.39204406738281
++1>-1 1||jDuzbo||setang 5.28273344039917 75.39204406738281
++1>-1 1||jDuzbo||setang 4.050756931304932 89.5600814819336
++1>-1 1||jDuzbo||setang 4.050758361816406 89.5600814819336
++1>-1 1||jDuzbo||setang 3.346784830093384 103.72813415527344
++1>-1 1||jDuzbo||setang 3.3467860221862793 103.72813415527344
++1>-1 1||jDuzbo||setang 2.5548055171966553 116.1801528930664
++1>-1 1||jDuzbo||setang 2.5548064708709717 116.1801528930664
++1>0 1||JDuzbo||setang 1.7628318071365356 124.71617126464844
++1>0 1||JDuzbo||setang 1.7628328800201416 124.71617126464844
++1>1 0||JDuzbo||setang 1.7628579139709473 124.18816375732422
++1>1 0||JDuzbo||setang 1.7628589868545532 124.18816375732422
++1>1 0||JDuzbo||setang 1.9388844966888428 118.90815734863281
++1>1 0||JDuzbo||setang 1.93888521194458 118.90815734863281
++1>1 0||JDuzbo||setang 2.114908218383789 113.71615600585938
++1>1 0||JDuzbo||setang 2.1149091720581055 113.71615600585938
++1>1 0||JDuzbo||setang 2.7309317588806152 110.98817443847656
++1>1 0||JDuzbo||setang 2.73093318939209 110.98817443847656
++1>1 0||JDuzbo||setang 3.7869527339935303 109.18418884277344
++1>1 0||JDuzbo||setang 3.7869527339935303 109.18418884277344
++1>1 0||jDuzbo||setang 4.8429789543151855 107.60021209716797
++1>1 0||jDuzbo||setang 4.84298038482666 107.60021209716797
++1>1 0||jDuzbo||setang 5.679007053375244 105.97222137451172
++1>1 0||jDuzbo||setang 5.6790080070495605 105.97222137451172
++1>1 0||jDuzbo||setang 6.383033275604248 104.12423706054688
++1>1 0||jDuzbo||setang 6.383035182952881 104.12423706054688
++1>1 0||jDuzbo||setang 6.7790632247924805 101.92426300048828
++1>1 0||jDuzbo||setang 6.779064178466797 101.92426300048828
++1>1 0||jDuzbo||setang 7.087091445922852 99.32829284667969
++1>1 0||jDuzbo||setang 7.087092399597168 99.32829284667969
++1>1 0||jDuzbo||setang 7.351102352142334 95.58831024169922
++1>1 0||jDuzbo||setang 7.351102352142334 95.58831024169922
++1>1 0||jDuzbo||setang 7.527125358581543 90.6163101196289
++1>1 0||jDuzbo||setang 7.527127265930176 90.6163101196289
++1>1 0||jDuzbo||setang 7.483145713806152 84.8083267211914
++1>1 0||jDuzbo||setang 7.483145713806152 84.8083267211914
++20>0 0||d|decel 0
++10>||||absmov -68;setang 12 -68
++7>||||strafe vec max -68deg nopitchlock
++110>||||autoaim 9352 782 395 10
++10>||U1||strafe vec max -2deg
++10>||||autoaim off;setang 0 -2 20
++54>||||strafe veccam 297ups 37deg
++2>||||autojump on
++142>||||autojump off;strafe veccam 250ups -11deg;decel 0
++16>||||strafe off;absmov -10
++61>||D||absmov off;setang 88 175 20
++20>||||absmov 0
++79>||d||absmov 106;decel off;autoaim 10311 1270 293 10
++54>||||absmov 180
++50>||||absmov -90
++40>||||absmov -8
++60>||||absmov off;autoaim off;setang 88 0 14
++14>||||absmov 90
++8>||D||absmov off
++20>||||absmov -170
++35>||||absmov off
++10>||||absmov -90
++9>||||absmov off
++6>||||absmov 180
++10>||||absmov off
++10>||||absmov 180 0.4
++300>||||absmov 0 0.5
++40>||||absmov 180 0.4
++70>||||absmov -19 1
++14>||||absmov 150 0.5
++100>||d||absmov off
++150>||||setang -10 -177 30
++60>||B1
++20>||||autoaim 9299 1983 721 20
++30>||B1
++10>||||autoaim 8690 1698 1212 12
++16>||B1
++2>||||autoaim 8592 891 1123 11
++11>||B1
++2>||||autoaim 9141 448 575 11
++11>||B1
++2>||||autoaim 8660 1668 1493 11
++11>||B1
++2>||||autoaim 10991 1239 396 11
++11>||B1
++2>||||autoaim 10278 1024 562
++11>||B1
++2>||||autoaim 8592 1148 820 11
++11>||B1
++2>||||autoaim 10654 1024 469 11
++11>||B1
++2>||||autoaim 8971.5 1979.45 886.05 11
++11>||B1
++2>||||autoaim off;setang -89 180 11
++11>||B1
+repeat 18
+    +13>||B1
+end
++2>||||autoaim 8592 1148 820 11
++13>||Z1B1
+repeat 24
+    +13>||B1
+end
+
+
+8800>
++400>
++150>|||
+
+//To make wheatley invisible:
+//ent_fire npc_personality_core disabledraw

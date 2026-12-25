@@ -1,0 +1,154 @@
+/*
+ * Map: Jailbreak
+ * Author: Burger40
+ * Time: 2220 ticks (37.000)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 95%
+ *
+ * Rewrote the start like 4 times, and the rest of the map once.
+ */
+
+version 1
+start map sp_a2_bts1
+0>|||sar_give_betsrighter
+//ent_fire chamber_door-testchamber_door kill
+90>0 -1
+120>0 0
+170>|0 0|||setang 0 0 12
+192>0 1
++7>||||strafe vec max forward
++13>||D||autojump on
+260>||||strafe vec max 5deg
+320>||d||autojump off
+341>||D||strafe veccam 276ups 88deg ; autojump on
+380>||||strafe veccam max 87deg
+
+//Through the door
+394>||||strafe 83deg
+410>||||autoaim -9731 -416 402 10;strafe 83deg
++11>||O1
++1>||||autoaim off
+440>||||autoaim -9032 -1726.477 75.712 10;strafe 83deg
+450>||d||autojump off
++1>||B1
++1>||||autoaim off
+460>||||strafe veccam max 19deg
+467>|||
+474>||J1||strafe veccam 299ups 19deg
+490>||||setang 19.679 -33.8 6;strafe 3deg
+//ent_fire jailbreak_chamber_lit-jailbreak_chamber_cube_button press
+499>||U1
+
+//Button Press: 8.317
+//Blackout: 10.183 (best) (10.150 very rare?) (10.200 doesn't break the script)
+
+
+//Portal Stands
+501>||||setang 16.2 -60.2 6
++5>||B1
+512>||||decel 0;strafe off
+522>0 0||||absmov 90
+523>||||setang -32 0 8
++9>-1 0||B1
+553>0 0||||decel 0;absmov off
+554>1 0
+558>0 0||||setang 0 180 10;decel off
+568>||||autoaim -9887 -894 682 10
+576>0 -1||||
++2>||O1
++1>||||autoaim off ; setang 0 180
+588>0 0
+595>||||setang 22 -42 12
+638>||B1
+642>||||setang 86 -179 10
+654>0 1||O1
+//Stop here to not fall out of the wall portal
+686>0 0
+
+//Move back into wheatley's room
+806>0 -1
+
+//Waiting around
+850>||||setang 0 -3 24
++12>0 1
+876>0 0||||setang 0 180
+880>||||absmov -130
++23>||||absmov off
+904>||||setang -17 138 12
++12>||B1
+918>||||setang -17 137 12
++12>||O1
+
+//Get in prehop position
+990>||||absmov -122 ; setang 0 -122 12
+1000>||||setang 0 87 40
+1060>||||absmov off
+1080>1 0
+1084>0 0
+
+//Start the prehop here
+1154>0 1
++7>||||strafe vec 299.99ups 87deg
++10>||D||autojump on
++10>||||strafe veccam 299.99ups 0deg
++30>||||strafe veccam max 0deg
+//21.100 Railing (10.917)
+
++15>-1 0||d||autojump off
++5>||||strafe veccam max 6deg
+//+24>
++24>||||check pos -2919.5 -1598.0 28.7
++1>||||strafe off
+1264>||||strafe veccam max 94deg
++11>||J1D|
++2>||||autojump on
++18>||||strafe vec max 94deg
++20>||||autojump off
+1321>||d||strafe 100deg
++11>||J1||strafe vec 299ups 94deg
++9>||||autojump on ; strafe veccam 299ups 0deg
+1375>||||strafe veccam max -2deg
+1386>||||setang 0 -2;strafe -2deg
+1455>||||autojump off
+1468>||||setang 0 90 20;strafe 90deg
+1483>||J1
+1528>||||setang 0 -5 14;strafe 290ups -5deg
+//25.700 Redirect (4.600)
+
+1540>||J1||setang 0 -2 10;strafe -2deg
++45>||d||setang 0 120 24;strafe 120deg
+1614>||||strafe veccam 279ups 62deg
++9>||J1D||
++1>||||strafe veccam 260ups 0deg;autojump on
++7>||||strafe veccam 0deg
+//27.900 L-corner (2.200)
+
+1689>||||strafe veccam -1.6deg
+1709>||d||strafe veccam 279ups -90deg
+1745>||||strafe veccam 0deg
+1750>||||setang 0 0 10;strafe 272ups 0deg
+1752>||J1||autojump on;strafe 272ups 0deg
+1796>||D||strafe 3deg
+1861>||||strafe 620ups -3.7deg
+//31.400 Stairboost (3.500)
+
+2013>||d||autojump off
+2016>||||strafe veccam 355ups -90deg
+2031>||J1||autojump on;strafe veccam 370ups -90deg
+//34.333 Last Corner (2.933)
+
+//2070>|||ent_fire @transition_script Kill
+2088>||||strafe 370ups -80deg
+2115>||||autojump off;setang 0 6 14;strafe 297ups 6deg
+2142>||||strafe 0deg
+2170>||||strafe -7deg
+2182>||||strafe 9deg
+2193>||||strafe 25deg
+2196>||||strafe veccam -90deg
+2215>||J1D
+
+//For making a save:
+//2219>|||sar_tas_play cont
+
++100>|||

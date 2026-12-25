@@ -1,0 +1,65 @@
+/*
+ * Map: Propulsion Intro
+ * Authors: Can't Even, baister09
+ * Time: 1564 ticks (26.067)
+ * Platform: SAR 1.12.7-pre5, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 100% (possible inconsistency with elevator)
+ */
+
+version 2
+start map sp_a3_speed_ramp
+
+// Can't Even
+// TAS Start
+0>||||
+
+// Look at entrance surface and shoot
++69>||||setang 7.7 -87 122
++122>||B1||
++12>||B1||
+
+// Pre-placement and/or warmup
++12>||||setang 8.5 -115 28; absmov 45 0.4
++28>||||absmov off
+
+// Jump out of the elevator
++12>||||absmov -115
++6>||||absmov off; strafe -115deg 299ups
++4>||J1||
+
+// Turn
++13>||||setang -22.174 -116.553 46; strafe 118deg 299ups
++20>||D||
+
+// Hit the shot, turn around
++26>||dO1||strafe off; absmov -64
++10>||||absmov off; setang 10 -88 50; strafe -64deg
++7>||||autojump on
++16>||||strafe left 299ups
++14>||||strafe right 297ups
++8>||||strafe -88deg
+
+// Strafe into the blue portal and reportal
++111>||||autojump off; setang 10 -100 11; strafe 0deg
++13>||B1||
++2>||||autojump on
++4>||||setang 10 0 80
+
+// Hit the elevator - chill out
++132>||||autojump off; strafe off; decel 0
++20>||||decel off; setang 0 180 60
+
+// baister09
+// The most important input of the whole TAS, this is the linchpin, the cornerstone
+// Without this jump, the rest of the TAS would break, even the stuff before this jump
+// This jump manipulates vphys rng so hard you could almost do live TAS playback
++80>||J1||
+
+// Can't Even
+// Enter elevator
++114>||||absmov 0
++76>||||absmov off
+
+// TAS End
++632>||||

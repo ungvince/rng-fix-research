@@ -1,0 +1,77 @@
+/*
+ * Map: Ricochet
+ * Author: lucasskywalker
+ * Time: 1508 ticks (25.133)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 5%
+ */
+
+version 3
+start map sp_a2_ricochet
+
+0>|||sar_give_betsrighter
+
+// Elevator prewalk
+160>>absmov 90
+192>>absmov -90
+// Out of Elevator
++8>||D100||strafe 350ups veccam -90deg
++10>||||autojump on
+371>>strafe -89deg 350ups
+
+// Portal shots for the fling
+390>>setang 6.6 -85.5 19
+410>||B1
++1>>setang 0 -90 8
+419>>autojump off; strafe 90deg veccam
+425>>setang 10 46.8 14; strafe 90deg nopitchlock
+440>||O1
+
+// Reportal and fling
++1>>setang 48 113 11
+452>||D1J1
+453>||O1||strafe -92deg nopitchlock
+455>>setang 0 -90 15
+490>>setang 66.5 0 20
+512>||B1
++1>>setang 0 -132 10
+525>>strafe off; absmov 115
+
+// Grabbing cube and jumping down
+533>||U1
+535>||DJ1||absmov off; setang 0 130 15; strafe 130deg 120ups
+552>>strafe 1deg veccam
+611>>strafe off; setang 16.9 1 5
++5>||U1
+
+// Fling
+620>>autoaim 2143.969 586.684 -1045.453 20
+651>||B1
++2>>autoaim off; setang 40 25 10; strafe -1deg nopitchlock
++8>||U1
+
+// Cube bounce
++13>>setang 37 17 10; strafe -1.8deg nopitchlock; autojump on
++55>||U1
++2>||U1
+
+// Cube throw
+751>||||setang -23.5 55 5
+759>||||setang -5 -135 1
+762>||U1
+
+// Ending movement
+775>||d||autojump off; strafe off
+800>>setang 0 0 25
+813>>decel 0
+825>>absmov 130
+864>>absmov off; decel 0
+868>>absmov 0
++7>>absmov off; strafe 0deg
+1020>>strafe off; decel 0
+1050>>setang 0 180 50
+1214>>absmov 0
+1250>>absmov off
+
++1000>

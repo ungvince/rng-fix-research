@@ -1,0 +1,157 @@
+/*
+ * Map: Trust Fling
+ * Authors: AMJ, szeimartin, Burger40
+ * Time: 2724 ticks (45.400)
+ * Platform: SAR 1.12.7-pre7, build 8490, Windows
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 40%
+ */
+
+version 1
+start map sp_a2_trust_fling
+
+// AMJ
+// Trigger panels as fast as possible
+0>|||sar_give_betsrighter|absmov -90
+1>||||setang 0 -90
+192>||||absmov 90
++7>||||absmov off; strafe vec max 90deg
++11>||D||autojump on
+//old:6.817
+//old:12.350(5.533)
+//new:6.750
+//new:12.117 (5.367)
+
+// Shoot blue
+410>||||autojump off; strafe off; autoaim -1791 1322 -343 20
++16>||D||
+432>||dB1||absmov -91; decel 0
++1>||||autoaim off; setang 0 90 30
+553>||||absmov off; decel 0
+571>||||absmov 90
++7>||||absmov off; strafe vec 90deg
++10>||D||autojump on
+644>||||strafe 96deg
+663>||||autojump off
+665>||d||setang 0 135 14;strafe 155deg
+673>||J1D
+
+719>||d||strafe 143deg
+
+
+// Szei (a lot of these are taken directly from AMJ's script though)
+// Catapult Skip!
+// With a quite precise setup on the catapult, we can launch into the wall and portal straight to the button
+727>||D||strafe veccam -174.6deg
+802>||||autoaim -138.692 -703.969 310.742 12; strafe vec -173.65deg
+814>||O1||strafe -90deg; autoaim off
+
++12>||
++8>||d||setang -27.9 -142.6 6
+842>||||strafe off;decel 0
+843>||||decel off;absmov -90
+//851>||||strafe -90deg
+
+
+//thru portal:852
+852>||||absmov 90
+853>||||absmov 170
+854>||O1||absmov 170
++4>||||setang 24 -130 10;absmov 170
+869>||||strafe 150deg
+871>||B1||strafe 60deg
+878>||J1D||setang 0 60 10;strafe 60deg
+921>||||strafe veccam 7deg
+930>||J1D||setang 28.68 36.21 20;strafe 7deg
+956>||U1||autojump off
+
+
+// new: 956>||U1
+// old: 972>||U1
+//16.017
+
+972>||d||decel 0;absmov 180
+986>||||autoaim 609.697 -959.969 -1.375 16;strafe 180deg
++10>||J1||
++6>||B1
++1>||||autoaim off;setang 0 180 16;strafe 180deg
+1045>||||setang 0 -108 20;strafe -108deg
+1058>||||setang 12.9 -115.6 12;strafe 297ups -116deg;autojump on
+1070>||O1
+1117>||||strafe 299ups 71deg
+1178>||||autojump off
+1184>||||decel 0;strafe off;autojump off;absmov off
+1200>||||decel off;absmov 0 0.95506
+1226>||||decel 0;absmov off;setang 40 90 35
+1236>||||decel off;absmov 90 0.950219
+1250>||||decel 0;absmov off
+
+1279>||D||absmov 86
++9>||U1||absmov -90
++4>||d||absmov off; strafe off;setang -15 71.2 15
++26>||U1||
++18>||||strafe off; setang -19.5 27 10
+1348>||O1||strafe 83deg 430ups; autojump off
+1352>||J1||setang 8 1 20
+1396>||||strafe 380ups 84deg
+1398>||J1||
+1441>||||absmov 90;strafe off;decel off
+1470>||||setang 0 90 18;absmov 90
+1488>||||strafe 90deg
++10>||J1D
+
+
+1520>||||strafe off;absmov -90
+1543>||d||
+1594>||||absmov off
+1625>||||absmov 90
++7>||||strafe 90deg
++3>||J1||autojump on
+
+1761>||||autojump off;absmov off;strafe off;setang 0 -90 50
++230>||||setang 88 -90 30
++80>||||setang 0 10 40
++100>||||setang 0 -155 40
++100>||Z1
+repeat 7
+	+24>|0.5 0|Z1
+end
+
++100>||||setang 0 -90 40
+
+//2724 ticks total
+//thru portal:1351
+//vel: 462.11
+//795.959 -620.257
+
+//new button activation: 23.983 (7.967)
+//old: 24.183 (7.967)
+
+//end with double jump: 450vel, 21.417 end time
+
+
+//
+// 1594>||||absmov off
+// 1626>||||absmov 90
+// +7>||||strafe 90deg
+// +3>||J1||autojump on
+
+//
+// 1594>||||absmov off
+// 1624>||||absmov 90
+// +7>||||strafe 90deg
+// +39>||J1D||autojump on
+
+
+//23.983
+// 1279>||D||absmov 86
+// +9>||U1||absmov -90
+// +4>||d||absmov off; strafe off;setang -15 71.2 15
+// +26>||U1||
+// +18>||||strafe off; setang -19.5 27 10
+// 1348>||O1||strafe 83deg 430ups; autojump off
+// 1352>||J1||setang 8 1 10
+// 1396>||||strafe 380ups 84deg
+// 1398>||J1||
+
++3150>

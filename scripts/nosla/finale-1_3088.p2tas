@@ -1,0 +1,174 @@
+/*
+ * Map: Finale 1
+ * Author: AMJ
+ * Time: 3088 ticks (51.467)
+ * Platform: SAR 1.12.7-pre5, build 8491, Linux
+ * Environment: sar_autorecord -1, no stop
+ * Consistency: 100%
+ */
+
+version 3
+start map sp_a4_finale1
+
+// Start: Burger's fly setup
+0>|||sar_give_betsrighter; sar_give_fly; // tas_rebase; trace_rec 1
+// 5>|||ent_remove @transition_script
+99>>absmov -45deg
++14>>absmov off
++27>||DJ1
++20>>setang 0 8.13 20
++20>>absmov 8.13deg
++4>>absmov off; strafe 0deg
++2>>setang 0 180 14; strafe 180deg
++36>||d
++34>>setang 0 180 10; strafe 337.107ups 180deg
+
+// Move tightly around corner and get airborne off of rubble
+277>>strafe 174.126deg
+360>>strafe 169deg
+373>>strafe 150.208deg
+394>>strafe 0ups -130.356deg
+402>>strafe -130.356deg
+423>>strafe 180deg
+
+// Slope down off of door frame to jump up to ledge
+506>>setang 0 -142.5 60; strafe -145deg
+577>||J1||setang 0 90 100
+665>>strafe 299.999ups 180deg
+
+// Strafe through panels
+673>>strafe 299.999ups 88.75deg
++21>>strafe 88.75deg
+800>>strafe 88deg
+
+// Turn 1
+981>>setang 0 180 80; strafe 180deg
+1065>>strafe -135deg
++2>>strafe 180deg
+
+// Turn 2
+1354>>setang 0 90 60; strafe 90deg
+1415>>strafe 45deg
++2>>strafe 90deg
+
+// Turn 3
+1690>>setang 0 180 50; strafe 180deg
+1740>>strafe -145deg
+
+// Run into monitor at high speed and strafe around it to land on catwalk
+1786>>autoaim -9509.891 -2097.069 257.750 30; strafe 780ups 180deg
+2140>>autoaim off; setang 0 180 24
+2160>>setang 0 90 10; strafe off; absmov 90deg
+2165>>absmov off; strafe 299.999ups 180deg
+2170>>autoaim -10655.395 -2048 144 60
+2191>>strafe -147.77deg
+2273>>strafe 178.87deg
+2333>>strafe 90deg
+
+// Activate door trigger, then pre-fly the door
+// Crouching to get through sooner
+2335>||D||strafe off; absmov -90deg; decel 0ups
+2347>>autoaim off; setang 0 180 30; absmov off; decel 0ups
+2365>>absmov 177.95deg
+2369>>absmov off; strafe 372.358ups 177.95deg
+
+// Uncrouch and jump to the right, hitting our head on the railing above
+2471>||d||strafe off
+2500>>setang 0 90 40
+2511>>strafe 0ups 90deg
+2521>||J1||strafe 330ups 91.6deg
+
+// Slope down off of railing
+2584>>setang 0 180 30; strafe 299.999ups 180deg
+2622>>strafe -176.639deg
+
+// Temporarily land on railing -- the front part of it is a different height
+// to the rest, so we have to walk on the railing a bit. Improvement is
+// possible if we get a slightly shallower trajectory
+2787>>strafe -174.8deg
+
+// Shoot blue at a specific height so we can stay crouched and uncrouch in
+// Finale 2 to land on a railing. Blue is also at a specific left-right
+// position, as it effects how we hit the pipe later.
+2840>>autoaim -12704.031 -2615 -85 12
+2846>||D||strafe 0ups 0deg; decel 305ups
+2852>||B1
++1>>autoaim -12784.031 -1693.499 -64.177 16
++16>||O1
++1>>autoaim off; setang 13.1 -91.7 15
+2885>>strafe 180deg
+
+// Reportal and hit a pipe to stop our momentum. This pipe really likes giving
+// the player positive vertical velocity (slow fly), but luckily we found a
+// part of it that doesn't do this.
+2886>||O1||setang 13.1 88.32
++1>>autoaim -12832 -2781.268 -107.008 30
+2930>>strafe off; decel 0ups
+
+// Pre-fly the ending door.
+2958>>absmov 70deg
++4>>absmov off; strafe 70deg
++12>>strafe 299.999ups -90deg
++14>>autoaim off; setang 0 -90 20; strafe -90deg
+
+3087>|||save sp_a4_finale2_pre
+3088>
+
+/*
+	Below is some original header information by AMJ which,
+	while it may be useful, has been relocated to reduce clutter.
+
+	Map - Finale 1
+	Author - AMJ
+	Time - 51.467 (3088 ticks)
+	Platform - SAR dev/krzyhau as of efabace, Portal 2 build 8491, Ubuntu 20.04.4 LTS
+	Consistency - 100% (20/20)
+	
+	Settings - 
+		sar_autorecord -1
+		sar_record_at 0
+		"stop; sar_tas_replay"
+
+	Notes -
+		This level is now SET IN STONE!! If it is edited, Finales 2 through 4
+		will have to be redone, and there's no time for that before the SGDQ
+		premiere.
+	
+	Contributions -
+		Krzyhau  - 28t idea to land on railing after wheatley monitor
+        AMJ      - 74t idea to airlock in the right direction
+		Burger40 - 38t 5Head idea to use portals
+		AMJ      - 54t idea to do the level again and reportal at the end
+
+	Mtriggers - 
+		Rules - 
+			sar_speedrun_cc_rule "Start" load action=force_start
+			sar_speedrun_cc_rule "First Door Trigger" entity targetname=entrance_door-proxy inputname=OnProxyRelay2
+			sar_speedrun_cc_rule "Wall Passthrough" zone center=-2688,-7224,448 size=256,144.062,384 angle=0
+			sar_speedrun_cc_rule "First Wall Bonk" zone center=-3680.031,-4368.031,346.96875 size=2496,32,74 angle=0
+			sar_speedrun_cc_rule "Second Wall Bonk" zone center=-5615.969,-4256,346.96875 size=32,703.938,74 angle=0
+			sar_speedrun_cc_rule "Third Wall Bonk" zone center=-5632,-1744.031,346.96875 size=768.062,32,74 angle=0
+			sar_speedrun_cc_rule "Door Trigger" entity targetname=liftshaft_airlock_exit-proxy inputname=OnProxyRelay1
+			sar_speedrun_cc_rule "Last Door Trigger" entity targetname=final_door-open_door inputname=Trigger
+			sar_speedrun_cc_rule "End" end action=stop
+		
+		Previous Version (3142) -
+			First Door Trigger - 8.050  (483)
+			Wall Passthrough   - 5.617  (337) - 13.667 (820)
+			First Wall Bonk    - 4.467  (268) - 18.133 (1088)
+			Second Wall Bonk   - 5.800  (348) - 23.933 (1436)
+			Third Wall Bonk    - 5.500  (330) - 29.433 (1766)
+			Door Trigger       - 10.083 (605) - 39.517 (2371)
+			Last Door Trigger  - 9.667  (580) - 49.183 (2951)
+			End                - 3.183  (191) - 52.367 (3142)
+
+		Current Version -
+			First Door Trigger - 7.750 (465)
+			Wall Passthrough   - 5.583 (335) - 13.333 (800)
+			First Wall Bonk    - 4.433 (266) - 17.767 (1066)
+			Second Wall Bonk   - 5.833 (350) - 23.600 (1416)
+			Third Wall Bonk    - 5.400 (324) - 29.000 (1740)
+			Door Trigger       - 9.917 (595) - 38.917 (2335)
+			Last Door Trigger  - 9.367 (562) - 48.283 (2897)
+			End                - 3.183 (191) - 51.467 (3088)
+*/
