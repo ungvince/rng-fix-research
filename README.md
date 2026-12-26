@@ -49,6 +49,11 @@ angle of the player and of every recorded entity, on every tick:
 The results on the two PCs are also identical to each other, for all 128 scripts and maps
 ([data/windows-proton.csv](data/windows-proton.csv)).
 
+These runs used a test build of SAR with a more exact position log, compiled with clang. SAR's official build (made by its CI) was
+also tested with 64 of the scripts: the player's view position and angles in the recorded demos were identical on both PCs. The two
+builds do not give the same result as each other, most likely because the compilers round the math of SAR's TAS tools differently.
+So compare results only between playbacks with the same SAR build.
+
 **"The same every time" does not mean "successful every time".** The fix always gives the result of one playback after a
 fresh game launch. If a script fails in that playback, it now always fails, and its inputs need a change (or the
 `prerun_restarts` header line, which gives another outcome).
