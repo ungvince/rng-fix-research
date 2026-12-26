@@ -67,7 +67,9 @@ off: they depend on timing, so expect other numbers on your PC.
 
 ## Credits
 
-`turret_blocker` was written by [UngVince](https://github.com/ungvince), who also maintains this repository.
+`turret_blocker` and the `laser_seg` scripts were written by [Archer](https://github.com/ungvince), who also maintains this repository.
+The other scripts in [scripts/main](scripts/main) are by sear (`Future-Starter_1882`), derdilla (`week97_main`),
+rudko (`turret-intro_test`) and Krzyhau (`inconsistency_simplest_7`).
 
 The scripts in [scripts/nosla](scripts/nosla) are from the community's NoSLA full-game TAS and belong to their authors, who are
 listed in [scripts/README.md](scripts/README.md).

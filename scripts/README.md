@@ -9,20 +9,20 @@ save file. The saves and custom maps are not in this repository.
 
 The scripts that were tested most: 16 playbacks on each PC.
 
-| Script | Start | Notes |
-|---|---|---|
-| [Future-Starter_1882](main/Future-Starter_1882.p2tas) | `map sp_a1_intro6` |  |
-| [Future-Starter_1882_raw](main/Future-Starter_1882_raw.p2tas) | `map sp_a1_intro6` | the same run as raw inputs |
-| [inconsistency_simplest_7](main/inconsistency_simplest_7.p2tas) | `map inconsistency_simplest_7` | needs a custom map (not included) |
-| [laser_seg1](main/laser_seg1.p2tas) | `map sp_a4_laser_platform` |  |
-| [laser_seg1_raw](main/laser_seg1_raw.p2tas) | `map sp_a4_laser_platform` |  |
-| [laser_seg1_tools](main/laser_seg1_tools.p2tas) | `map sp_a4_laser_platform` | the same map with TAS tools |
-| [laser_seg2](main/laser_seg2.p2tas) | `save laser-p-seg1` | needs a save (not included); not part of the results |
-| [laser_seg2_raw](main/laser_seg2_raw.p2tas) | `save laser-p-seg1` | needs a save (not included) |
-| [turret-intro_test](main/turret-intro_test.p2tas) | `save turret_rng_test` | needs a save (not included) |
-| [turret_blocker](main/turret_blocker.p2tas) | `map sp_a2_turret_blocker` | needs nothing: start here |
-| [turret_blocker_rec](main/turret_blocker_rec.p2tas) | `map sp_a2_turret_blocker` | `turret_blocker` with a declared demo recording |
-| [week97_main](main/week97_main.p2tas) | `map workshop/2149964884853875424/1698027692` | needs the workshop map in its `start` line |
+| Script | Author | Start | Notes |
+|---|---|---|---|
+| [Future-Starter_1882](main/Future-Starter_1882.p2tas) | sear | `map sp_a1_intro6` |  |
+| [Future-Starter_1882_raw](main/Future-Starter_1882_raw.p2tas) | sear | `map sp_a1_intro6` | the same run as raw inputs |
+| [inconsistency_simplest_7](main/inconsistency_simplest_7.p2tas) | Krzyhau | `map inconsistency_simplest_7` | needs a custom map (not included) |
+| [laser_seg1](main/laser_seg1.p2tas) | Archer | `map sp_a4_laser_platform` |  |
+| [laser_seg1_raw](main/laser_seg1_raw.p2tas) | Archer | `map sp_a4_laser_platform` |  |
+| [laser_seg1_tools](main/laser_seg1_tools.p2tas) | Archer | `map sp_a4_laser_platform` | the same map with TAS tools |
+| [laser_seg2](main/laser_seg2.p2tas) | Archer | `save laser-p-seg1` | needs a save (not included); not part of the results |
+| [laser_seg2_raw](main/laser_seg2_raw.p2tas) | Archer | `save laser-p-seg1` | needs a save (not included) |
+| [turret-intro_test](main/turret-intro_test.p2tas) | rudko | `save turret_rng_test` | needs a save (not included) |
+| [turret_blocker](main/turret_blocker.p2tas) | Archer | `map sp_a2_turret_blocker` | needs nothing: start here |
+| [turret_blocker_rec](main/turret_blocker_rec.p2tas) | Archer | `map sp_a2_turret_blocker` | `turret_blocker` with a declared demo recording |
+| [week97_main](main/week97_main.p2tas) | derdilla | `map workshop/2149964884853875424/1698027692` | needs the workshop map in its `start` line |
 
 ## nosla
 
