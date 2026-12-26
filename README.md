@@ -78,3 +78,12 @@ rudko (`turret-intro_test`) and Krzyhau (`inconsistency_simplest_7`).
 
 The scripts in [scripts/nosla](scripts/nosla) are from the community's NoSLA full-game TAS and belong to their authors, who are
 listed in [scripts/README.md](scripts/README.md).
+
+SAR could already save and restore some of the game's randomness before this change:
+
+- [mlugg](https://github.com/mlugg) added `sar_rng_save`, `sar_rng_load` and the `rngmanip` option for TAS scripts in 2022, for gel
+  sprayers ([a123e225](https://github.com/p2sr/SourceAutoRecord/commit/a123e225)) and view punches
+  ([2291517e](https://github.com/p2sr/SourceAutoRecord/commit/2291517e)).
+- [AMJ](https://github.com/ThisAMJ) added the game's random seeds in 2024
+  ([7ea093ce](https://github.com/p2sr/SourceAutoRecord/commit/7ea093ce)) and made the commands use the script's own file by default
+  ([c6cd8120](https://github.com/p2sr/SourceAutoRecord/commit/c6cd8120)).
