@@ -86,4 +86,8 @@ SAR could already save and restore some of the game's randomness before this cha
   ([2291517e](https://github.com/p2sr/SourceAutoRecord/commit/2291517e)).
 - [AMJ](https://github.com/ThisAMJ) added the game's random seeds in 2024
   ([7ea093ce](https://github.com/p2sr/SourceAutoRecord/commit/7ea093ce)) and made the commands use the script's own file by default
-  ([c6cd8120](https://github.com/p2sr/SourceAutoRecord/commit/c6cd8120)).
+  ([c6cd8120](https://github.com/p2sr/SourceAutoRecord/commit/c6cd8120)). AMJ also made them find files in all of the game's folders
+  ([4bb05764](https://github.com/p2sr/SourceAutoRecord/commit/4bb05764)).
+- [Krzyhau](https://github.com/Krzyhau) fitted `rngmanip` into the rework of SAR's TAS playback in 2023
+  ([9d648710](https://github.com/p2sr/SourceAutoRecord/commit/9d648710)) and fixed its Windows build
+  ([b9d880fd](https://github.com/p2sr/SourceAutoRecord/commit/b9d880fd)).
