@@ -187,7 +187,7 @@ now also clears the last mixed time: 8 of 8 and 6 of 6 launches were right.
 
 A rare failure is worth chasing: this one had an exact, repeatable cause.
 
-### 4.9 Demo recording and the shortcut between server and client (part `backdoor`)
+### 4.9 Demo recording and the shortcut between server and client (former part `backdoor`)
 
 In single player, the client may read the server's data directly instead of getting it over the simulated network. This
 shortcut exists when a level is loaded from a running level, but not when it is loaded from the menu.
@@ -198,6 +198,9 @@ Starting a demo recording makes the server send everything again. With the short
 prepared, so the update was bigger and could finish on tick 27 or on tick 31. On the Windows game, `week97_main` therefore had two
 results: 13 and 3 of 16 playbacks on Windows, 10 and 6 under Proton. With the shortcut switched off during the load, 32 of
 32 were the same.
+
+The current version no longer needs this. When the part was turned off in the current version, all 80 playbacks of three scripts with a
+demo recording were still correct (under Proton), so it was removed. Which other change made it unnecessary was not investigated.
 
 ## 5. What the fix does at the start of a script
 

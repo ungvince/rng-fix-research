@@ -29,7 +29,7 @@ first playback after launching the game was still right in the example.
 | [`listener`](#sound) | 2 | 0 |
 | [`tickphase`](#start-state) | 2 | 0 |
 | [`soundload`](#sound) | 1 | 1 |
-| [eight more parts](#parts-without-an-example) | 0 | 0 |
+| [six more parts](#parts-without-an-example) | 0 | 0 |
 
 ## Why sound changes a TAS
 
@@ -162,20 +162,31 @@ Turning these parts off changed none of the 65 scripts:
 |---|---|
 | `steam` | Waits for Steam's profile data before the start, and holds Steam's messages back during a TAS |
 | `nocollide` | Removes "these two do not collide" entries of deleted entities |
-| `aimotor` | Sets a value that the game never initializes for AI characters |
-| `backdoor` | Turns off a local network shortcut that only exists when loading from a running level |
 | `stuckclock` | Gives the "is the player stuck" check the clock of a first playback |
 | `soundtime` | The same clock for the sound system |
 | `frametime` | Makes the engine's frame time fixed |
 | `nettime` | Makes the network clock fixed |
 
 This does not prove that they do nothing. Some only matter in rare situations, or when something happens at a certain
-moment (`steam`), and another part may cover for a missing one. Four of them have a known case from an earlier investigation:
+moment (`steam`), and another part may cover for a missing one. Three of them have a known case from an earlier investigation:
 
 - `steam`: [4.2](docs/research.md#42-steam-answers-in-the-middle-of-a-tas-week97_main-part-steam) and
   [4.3](docs/research.md#43-the-login-check-that-shrank-the-player-part-steam), in 1 of 4 and 1 of 120 playbacks
 - `nocollide`: [4.4](docs/research.md#44-the-turret-that-was-not-there-turret-intro_672-part-nocollide), in 7 of 1636 playbacks
-- `backdoor`: [4.9](docs/research.md#49-demo-recording-and-the-shortcut-between-server-and-client-part-backdoor), only with a demo
-  recording
 - `soundtime`: [4.6](docs/research.md#46-a-door-that-depends-on-how-long-the-game-has-been-running-part-soundtime), only in the random
   numbers
+
+## Two parts that were removed
+
+Earlier versions had two more parts. They were tested again and then removed, to keep the change small:
+
+| Part | What it did |
+|---|---|
+| `backdoor` | Turned off a local network shortcut that only exists when loading from a running level |
+| `aimotor` | Set a value that the game never initializes for AI characters |
+
+- With `backdoor` off and a demo recording, all 80 playbacks of three scripts were correct. An earlier version did need it:
+  [4.9](docs/research.md#49-demo-recording-and-the-shortcut-between-server-and-client-former-part-backdoor).
+- Both were also turned off together with `stuckclock`, `soundtime`, `frametime` and `nettime`, in case one part covers for another. All
+  282 playbacks were correct: 130 uncapped, 130 after a long wait in the menu and 22 in real time.
+- The other four stayed, because they remove a known dependence on the clock or on earlier playbacks.

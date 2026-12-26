@@ -55,9 +55,12 @@ fresh game launch. If a script fails in that playback, it now always fails, and 
 
 ## How the examples were made
 
-`sar_rng_fix` has 27 parts that can be turned off separately with the patch in `tools`. 65 scripts were played twice in one
-game launch, 28 times over: once with everything on (the control, all 65 correct), then with one part off at a time.
+`sar_rng_fix` has 25 parts that can be turned off separately with the patch in `tools`. 65 scripts were played twice in one
+game launch, first with everything on (the control, all 65 correct), then again with one part off at a time.
 Any difference from the correct result is caused by the missing part.
+
+These runs used a version with 27 parts. Two of them made no difference in any test and
+[were removed](examples.md#two-parts-that-were-removed). The results of the 128 scripts and maps above are from the version without them.
 
 All of these runs used Proton on an AMD CPU, with up to 8 games running at once. Both matter for the numbers with the fix
 off: they depend on timing, so expect other numbers on your PC.

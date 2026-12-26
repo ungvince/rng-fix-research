@@ -92,9 +92,9 @@ engine.dll+0x4b541:
 | Part | What | Game file | Public source |
 |---|---|---|---|
 | `view` | The engine's camera is stored (`SetMainView`) | `engine.dll+0xdd5c3` | - |
-| `backdoor` | The shortcut between server and client | `engine.dll+0x94c00` | - |
+| `backdoor` (removed) | The shortcut between server and client | `engine.dll+0x94c00` | - |
 | `nocollide` | Removing a deleted object's pairs | `server.dll+0x1e0749` | [only if it is marked for deletion](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/shared/physics_shared.cpp#L497-L501), [the question "may these collide?"](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/server/physics.cpp#L619-L622) |
-| `aimotor` | The value that is never initialized | `server.dll+0x6cdb1` reads it | [the constructor, which leaves out `m_flNextTurnGesture`](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/server/ai_blended_movement.h#L28-L59), [its use](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/server/ai_blended_movement.cpp#L1569) |
+| `aimotor` (removed) | The value that is never initialized | `server.dll+0x6cdb1` reads it | [the constructor, which leaves out `m_flNextTurnGesture`](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/server/ai_blended_movement.h#L28-L59), [its use](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/server/ai_blended_movement.cpp#L1569) |
 | `impact` | The impact sound timer | `server.dll+0x1ba1d0` (`PhysFrame`) | [`m_impactSoundTime`](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/server/physics.cpp#L404-L412) |
 | `waves` | Which variants of a sound were already played | `soundemittersystem.dll+0x5dc0` | - |
 | `soundblocks` | "Do not play again yet" timers | `engine.dll+0x45510` frees one | - |
