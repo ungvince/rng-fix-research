@@ -31,8 +31,9 @@ themselves contain almost none.
 | `random` | The shared stream is seeded from the time since launch | `engine.dll+0x198e07` to `+0x198e1a` | [the functions of the shared stream](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/public/vstdlib/random.h#L92-L98) |
 | `physseed` | The physics engine's generator (`ivp_rand`) | `vphysics.dll+0x788a0`, seed at `+0xf3918` | - |
 | `physseed` | Its two uses: when to check sleeping objects next | `vphysics.dll+0x74310` and `+0x74380` | - |
+| `physseed` | The game sets the seed back to 1 after a level has started | `vphysics.dll+0x1048c` | - |
 | `cmdseed` | A command's seed is calculated from its number | - | [`random_seed`](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/client/in_main.cpp#L1272), [`MD5_PseudoRandom`](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/tier1/checksum_md5.cpp#L259-L271) |
-| `interval` | Checks that run on every n-th command (`CheckInterval`) | `server.dll+0x1738b0` | [`CheckInterval`](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/shared/gamemovement.cpp#L690-L702) |
+| `interval` | The stuck check runs on every n-th command (`CheckInterval`) | `server.dll+0x1738b0`, called at `+0x17ae66` and `+0x349486` | [`CheckInterval`](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/shared/gamemovement.cpp#L690-L702) |
 
 ### The physics generator
 
@@ -63,6 +64,23 @@ engine.dll+0x198e07:
     push  esi
     call  RandomSeed
 ```
+
+### What seeds the shared stream during play
+
+| What | Game file | Public source |
+|---|---|---|
+| Choosing between variants of an animation (`SelectWeightedSequence`) | `server.dll+0xbe880`, the call at `+0xbe984` | - |
+| `SharedRandomInt`: calculates the seed, calls `RandomSeed`, takes one number | `server.dll+0x284a00` | [`SharedRandomInt`](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/shared/util_shared.cpp) |
+| The view punch of a portal shot, two calls | `server.dll+0x3ffe2f` and `+0x3ffe5f` | - |
+| `SharedRandomFloat` | `server.dll+0x284970` | [the same file](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/shared/util_shared.cpp) |
+| A blob of a gel sprayer | `server.dll+0x3a50cd` | - |
+| The sprayer's counter (`m_nBlobRandomSeed`): first value, and + 1 per blob | `server.dll+0x3a4be1` and `+0x3a59fc` | - |
+
+`SelectWeightedSequence` only seeds the stream while a player's command is running (the pointer at `server.dll+0x7babd0` is not zero) and
+if there is more than one variant. Otherwise it takes a normal number, or none.
+
+The names that go into the seeds are `SelectWeightedSequence`, `CWeaponPortalgun::PrimaryAttack() ViewPunchX` and
+`CWeaponPortalgun::PrimaryAttack() ViewPunchY`.
 
 ## Clocks
 

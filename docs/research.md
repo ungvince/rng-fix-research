@@ -34,26 +34,68 @@ letting those clocks count frames instead of real time.
 
 ## 2. The shared stream of random numbers
 
-Most of the game takes its random numbers from **one** generator. It is seeded once, when the game launches, from the time
-the engine has been running. After that, every user takes the next number in line:
+Most of the game takes its random numbers from **one** generator. It is seeded when the game launches, from the time
+the engine has been running. After that, every user takes the next number in line, until something
+[seeds it again](#the-stream-is-seeded-again-during-play):
 
 | Who takes numbers | For example |
 |---|---|
 | The server (decides what happens) | turret behaviour, random map timers, effects of shots |
-| The client (draws the picture) | particles, prediction, the "ghost" of an object in a portal |
+| The client (draws the picture) | older particle effects, prediction, the "ghost" of an object in a portal |
 | The sound system | which of several sound files to play, its volume and pitch |
 | The sound mixer | the slow random movement inside echo effects |
-| The console | every `exec` of a config file |
 
 Where: seeded at `engine.dll+0x198e07`; [public functions of the stream](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/public/vstdlib/random.h#L92-L98).
 
-So there is no separate "visual only" randomness. If the client takes one number more, every later number of the server is a
-different one. That is why a spark sound can move a cube, and why the picture and the sound have to be the same for a TAS to
+So a random number for the picture is usually not "visual only". If the client takes one number more, the later numbers of the server
+are different ones. That is why a spark sound can move a cube, and why the picture and the sound have to be the same for a TAS to
 be the same.
 
-It also explains why a script can look fine for hundreds of ticks. The stream can already be shifted while nothing
-visible has used it yet. In `turret_blocker` without the `soundrandom` part, the extra numbers are taken around tick 502 to 514,
-and the first visible difference is at tick 680.
+There is one large exception: the newer particle systems (`.pcf` files) have random numbers of their own, seeded from a memory address
+and the clock. They look different in every playback, also with the fix. No way was found in which they change the game.
+Where: `client.dll+0x5a090f`.
+
+It also explains why a script can look fine for hundreds of ticks. An extra number may only change something that is not
+visible yet, such as the time at which something happens later.
+
+### The stream is seeded again during play
+
+An extra number does not shift the stream forever. Three things in normal play seed the **whole** stream again, for every user:
+
+| What | When | The seed is calculated from | Seen in 57 scripts |
+|---|---|---|---|
+| Choosing the player's animation | nearly every tick on which the player walks with the portal gun | the command number | 17237 times |
+| Shooting a portal | twice per shot, for the view punch, also in the air or standing still | the command number | 918 times |
+| A gel sprayer | for every blob | a counter of that sprayer, which starts at a random number from -9999 to 9999 | 5292 times |
+
+Together these are all 23447 calls of `RandomSeed` that were logged while the 57 scripts played (on an earlier build of the game).
+Where: [sources.md](sources.md#what-seeds-the-shared-stream-during-play).
+
+The animation is the surprising one. Walking with the portal gun has more than one variant, and the client and the server have to
+choose the same one. So the game seeds the shared stream with a number that both can calculate, and takes one number from it:
+
+```
+a    = MD5_PseudoRandom(command number) & 0x7fffffff
+seed = CRC32(a, 0, "SelectWeightedSequence")
+```
+
+Everything that takes a number after that, on the same tick, continues from this seed.
+
+- **What it wipes out:** all differences in the stream from before. While the player walks, the time of the launch and earlier extra
+  numbers no longer matter.
+- **What it does not wipe out:** numbers that were already used. If a turret has turned another way or a timer has been set to another
+  time, it stays that way. Extra numbers that are taken after the seed and before another user on the same tick also still count. And
+  the [physics engine's seed](#3-the-physics-engines-own-seed) is a separate one.
+- **It needs the same command numbers.** They depend on the length of the load, and keep counting over level restarts and level
+  changes. That is what `cmdseed` takes care of.
+- **Gel makes it launch-dependent again.** The counter of a sprayer starts with a number from the shared stream when the sprayer is
+  created during the load. Without the fix, that number is another one after every launch.
+- **Before the first of these events**, and on stretches without them, the old rule holds: one number more shifts all later ones.
+  In 4 of the 57 scripts there is none at all.
+
+superaiderton and j_p_smith found the walking case, and use it in a route for `sp_a2_trust_fling` that a human can play: restart the game, press the
+button within 0.1 seconds, and keep walking while the dropper chooses its objects. In a demo of that route, the command number is always
+the demo's tick + 12. The seeds calculated from it give the right object for all four random choices of the dropper.
 
 ## 3. The physics engine's own seed
 
@@ -66,8 +108,10 @@ result = (seed & 0xffff) / 65536
 
 Where: `vphysics.dll+0x788a0` ([the instructions](sources.md#the-physics-generator)), used at `+0x74310` and `+0x74380`.
 
-There is one seed for the whole game process. The server's physics and the client's physics both use it, and it survives
-level restarts. Among other things, it decides when sleeping objects are checked for movement next (every 15 to 19 steps). A
+There is one seed for the whole game process. The server's physics and the client's physics both use it. After a
+restart, the seed of the previous playback is still there while the level loads. Right after the level has started, the game sets it
+back to 1 itself (`vphysics.dll+0x1048c`). But by then the load has already used the old seed, and that decides when the server first
+checks its sleeping objects. Among other things, it decides when sleeping objects are checked for movement next (every 15 to 19 steps). A
 different seed changes *when* a cube falls asleep or wakes up, which shows up as "the cube sometimes rolls a bit further".
 
 After a launch the seed is 1: that number is stored in `vphysics.dll` itself, at `+0xf3918`. The fix sets it back to 1 when the script's level loads. In `one-part-off.csv` this part
@@ -84,7 +128,12 @@ the right place.
 - The sound script rolls that chance with a generator of its own, seeded from the real time in steps of 10 ms. So whether the
   spark plays depended on the moment the flicker happened.
 - A spark takes 10 numbers from the shared stream, to choose its sound file, volume and pitch.
-- From then on every number of the server was shifted by 10. A turret got another number at tick 680 and the cube flew another way.
+- On tick 680 a turret acted differently, and the cube flew another way.
+
+How the spark leads to the difference on tick 680 is **not known**. An earlier version of this document said that all numbers of the
+server were shifted by 10 from the spark on. That cannot be right: the 10 numbers were taken around tick 502 to 514, and the player walks
+on ticks 506 to 596, 631 and 678 to 685, which [seeds the stream again](#the-stream-is-seeded-again-during-play) each time. The spark may
+have changed something that was decided in between, such as a timer. A log of every random number on these ticks is needed to tell.
 
 Where: `engine.dll+0x4b541`.
 
@@ -95,11 +144,16 @@ Fix: this one piece of code gets a clock that counts frames. The 10% chance is s
 About 1 in 4 playbacks of `week97_main` differed, and nothing in the script or the map explained it.
 
 - Some time after launch, Steam reports that the player's profile has been loaded.
-- The game reacts by running `config.cfg` again, and every `exec` takes a number from the shared stream.
+- The game reacts by running `config.cfg` again. In the native Linux game, where this was investigated, every `exec` takes a number
+  from the shared stream.
 - When the answer comes depends on Steam's servers. It landed anywhere from tick 110 to tick 1378.
 
 Fix: SAR waits for the answer before it starts the script, as if the player had waited in the menu. Later answers are held
 back until the TAS has ended, and then delivered.
+
+**Not explained for the Windows game:** there, an `exec` takes its number from a generator of its own (`engine.dll+0x158da0`), so it does
+not shift the shared stream in this way. Whether running `config.cfg` in the middle of a TAS changes a playback in another way has not been
+tested in the current version. The fix keeps Steam's answers out of the TAS either way.
 
 ### 4.3 The login check that shrank the player (part `steam`)
 
@@ -216,9 +270,9 @@ Two details matter more than they seem:
 
 - **Resetting the seed is not enough.** A fresh launch takes tens of thousands of random numbers before the first level starts. The fix seeds
   the generator like a recorded launch and then takes as many numbers as that launch did: 95289 for a map and 94777 for a save.
-- **Command numbers count on.** Every player command has a number that keeps counting across restarts, and the
-  "random" spread of some effects is
-  calculated from it ([public source](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/client/in_main.cpp#L1272)). The fix calculates them with the numbers of a first playback.
+- **Command numbers count on.** Every player command has a number that keeps counting across restarts, and a seed is
+  calculated from it ([public source](https://github.com/ValveSoftware/source-sdk-2013/blob/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/client/in_main.cpp#L1272)). Walking and portal shots
+  [seed the whole shared stream](#the-stream-is-seeded-again-during-play) with it. The fix calculates them with the numbers of a first playback.
 
 ### If the fixed result is not the one you want
 
@@ -295,6 +349,8 @@ has not been repeated with the current version.
 
 ## 10. Open questions
 
+- Whether Steam's answer ([4.2](#42-steam-answers-in-the-middle-of-a-tas-week97_main-part-steam)) can change a playback of the Windows game, and how.
+- How the spark in [4.1](#41-the-spark-that-moved-a-cube-turret_blocker-part-soundrandom) leads to the difference on tick 680.
 - One place that uses the old x87 unit has two independent inputs and could not be tested completely. It decides what is
   visible, not what happens.
 - Some conditions are outside the fix, and scripts should state them: the settings in `config.cfg`, the picture size, and

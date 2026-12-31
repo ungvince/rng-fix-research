@@ -79,6 +79,9 @@ rudko (`turret-intro_test`) and Krzyhau (`inconsistency_simplest_7`).
 The scripts in [scripts/nosla](scripts/nosla) are from the community's NoSLA full-game TAS and belong to their authors, who are
 listed in [scripts/README.md](scripts/README.md).
 
+superaiderton and j_p_smith found that walking with the portal gun
+[seeds the game's random numbers again](docs/research.md#the-stream-is-seeded-again-during-play), and explained why.
+
 SAR could already save and restore some of the game's randomness before this change:
 
 - [mlugg](https://github.com/mlugg) added `sar_rng_save`, `sar_rng_load` and the `rngmanip` option for TAS scripts in 2022, for gel

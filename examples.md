@@ -35,7 +35,8 @@ first playback after launching the game was still right in the example.
 
 Many parts below are about sound, which sounds wrong at first. The game uses **one stream of random numbers** for almost
 everything. A sound that picks one of three wave files takes a number from it, and the next number goes to a turret's
-aim or a cube's spin. One extra sound shifts every random number after it.
+aim or a cube's spin. One extra sound shifts every random number after it, until the stream is
+[seeded again](docs/research.md#the-stream-is-seeded-again-during-play), for example by walking with the portal gun.
 
 ## Skipping
 
@@ -49,26 +50,29 @@ All 59 scripts were still right when played normally. This is the "it works unti
 
 ## Random numbers
 
-**`physseed`**: the physics engine has its own random seed, which is never reset. It is 1 when the game launches, so the
+**`physseed`**: the physics engine has its own random seed. A level load still uses the one that the previous playback left
+behind; the game only sets it back to 1 after the level has started. It is 1 when the game launches, so the
 fix sets it to 1.
 
 - *smooth-jazz (1306)*: a cube takes another path from tick 32, and the player ends 1517 units off.
 - *catapult-intro (1886)*: 1st playback almost right, 2nd playback 1525 units off at the end.
 
-**`random`**: the game seeds its random numbers once, from the time that has passed since launch. The fix sets them to a
-state recorded from a fresh launch.
+**`random`**: at launch, the game seeds its random numbers from the time that has passed since it started. They count until
+something [seeds them again](docs/research.md#the-stream-is-seeded-again-during-play), and decide how gel sprayers start. The fix
+sets them to a state recorded from a fresh launch.
 
 - *portal-gun (1732)*: differs from tick 76, and the player ends 2540 units off.
 - *ricochet (1508)*: a cube is up to 2248 units off.
 
-**`cmdseed`**: shots and some effects use a seed made from the number of player commands so far, which keeps counting
-over restarts. The fix counts as in the first playback.
+**`cmdseed`**: on nearly every tick on which the player walks with the portal gun, and on every portal shot, the game
+[seeds all of its shared random numbers](docs/research.md#the-stream-is-seeded-again-during-play) from the number of player commands so
+far, which keeps counting over restarts. The fix counts as in the first playback.
 
 - **[turret_blocker](scripts/main/turret_blocker.p2tas)**: right until tick 680, then the cube flies differently and is 63 units
   off on tick 691.
 - *test (5562)*, 2nd playback: the player ends 43 units off.
 
-**`interval`**: the game checks for ladders, ground surfaces and stuck players only on every n-th command. The fix uses
+**`interval`**: the game checks for stuck players only on every n-th command. The fix uses
 the numbering of the first playback here too.
 
 - *column-blocker (2014)*: a check on tick 660 falls on another tick, and the player ends 28 units off.
